@@ -14,6 +14,7 @@ struct ContentView: View {
     @State private var selectedEffect: WLEDEffect = WLEDEffect.curatedEffects[0]
     @State private var effectSpeed: Double = 128
     @State private var effectIntensity: Double = 128
+    @State private var isPlayingOneOff: Bool = false
     
     private var client: WLEDClient? {
         let trimmed = deviceAddress.trimmingCharacters(in: .whitespaces)
@@ -61,7 +62,7 @@ struct ContentView: View {
                 
                 Section("Controls") {
                     Toggle("Power", isOn: $isOn)
-                        .disabled(!isConnected)
+                        .disabled(!isConnected || isPlayingOneOff)
                         .onChange(of: isOn) { _, newValue in
                             Task {
                                 await updateState()
@@ -71,14 +72,14 @@ struct ContentView: View {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Brightness: \(Int(brightness))")
                         Slider(value: $brightness, in: 0...255, step: 1)
-                            .disabled(!isConnected)
+                            .disabled(!isConnected || isPlayingOneOff)
                             .onChange(of: brightness) { _, _ in
                                 Task {
                                     await updateState()
                                 }
                             }
                     }
-                    .disabled(!isConnected)
+                    .disabled(!isConnected || isPlayingOneOff)
                 }
                 
                 Section("Effects") {
@@ -87,7 +88,7 @@ struct ContentView: View {
                             Text(effect.name).tag(effect)
                         }
                     }
-                    .disabled(!isConnected)
+                    .disabled(!isConnected || isPlayingOneOff)
                     .onChange(of: selectedEffect) { _, _ in
                         Task {
                             await applyEffect()
@@ -97,16 +98,16 @@ struct ContentView: View {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Speed: \(Int(effectSpeed))")
                         Slider(value: $effectSpeed, in: 0...255, step: 1)
-                            .disabled(!isConnected)
+                            .disabled(!isConnected || isPlayingOneOff)
                     }
-                    .disabled(!isConnected)
+                    .disabled(!isConnected || isPlayingOneOff)
                     
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Intensity: \(Int(effectIntensity))")
                         Slider(value: $effectIntensity, in: 0...255, step: 1)
-                            .disabled(!isConnected)
+                            .disabled(!isConnected || isPlayingOneOff)
                     }
-                    .disabled(!isConnected)
+                    .disabled(!isConnected || isPlayingOneOff)
                     
                     Button(action: {
                         Task { await applyEffect() }
@@ -119,7 +120,25 @@ struct ContentView: View {
                             }
                         }
                     }
-                    .disabled(!isConnected || isLoading)
+                    .disabled(!isConnected || isLoading || isPlayingOneOff)
+                }
+                
+                Section("One-Off Effects") {
+                    ForEach(WLEDOneOffEffect.all) { effect in
+                        Button(action: {
+                            Task { await playOneOffEffect(effect) }
+                        }) {
+                            HStack {
+                                Image(systemName: "bolt.fill")
+                                Text(effect.name)
+                                Spacer()
+                                if isPlayingOneOff {
+                                    ProgressView()
+                                }
+                            }
+                        }
+                        .disabled(!isConnected || isPlayingOneOff)
+                    }
                 }
                 
                 Section("Status") {
@@ -202,8 +221,16 @@ struct ContentView: View {
                 
                 await MainActor.run {
                     wledVersion = info.ver
-                    isOn = state.on
-                    brightness = Double(state.bri)
+                    isOn = state.on ?? false
+                    brightness = Double(state.bri ?? 128)
+                    
+                    if let segment = state.seg?.first,
+                       let matched = WLEDEffect.curatedEffects.first(where: { $0.id == segment.fx }) {
+                        selectedEffect = matched
+                        effectSpeed = Double(segment.sx)
+                        effectIntensity = Double(segment.ix)
+                    }
+                    
                     isConnected = true
                     statusMessage = "Connected to \(info.name)"
                     isLoading = false
@@ -281,6 +308,60 @@ struct ContentView: View {
             await MainActor.run {
                 statusMessage = "Effect failed: \(error.localizedDescription)"
                 isLoading = false
+            }
+        }
+    }
+    
+    private func playOneOffEffect(_ effect: WLEDOneOffEffect) async {
+        guard let client = client, isConnected else { return }
+        
+        let savedEffect = selectedEffect
+        let savedBrightness = brightness
+        let savedSpeed = effectSpeed
+        let savedIntensity = effectIntensity
+        let savedOn = isOn
+        
+        await MainActor.run {
+            isPlayingOneOff = true
+            statusMessage = "Playing \(effect.name)..."
+        }
+        
+        do {
+            // Trigger one-off effect (instant switch via tt)
+            try await client.setEffect(
+                effect.effectId,
+                brightness: effect.brightness,
+                speed: effect.speed,
+                intensity: effect.intensity,
+                tt: effect.triggerTransition
+            )
+            
+            // Wait for the effect duration
+            try await Task.sleep(nanoseconds: UInt64(effect.duration * 1_000_000_000))
+            
+            // Restore original effect (smooth transition via tt, preserve power state)
+            try await client.setEffect(
+                savedEffect.id,
+                brightness: Int(savedBrightness),
+                speed: Int(savedSpeed),
+                intensity: Int(savedIntensity),
+                tt: effect.restoreTransition,
+                on: nil
+            )
+            
+            // Restore power state if it was originally off
+            if !savedOn {
+                try await client.updateState(WLEDState(on: false, bri: Int(savedBrightness)))
+            }
+            
+            await MainActor.run {
+                isPlayingOneOff = false
+                statusMessage = "Returned to \(savedEffect.name)"
+            }
+        } catch {
+            await MainActor.run {
+                isPlayingOneOff = false
+                statusMessage = "One-off effect failed: \(error.localizedDescription)"
             }
         }
     }
