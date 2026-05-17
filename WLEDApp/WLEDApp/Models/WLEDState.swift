@@ -1,9 +1,10 @@
 import Foundation
 
 struct WLEDState: Codable {
-    var on: Bool
-    var bri: Int
+    var on: Bool?
+    var bri: Int?
     var transition: Int?
+    var tt: Int?
     var seg: [WLEDSegment]?
     
     static let `default` = WLEDState(on: false, bri: 128, transition: 7, seg: [WLEDSegment.default])
@@ -50,5 +51,42 @@ extension WLEDEffect {
         WLEDEffect(id: 57, name: "Lightning"),
         WLEDEffect(id: 66, name: "Fire 2012"),
         WLEDEffect(id: 78, name: "Meteor"),
+    ]
+}
+
+struct WLEDOneOffEffect: Identifiable {
+    let id = UUID()
+    let effectId: Int
+    let name: String
+    let duration: Double // seconds
+    let speed: Int
+    let intensity: Int
+    let brightness: Int
+    let triggerTransition: Int? // tt (one-time transition) for instant switch
+    let restoreTransition: Int? // tt for smooth restore
+}
+
+extension WLEDOneOffEffect {
+    static let all: [WLEDOneOffEffect] = [
+        WLEDOneOffEffect(
+            effectId: 57,
+            name: "Lightning",
+            duration: 2.0,
+            speed: 128,
+            intensity: 255,
+            brightness: 255,
+            triggerTransition: 0,
+            restoreTransition: 7
+        ),
+        WLEDOneOffEffect(
+            effectId: 23,
+            name: "2s Strobe",
+            duration: 2.0,
+            speed: 255,
+            intensity: 255,
+            brightness: 255,
+            triggerTransition: 0,
+            restoreTransition: 7
+        )
     ]
 }

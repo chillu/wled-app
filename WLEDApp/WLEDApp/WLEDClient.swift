@@ -69,7 +69,7 @@ actor WLEDClient {
         _ = try JSONSerialization.jsonObject(with: data)
     }
     
-    func setEffect(_ effectId: Int, brightness: Int? = nil, speed: Int? = nil, intensity: Int? = nil) async throws {
+    func setEffect(_ effectId: Int, brightness: Int? = nil, speed: Int? = nil, intensity: Int? = nil, transition: Int? = nil, tt: Int? = nil, on: Bool? = true) async throws {
         var segment = WLEDSegment(
             id: 0,
             fx: effectId,
@@ -80,9 +80,10 @@ actor WLEDClient {
         )
         
         var state = WLEDState(
-            on: true,
+            on: on,
             bri: brightness ?? 128,
-            transition: 7,
+            transition: transition,
+            tt: tt,
             seg: [segment]
         )
         
