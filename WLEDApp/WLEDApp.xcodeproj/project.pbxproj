@@ -11,6 +11,8 @@
 		5029428CF258F739A379A799 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E46CD6EB44965872395221A /* ContentView.swift */; };
 		868D9E3585A715326639B14F /* WLEDApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E73209C87FAFA3B56EAF748 /* WLEDApp.swift */; };
 		8EEBE33609BD33318758ACEF /* WLEDClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 992B190271F7F4FAB32CF1C4 /* WLEDClient.swift */; };
+		AAA10CFA9609A4D993E703F2 /* AudioManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 057D383921B18419D7416A96 /* AudioManager.swift */; };
+		7281D9DCD69CEE96C5EB72CF /* thunder-clap.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = ECFDE0D8282DD21646F5AC87 /* thunder-clap.mp3 */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -20,6 +22,8 @@
 		94519E85DA31F00AD1A4D4A6 /* WLEDApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WLEDApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		992B190271F7F4FAB32CF1C4 /* WLEDClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WLEDClient.swift; sourceTree = "<group>"; };
 		DA3C1A48C58A111C67367A9E /* WLEDState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WLEDState.swift; sourceTree = "<group>"; };
+		057D383921B18419D7416A96 /* AudioManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioManager.swift; sourceTree = "<group>"; };
+		ECFDE0D8282DD21646F5AC87 /* thunder-clap.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "thunder-clap.mp3"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -54,6 +58,8 @@
 				291664F1D74EA8D5D9EF8BA0 /* Info.plist */,
 				7E73209C87FAFA3B56EAF748 /* WLEDApp.swift */,
 				992B190271F7F4FAB32CF1C4 /* WLEDClient.swift */,
+				057D383921B18419D7416A96 /* AudioManager.swift */,
+				ECFDE0D8282DD21646F5AC87 /* thunder-clap.mp3 */,
 				08199A95A17E40FBA6FEE5DB /* Models */,
 			);
 			path = WLEDApp;
@@ -67,6 +73,7 @@
 			buildConfigurationList = 312D9D4BE293409C57D1A3C3 /* Build configuration list for PBXNativeTarget "WLEDApp" */;
 			buildPhases = (
 				4310EA66333E79542CC8E05F /* Sources */,
+				8C7DBDAC5023B1D0E406DDB0 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -116,10 +123,22 @@
 				868D9E3585A715326639B14F /* WLEDApp.swift in Sources */,
 				8EEBE33609BD33318758ACEF /* WLEDClient.swift in Sources */,
 				2309DCB94C90EAD518EABD25 /* WLEDState.swift in Sources */,
+				AAA10CFA9609A4D993E703F2 /* AudioManager.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXResourcesBuildPhase section */
+		8C7DBDAC5023B1D0E406DDB0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7281D9DCD69CEE96C5EB72CF /* thunder-clap.mp3 in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
 		4A7E56201C8C93DFDDE9785D /* Release */ = {

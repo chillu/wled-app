@@ -2,6 +2,7 @@ import SwiftUI
 
 struct ContentView: View {
     @AppStorage("wledDeviceAddress") private var deviceAddress: String = ""
+    @AppStorage("audioEffectsEnabled") private var audioEffectsEnabled: Bool = false
     
     @State private var isOn: Bool = false
     @State private var brightness: Double = 128
@@ -124,6 +125,11 @@ struct ContentView: View {
                 }
                 
                 Section("One-Off Effects") {
+                    Toggle("Audio Effects", isOn: $audioEffectsEnabled)
+                        .onChange(of: audioEffectsEnabled) { _, newValue in
+                            AudioManager.shared.configure(enabled: newValue)
+                        }
+                    
                     ForEach(WLEDOneOffEffect.all) { effect in
                         Button(action: {
                             Task { await playOneOffEffect(effect) }
@@ -162,6 +168,9 @@ struct ContentView: View {
             .navigationTitle("WLED Control")
         }
         .preferredColorScheme(.dark)
+        .onAppear {
+            AudioManager.shared.configure(enabled: audioEffectsEnabled)
+        }
     }
     
     private func testConnection() {
@@ -325,6 +334,8 @@ struct ContentView: View {
             isPlayingOneOff = true
             statusMessage = "Playing \(effect.name)..."
         }
+        
+        AudioManager.shared.play(for: effect.name)
         
         do {
             // Trigger one-off effect (instant switch via tt)
