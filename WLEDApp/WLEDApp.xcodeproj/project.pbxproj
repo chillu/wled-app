@@ -1,0 +1,306 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		2309DCB94C90EAD518EABD25 /* WLEDState.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA3C1A48C58A111C67367A9E /* WLEDState.swift */; };
+		5029428CF258F739A379A799 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E46CD6EB44965872395221A /* ContentView.swift */; };
+		868D9E3585A715326639B14F /* WLEDApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E73209C87FAFA3B56EAF748 /* WLEDApp.swift */; };
+		8EEBE33609BD33318758ACEF /* WLEDClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 992B190271F7F4FAB32CF1C4 /* WLEDClient.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		291664F1D74EA8D5D9EF8BA0 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		5E46CD6EB44965872395221A /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		7E73209C87FAFA3B56EAF748 /* WLEDApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WLEDApp.swift; sourceTree = "<group>"; };
+		94519E85DA31F00AD1A4D4A6 /* WLEDApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WLEDApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		992B190271F7F4FAB32CF1C4 /* WLEDClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WLEDClient.swift; sourceTree = "<group>"; };
+		DA3C1A48C58A111C67367A9E /* WLEDState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WLEDState.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		08199A95A17E40FBA6FEE5DB /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				DA3C1A48C58A111C67367A9E /* WLEDState.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		397F18B66A9E40ADD387ABAF /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				94519E85DA31F00AD1A4D4A6 /* WLEDApp.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		72FC0CFE02AE5B1865441C1E = {
+			isa = PBXGroup;
+			children = (
+				F9C64A1AF92E5803E86BA9F3 /* WLEDApp */,
+				397F18B66A9E40ADD387ABAF /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		F9C64A1AF92E5803E86BA9F3 /* WLEDApp */ = {
+			isa = PBXGroup;
+			children = (
+				5E46CD6EB44965872395221A /* ContentView.swift */,
+				291664F1D74EA8D5D9EF8BA0 /* Info.plist */,
+				7E73209C87FAFA3B56EAF748 /* WLEDApp.swift */,
+				992B190271F7F4FAB32CF1C4 /* WLEDClient.swift */,
+				08199A95A17E40FBA6FEE5DB /* Models */,
+			);
+			path = WLEDApp;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0ABE0799477349D02FD7CA29 /* WLEDApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 312D9D4BE293409C57D1A3C3 /* Build configuration list for PBXNativeTarget "WLEDApp" */;
+			buildPhases = (
+				4310EA66333E79542CC8E05F /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = WLEDApp;
+			packageProductDependencies = (
+			);
+			productName = WLEDApp;
+			productReference = 94519E85DA31F00AD1A4D4A6 /* WLEDApp.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		EA5C6437FC77E1223BA4498A /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+			};
+			buildConfigurationList = D60DD3A7A19EA6CD924EA184 /* Build configuration list for PBXProject "WLEDApp" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 72FC0CFE02AE5B1865441C1E;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 397F18B66A9E40ADD387ABAF /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				0ABE0799477349D02FD7CA29 /* WLEDApp */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4310EA66333E79542CC8E05F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5029428CF258F739A379A799 /* ContentView.swift in Sources */,
+				868D9E3585A715326639B14F /* WLEDApp.swift in Sources */,
+				8EEBE33609BD33318758ACEF /* WLEDClient.swift in Sources */,
+				2309DCB94C90EAD518EABD25 /* WLEDState.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		4A7E56201C8C93DFDDE9785D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		66D147C25E3BE565BDD6FDAE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = Y9AF3JTNBU;
+				INFOPLIST_FILE = WLEDApp/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.chillu.wledapp;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B51F0E225E5064FFEE4E1D35 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		D3A1CC25117B6DB275E82D25 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = Y9AF3JTNBU;
+				INFOPLIST_FILE = WLEDApp/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.chillu.wledapp;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		312D9D4BE293409C57D1A3C3 /* Build configuration list for PBXNativeTarget "WLEDApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				66D147C25E3BE565BDD6FDAE /* Debug */,
+				D3A1CC25117B6DB275E82D25 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D60DD3A7A19EA6CD924EA184 /* Build configuration list for PBXProject "WLEDApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B51F0E225E5064FFEE4E1D35 /* Debug */,
+				4A7E56201C8C93DFDDE9785D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = EA5C6437FC77E1223BA4498A /* Project object */;
+}

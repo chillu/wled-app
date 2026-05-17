@@ -1,0 +1,36 @@
+name: WLEDApp
+targets:
+  WLEDApp:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - WLEDApp
+    settings:
+      base:
+        INFOPLIST_FILE: WLEDApp/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.chillu.wledapp
+        MARKETING_VERSION: 1.0.0
+        CURRENT_PROJECT_VERSION: 1
+    info:
+      path: WLEDApp/Info.plist
+      properties:
+        CFBundleDisplayName: WLED App
+        UILaunchStoryboardName: ""
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+          UISceneConfigurations:
+            UIWindowSceneSessionRoleApplication:
+              - UISceneConfigurationName: Default Configuration
+                UISceneDelegateClassName: $(PRODUCT_MODULE_NAME).SceneDelegate
+        UIRequiredDeviceCapabilities:
+          - armv7
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
