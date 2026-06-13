@@ -1,9 +1,22 @@
 import SwiftUI
+import SwiftData
+import WLEDShared
 
 struct ContentView: View {
-    @AppStorage("wledDeviceAddress") private var deviceAddress: String = ""
+    @Environment(\.modelContext) private var modelContext
+    
+    // SwiftData queries
+    @Query private var appStates: [AppState]
+    @Query(sort: \UserPreset.createdAt, order: .reverse) private var presets: [UserPreset]
+    
+    // App state (singleton pattern - first or create)
+    private var appState: AppState {
+        appStates.first ?? createDefaultAppState()
+    }
+    
     @AppStorage("audioEffectsEnabled") private var audioEffectsEnabled: Bool = false
     
+    // Existing UI state
     @State private var isOn: Bool = false
     @State private var brightness: Double = 128
     @State private var isLoading: Bool = false
@@ -17,8 +30,13 @@ struct ContentView: View {
     @State private var effectIntensity: Double = 128
     @State private var isPlayingOneOff: Bool = false
     
+    // New: Topology detection state
+    @State private var detectedTopology: LEDTopology = .strip1D
+    @State private var ledCount: Int = 0
+    @State private var showCreateSheet: Bool = false
+    
     private var client: WLEDClient? {
-        let trimmed = deviceAddress.trimmingCharacters(in: .whitespaces)
+        let trimmed = appState.wledDeviceAddress.trimmingCharacters(in: .whitespaces)
         guard !trimmed.isEmpty,
               let _ = URL(string: "http://\(trimmed)") else {
             return nil
@@ -33,7 +51,13 @@ struct ContentView: View {
                     HStack {
                         Text("Address")
                         Spacer()
-                        TextField("192.168.1.42 or wled.local", text: $deviceAddress)
+                        TextField("192.168.1.42 or wled.local", text: Binding(
+                            get: { appState.wledDeviceAddress },
+                            set: { newValue in
+                                appState.wledDeviceAddress = newValue
+                                try? modelContext.save()
+                            }
+                        ))
                             .multilineTextAlignment(.trailing)
                             .keyboardType(.URL)
                             .autocorrectionDisabled()
@@ -49,13 +73,22 @@ struct ContentView: View {
                             }
                         }
                     }
-                    .disabled(deviceAddress.isEmpty || isLoading)
+                    .disabled(appState.wledDeviceAddress.isEmpty || isLoading)
                     
                     if !wledVersion.isEmpty {
                         HStack {
                             Text("WLED Version")
                             Spacer()
                             Text(wledVersion)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                    
+                    if isConnected && ledCount > 0 {
+                        HStack {
+                            Text("Topology")
+                            Spacer()
+                            Text(detectedTopology == .strip1D ? "1D Strip (\(ledCount) LEDs)" : "2D Matrix (\(ledCount) LEDs)")
                                 .foregroundStyle(.secondary)
                         }
                     }
@@ -124,6 +157,39 @@ struct ContentView: View {
                     .disabled(!isConnected || isLoading || isPlayingOneOff)
                 }
                 
+                // New: Presets Section
+                Section("My Presets") {
+                    if presets.isEmpty {
+                        Text("No presets yet. Create your first mood!")
+                            .foregroundStyle(.secondary)
+                    } else {
+                        ForEach(presets) { preset in
+                            HStack {
+                                VStack(alignment: .leading) {
+                                    Text(preset.title)
+                                        .font(.headline)
+                                    Text(preset.userPrompt)
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                        .lineLimit(1)
+                                }
+                                Spacer()
+                                Button(action: {
+                                    Task { await activatePreset(preset) }
+                                }) {
+                                    Image(systemName: "play.fill")
+                                        .foregroundStyle(Color.accentColor)
+                                }
+                            }
+                        }
+                        .onDelete(perform: deletePresets)
+                    }
+                    
+                    Button("Create New Preset...") {
+                        showCreateSheet = true
+                    }
+                }
+                
                 Section("One-Off Effects") {
                     Toggle("Audio Effects", isOn: $audioEffectsEnabled)
                         .onChange(of: audioEffectsEnabled) { _, newValue in
@@ -170,11 +236,72 @@ struct ContentView: View {
         .preferredColorScheme(.dark)
         .onAppear {
             AudioManager.shared.configure(enabled: audioEffectsEnabled)
+            ensureAppStateExists()
+            
+            // Wire up watch session to trigger effects
+            WatchSessionManager.shared.setEffectTriggerHandler { effect in
+                await self.playOneOffEffect(effect)
+            }
+            
+            // Sync current effect list to watch
+            WatchSessionManager.shared.syncEffectList(WLEDOneOffEffect.all)
+        }
+        .sheet(isPresented: $showCreateSheet) {
+            CreatePresetView(topology: detectedTopology, isPresented: $showCreateSheet)
         }
     }
     
+    // MARK: - SwiftData Helpers
+    
+    private func createDefaultAppState() -> AppState {
+        let state = AppState()
+        modelContext.insert(state)
+        try? modelContext.save()
+        return state
+    }
+    
+    private func ensureAppStateExists() {
+        if appStates.isEmpty {
+            createDefaultAppState()
+        }
+    }
+    
+    // MARK: - Preset Management
+    
+    private func deletePresets(at offsets: IndexSet) {
+        for index in offsets {
+            modelContext.delete(presets[index])
+        }
+        try? modelContext.save()
+    }
+    
+    private func activatePreset(_ preset: UserPreset) async {
+        guard let client = client, isConnected else { return }
+        
+        switch preset.configuration {
+        case .simple(let state):
+            do {
+                try await client.updateState(state)
+                await MainActor.run {
+                    statusMessage = "Activated: \(preset.title)"
+                }
+            } catch {
+                await MainActor.run {
+                    statusMessage = "Failed to activate: \(error.localizedDescription)"
+                }
+            }
+        case .sequence(let steps):
+            // TODO: Implement sequence player
+            await MainActor.run {
+                statusMessage = "Sequence playback not yet implemented"
+            }
+        }
+    }
+    
+    // MARK: - Connection
+    
     private func testConnection() {
-        let trimmed = deviceAddress.trimmingCharacters(in: .whitespaces)
+        let trimmed = appState.wledDeviceAddress.trimmingCharacters(in: .whitespaces)
         
         guard !trimmed.isEmpty else {
             statusMessage = "Please enter a device address"
@@ -182,11 +309,9 @@ struct ContentView: View {
             return
         }
         
-        // Conditional validation: check if it looks like an IP or hostname
         let isIPAddress = trimmed.allSatisfy { $0.isNumber || $0 == "." }
         
         if isIPAddress {
-            // Validate IP format (4 octets, 0-255 each)
             let octets = trimmed.split(separator: ".", omittingEmptySubsequences: false)
             guard octets.count == 4,
                   octets.allSatisfy({
@@ -198,7 +323,6 @@ struct ContentView: View {
                 return
             }
         } else {
-            // Validate hostname format
             guard trimmed.contains(".") else {
                 statusMessage = "Invalid hostname (expected: wled.local)"
                 isConnected = false
@@ -225,10 +349,22 @@ struct ContentView: View {
         
         Task {
             do {
+                // Detect topology
+                let (topology, count) = try await client.detectTopology()
                 let info = try await client.fetchInfo()
                 let state = try await client.fetchState()
                 
                 await MainActor.run {
+                    detectedTopology = topology
+                    ledCount = count
+                    
+                    // Save to app state
+                    appState.detectedTopology = topology
+                    appState.totalLEDCount = count
+                    appState.firmwareVersion = info.ver
+                    appState.lastConnectedAt = Date()
+                    try? modelContext.save()
+                    
                     wledVersion = info.ver
                     isOn = state.on ?? false
                     brightness = Double(state.bri ?? 128)
@@ -241,7 +377,7 @@ struct ContentView: View {
                     }
                     
                     isConnected = true
-                    statusMessage = "Connected to \(info.name)"
+                    statusMessage = "Connected to \(info.name) (\(topology == .strip1D ? "Strip" : "Matrix"))"
                     isLoading = false
                 }
             } catch let error as WLEDError {
@@ -250,7 +386,6 @@ struct ContentView: View {
                     wledVersion = ""
                     statusMessage = error.localizedDescription
                     
-                    // Capture raw response preview for debugging
                     if case .decodingFailed(let details) = error {
                         lastRawResponse = details
                     }
@@ -338,7 +473,6 @@ struct ContentView: View {
         AudioManager.shared.play(for: effect.name)
         
         do {
-            // Trigger one-off effect (instant switch via tt)
             try await client.setEffect(
                 effect.effectId,
                 brightness: effect.brightness,
@@ -347,10 +481,8 @@ struct ContentView: View {
                 tt: effect.triggerTransition
             )
             
-            // Wait for the effect duration
             try await Task.sleep(nanoseconds: UInt64(effect.duration * 1_000_000_000))
             
-            // Restore original effect (smooth transition via tt, preserve power state)
             try await client.setEffect(
                 savedEffect.id,
                 brightness: Int(savedBrightness),
@@ -360,7 +492,6 @@ struct ContentView: View {
                 on: nil
             )
             
-            // Restore power state if it was originally off
             if !savedOn {
                 try await client.updateState(WLEDState(on: false, bri: Int(savedBrightness)))
             }

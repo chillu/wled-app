@@ -1,4 +1,5 @@
 import SwiftUI
+import SwiftData
 
 @main
 struct WLEDApp: App {
@@ -6,5 +7,6 @@ struct WLEDApp: App {
         WindowGroup {
             ContentView()
         }
+        .modelContainer(for: [AppState.self, UserPreset.self])
     }
 }

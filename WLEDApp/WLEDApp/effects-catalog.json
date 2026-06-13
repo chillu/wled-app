@@ -1,0 +1,7635 @@
+{
+  "effects": [
+    {
+      "id": 186,
+      "name": "Akemi",
+      "description": "The WLED mascot rocking to your tunes.",
+      "flags": [
+        "2",
+        "4"
+      ],
+      "colors": [
+        "Head palette",
+        "Arms & Legs",
+        "Eyes & Mouth"
+      ],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Color speed",
+          "description": "Color speed"
+        },
+        {
+          "key": "c2",
+          "label": "Dance",
+          "description": "Dance"
+        }
+      ],
+      "palette": false,
+      "defaults": {
+        "c1": 128,
+        "c2": 128
+      }
+    },
+    {
+      "id": 27,
+      "name": "Android",
+      "description": "Section of varying length running",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Width",
+          "description": "Width"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 38,
+      "name": "Aurora",
+      "description": "Simulation of the Aurora Borealis",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "1",
+        "2",
+        "3"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "ix",
+          "label": "Intensity",
+          "description": "Intensity"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "ix": 128
+      }
+    },
+    {
+      "id": 183,
+      "name": "Black Hole",
+      "description": "Colorful dots orbiting a white black hole.",
+      "flags": [
+        "2"
+      ],
+      "colors": [
+        "Fx"
+      ],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Fade rate",
+          "description": "Fade rate"
+        },
+        {
+          "key": "c2",
+          "label": "Outer Y freq.",
+          "description": "Outer Y freq."
+        },
+        {
+          "key": "c3",
+          "label": "Outer X freq.",
+          "description": "Outer X freq."
+        },
+        {
+          "key": "o1",
+          "label": "Inner X freq.",
+          "description": "Inner X freq."
+        },
+        {
+          "key": "o2",
+          "label": "Inner Y freq.",
+          "description": "Inner Y freq."
+        },
+        {
+          "key": "o3",
+          "label": "Solid",
+          "description": "Solid"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "c3": 128,
+        "o1": 128,
+        "o2": 128,
+        "o3": 128
+      }
+    },
+    {
+      "id": 115,
+      "name": "Blends",
+      "description": "Blends random colors across palette",
+      "flags": [
+        "1"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Shift speed",
+          "description": "Shift speed"
+        },
+        {
+          "key": "c2",
+          "label": "Blend speed",
+          "description": "Blend speed"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128
+      }
+    },
+    {
+      "id": 1,
+      "name": "Blink",
+      "description": "Blinks between primary and secondary color",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Duty cycle",
+          "description": "Duty cycle"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 26,
+      "name": "Blink Rainbow",
+      "description": "Same as blink, cycles through the rainbow",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Frequency",
+          "description": "Frequency"
+        },
+        {
+          "key": "c2",
+          "label": "Blink duration",
+          "description": "Blink duration"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128
+      }
+    },
+    {
+      "id": 121,
+      "name": "Blobs",
+      "description": "No really, they are blobs.",
+      "flags": [
+        "2"
+      ],
+      "colors": [
+        "Fx"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "# blobs",
+          "description": "# blobs"
+        },
+        {
+          "key": "c2",
+          "label": "Blur",
+          "description": "Blur"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128,
+        "c2": 128
+      }
+    },
+    {
+      "id": 163,
+      "name": "Blurz",
+      "description": "Flash an fftResult bin per frame and then blur/fade.",
+      "flags": [
+        "1",
+        "4"
+      ],
+      "colors": [
+        "Fx",
+        "Color mix"
+      ],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Fade rate",
+          "description": "Fade rate"
+        },
+        {
+          "key": "c2",
+          "label": "Blur",
+          "description": "Blur"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128
+      }
+    },
+    {
+      "id": 91,
+      "name": "Bouncing Balls",
+      "description": "Bouncing ball effect",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg",
+        "Cs"
+      ],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Gravity",
+          "description": "Gravity"
+        },
+        {
+          "key": "c2",
+          "label": "# of balls",
+          "description": "# of balls"
+        },
+        {
+          "key": "c3",
+          "label": "Overlay",
+          "description": "Overlay"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "c3": 128
+      }
+    },
+    {
+      "id": 68,
+      "name": "Bpm",
+      "description": "Pulses moving back and forth on palette",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128
+      }
+    },
+    {
+      "id": 2,
+      "name": "Breathe",
+      "description": "Fades between primary and secondary color",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128
+      }
+    },
+    {
+      "id": 88,
+      "name": "Candle",
+      "description": "Flicker resembling a candle flame",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "ix",
+          "label": "Intensity",
+          "description": "Intensity"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "ix": 128
+      }
+    },
+    {
+      "id": 102,
+      "name": "Candle Multi",
+      "description": "Like candle effect, but each LED has it's own flicker pattern",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "ix",
+          "label": "Intensity",
+          "description": "Intensity"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "ix": 128
+      }
+    },
+    {
+      "id": 28,
+      "name": "Chase",
+      "description": "2 LEDs in primary color running on secondary",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg",
+        "Cs"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Width",
+          "description": "Width"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 37,
+      "name": "Chase 2",
+      "description": "Pattern of n LEDs primary and n LEDs secondary moves along the strip",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Width",
+          "description": "Width"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 54,
+      "name": "Chase 3",
+      "description": "Like Chase, but with 3 colors",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "1",
+        "2",
+        "3"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Size",
+          "description": "Size"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 31,
+      "name": "Chase Flash",
+      "description": "2 LEDs flash in secondary color while the rest is lit in primary. The flashing LEDs wander from start to end",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Bg",
+        "Fx"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128
+      }
+    },
+    {
+      "id": 32,
+      "name": "Chase Flash Rnd",
+      "description": "Like Chase Flash, but the 2 LEDs flash in random colors and leaves a random color behind",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128
+      }
+    },
+    {
+      "id": 30,
+      "name": "Chase Rainbow",
+      "description": "Like 28 but leaves trail of rainbow",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Width",
+          "description": "Width"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 29,
+      "name": "Chase Random",
+      "description": "Like Chase but leaves trail of random color",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Cs"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Width",
+          "description": "Width"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 111,
+      "name": "Chunchun",
+      "description": "Birds flying in a circle formation",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Gap size",
+          "description": "Gap size"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 167,
+      "name": "Colored Bursts",
+      "description": "Rotating rays of color.",
+      "flags": [
+        "2"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "# of lines",
+          "description": "# of lines"
+        },
+        {
+          "key": "c2",
+          "label": "Blur",
+          "description": "Blur"
+        },
+        {
+          "key": "c3",
+          "label": "Gradient",
+          "description": "Gradient"
+        },
+        {
+          "key": "o1",
+          "label": "Dots",
+          "description": "Dots"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128,
+        "c2": 128,
+        "c3": 128,
+        "o1": 128
+      }
+    },
+    {
+      "id": 34,
+      "name": "Colorful",
+      "description": "Shifting Red-Amber-Green-Blue pattern",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "1",
+        "2",
+        "3"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Saturation",
+          "description": "Saturation"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 8,
+      "name": "Colorloop",
+      "description": "Cycle all LEDs through the rainbow colors",
+      "flags": [
+        "1"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Saturation",
+          "description": "Saturation"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 74,
+      "name": "Colortwinkles",
+      "description": "LEDs light up randomly in random colors and fade off again",
+      "flags": [
+        "1"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Fade speed",
+          "description": "Fade speed"
+        },
+        {
+          "key": "c2",
+          "label": "Spawn speed",
+          "description": "Spawn speed"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128
+      }
+    },
+    {
+      "id": 67,
+      "name": "Colorwaves",
+      "description": "Like Pride 2015, but uses palettes",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Hue",
+          "description": "Hue"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 119,
+      "name": "Crazy Bees",
+      "description": "Bees darting from flower to flower.",
+      "flags": [
+        "2"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Blur",
+          "description": "Blur"
+        }
+      ],
+      "palette": false,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 159,
+      "name": "DJ Light",
+      "description": "An effect emanating from the center to the edges.",
+      "flags": [
+        "1",
+        "4"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        }
+      ],
+      "palette": false,
+      "defaults": {
+        "sx": 128
+      }
+    },
+    {
+      "id": 152,
+      "name": "DNA",
+      "description": "A very cool DNA like pattern.",
+      "flags": [
+        "2"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Scroll speed",
+          "description": "Scroll speed"
+        },
+        {
+          "key": "c2",
+          "label": "Blur",
+          "description": "Blur"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128
+      }
+    },
+    {
+      "id": 182,
+      "name": "DNA Spiral",
+      "description": "Spiraling DNA pattern",
+      "flags": [
+        "2"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Scroll speed",
+          "description": "Scroll speed"
+        },
+        {
+          "key": "c2",
+          "label": "Y frequency",
+          "description": "Y frequency"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128
+      }
+    },
+    {
+      "id": 112,
+      "name": "Dancing Shadows",
+      "description": "Moving spotlights",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "# of shadows",
+          "description": "# of shadows"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 18,
+      "name": "Dissolve",
+      "description": "Fills LEDs with primary in random order, then off again",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Repeat speed",
+          "description": "Repeat speed"
+        },
+        {
+          "key": "c2",
+          "label": "Dissolve speed",
+          "description": "Dissolve speed"
+        },
+        {
+          "key": "c3",
+          "label": "Random",
+          "description": "Random"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "c3": 128
+      }
+    },
+    {
+      "id": 19,
+      "name": "Dissolve Rnd",
+      "description": "Fills LEDs with random colors in random order, then off again",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Repeat speed",
+          "description": "Repeat speed"
+        },
+        {
+          "key": "c2",
+          "label": "Dissolve speed",
+          "description": "Dissolve speed"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128
+      }
+    },
+    {
+      "id": 124,
+      "name": "Distortion Waves",
+      "description": "Distorted sine waves with a psychedelic flair.",
+      "flags": [
+        "2"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Scale",
+          "description": "Scale"
+        }
+      ],
+      "palette": false,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 164,
+      "name": "Drift",
+      "description": "A rotating kaleidoscope.",
+      "flags": [
+        "2"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Rotation speed",
+          "description": "Rotation speed"
+        },
+        {
+          "key": "c2",
+          "label": "Blur amount",
+          "description": "Blur amount"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128
+      }
+    },
+    {
+      "id": 123,
+      "name": "Drift Rose",
+      "description": "Spinning arms that adds and removes nodes as it winds and unwinds.",
+      "flags": [
+        "2"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Fade",
+          "description": "Fade"
+        },
+        {
+          "key": "c2",
+          "label": "Blur",
+          "description": "Blur"
+        }
+      ],
+      "palette": false,
+      "defaults": {
+        "c1": 128,
+        "c2": 128
+      }
+    },
+    {
+      "id": 96,
+      "name": "Drip",
+      "description": "Water dripping effect",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Gravity",
+          "description": "Gravity"
+        },
+        {
+          "key": "c2",
+          "label": "# of drips",
+          "description": "# of drips"
+        },
+        {
+          "key": "c3",
+          "label": "Overlay",
+          "description": "Overlay"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "c3": 128
+      }
+    },
+    {
+      "id": 7,
+      "name": "Dynamic",
+      "description": "Sets each LED to a random color",
+      "flags": [
+        "1"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "ix",
+          "label": "Intensity",
+          "description": "Intensity"
+        },
+        {
+          "key": "c1",
+          "label": "Smooth",
+          "description": "Smooth"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "ix": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 117,
+      "name": "Dynamic Smooth",
+      "description": "Like Dynamic, but with smooth palette blends",
+      "flags": [
+        "1"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "ix",
+          "label": "Intensity",
+          "description": "Intensity"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "ix": 128
+      }
+    },
+    {
+      "id": 12,
+      "name": "Fade",
+      "description": "Fades smoothly between primary and secondary color",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128
+      }
+    },
+    {
+      "id": 49,
+      "name": "Fairy",
+      "description": "Inspired by twinkle style Christmas lights.",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "# of flashers",
+          "description": "# of flashers"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 51,
+      "name": "Fairytwinkle",
+      "description": "Like Colortwinkle, but starting from all lit",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "ix",
+          "label": "Intensity",
+          "description": "Intensity"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "ix": 128
+      }
+    },
+    {
+      "id": 69,
+      "name": "Fill Noise",
+      "description": "Noise pattern",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128
+      }
+    },
+    {
+      "id": 66,
+      "name": "Fire 2012",
+      "description": "Simulates flickering fire in red and yellow",
+      "flags": [
+        "1"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Cooling",
+          "description": "Cooling"
+        },
+        {
+          "key": "c2",
+          "label": "Spark rate",
+          "description": "Spark rate"
+        },
+        {
+          "key": "c3",
+          "label": "Boost",
+          "description": "Boost"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "c3": 128
+      }
+    },
+    {
+      "id": 45,
+      "name": "Fire Flicker",
+      "description": "LEDs randomly flickering",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "ix",
+          "label": "Intensity",
+          "description": "Intensity"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "ix": 128
+      }
+    },
+    {
+      "id": 149,
+      "name": "Firenoise",
+      "description": "Using Perlin Noise for fire.",
+      "flags": [
+        "2"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "X scale",
+          "description": "X scale"
+        },
+        {
+          "key": "c2",
+          "label": "Y scale",
+          "description": "Y scale"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128
+      }
+    },
+    {
+      "id": 42,
+      "name": "Fireworks",
+      "description": "Random color blobs light up, then fade again",
+      "flags": [
+        "1",
+        "2"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Frequency",
+          "description": "Frequency"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128
+      }
+    },
+    {
+      "id": 90,
+      "name": "Fireworks 1D",
+      "description": "one dimension fireworks with flare",
+      "flags": [
+        "1",
+        "2"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Gravity",
+          "description": "Gravity"
+        },
+        {
+          "key": "c2",
+          "label": "Firing side",
+          "description": "Firing side"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128
+      }
+    },
+    {
+      "id": 89,
+      "name": "Fireworks Starburst",
+      "description": "Exploding multicolor fireworks",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Chance",
+          "description": "Chance"
+        },
+        {
+          "key": "c2",
+          "label": "Fragments",
+          "description": "Fragments"
+        },
+        {
+          "key": "c3",
+          "label": "Overlay",
+          "description": "Overlay"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "c3": 128
+      }
+    },
+    {
+      "id": 110,
+      "name": "Flow",
+      "description": "Blend of palette and spot effects",
+      "flags": [
+        "1"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Zones",
+          "description": "Zones"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 179,
+      "name": "Flow Stripe",
+      "description": "Strip with rotating colours.",
+      "flags": [
+        "1"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Hue speed",
+          "description": "Hue speed"
+        },
+        {
+          "key": "c2",
+          "label": "Effect speed",
+          "description": "Effect speed"
+        }
+      ],
+      "palette": false,
+      "defaults": {
+        "c1": 128,
+        "c2": 128
+      }
+    },
+    {
+      "id": 155,
+      "name": "Freqmap",
+      "description": "Map the loudest frequency throughout the length of the LED's.",
+      "flags": [
+        "1",
+        "4"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Fade rate",
+          "description": "Fade rate"
+        },
+        {
+          "key": "c2",
+          "label": "Starting color",
+          "description": "Starting color"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128
+      }
+    },
+    {
+      "id": 138,
+      "name": "Freqmatrix",
+      "description": "The temporal tail for this animation starts at the beginning of the Segment rather than in the center of the segment.",
+      "flags": [
+        "1",
+        "4"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Sound effect",
+          "description": "Sound effect"
+        },
+        {
+          "key": "c2",
+          "label": "Low bin",
+          "description": "Low bin"
+        },
+        {
+          "key": "c3",
+          "label": "High bin",
+          "description": "High bin"
+        },
+        {
+          "key": "o1",
+          "label": "Sensivity",
+          "description": "Sensivity"
+        }
+      ],
+      "palette": false,
+      "defaults": {
+        "sx": 128,
+        "c1": 128,
+        "c2": 128,
+        "c3": 128,
+        "o1": 128
+      }
+    },
+    {
+      "id": 141,
+      "name": "Freqpixels",
+      "description": "Random pixels coloured by frequency.",
+      "flags": [
+        "1",
+        "4"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Fade rate",
+          "description": "Fade rate"
+        },
+        {
+          "key": "c2",
+          "label": "Starting color and # of pixels",
+          "description": "Starting color and # of pixels"
+        }
+      ],
+      "palette": false,
+      "defaults": {
+        "c1": 128,
+        "c2": 128
+      }
+    },
+    {
+      "id": 137,
+      "name": "Freqwave",
+      "description": "Maps the major frequencies from the incoming signal to colors in the HSV color space.",
+      "flags": [
+        "1",
+        "4"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Sound effect",
+          "description": "Sound effect"
+        },
+        {
+          "key": "c2",
+          "label": "Low bin",
+          "description": "Low bin"
+        },
+        {
+          "key": "c3",
+          "label": "High bin",
+          "description": "High bin"
+        },
+        {
+          "key": "o1",
+          "label": "Pre-amp",
+          "description": "Pre-amp"
+        }
+      ],
+      "palette": false,
+      "defaults": {
+        "sx": 128,
+        "c1": 128,
+        "c2": 128,
+        "c3": 128,
+        "o1": 128
+      }
+    },
+    {
+      "id": 177,
+      "name": "Frizzles",
+      "description": "Moving patterns.",
+      "flags": [
+        "2"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "X frequency",
+          "description": "X frequency"
+        },
+        {
+          "key": "c2",
+          "label": "Y frequency",
+          "description": "Y frequency"
+        },
+        {
+          "key": "c3",
+          "label": "Blur",
+          "description": "Blur"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "c3": 128
+      }
+    },
+    {
+      "id": 160,
+      "name": "Funky Plank",
+      "description": "A 2D wall of reactivity running from bottom to top",
+      "flags": [
+        "2",
+        "4"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Scroll speed",
+          "description": "Scroll speed"
+        },
+        {
+          "key": "c2",
+          "label": "# of bands",
+          "description": "# of bands"
+        }
+      ],
+      "palette": false,
+      "defaults": {
+        "c1": 128,
+        "c2": 128
+      }
+    },
+    {
+      "id": 139,
+      "name": "GEQ",
+      "description": "A 16x16 graphic equalizer.",
+      "flags": [
+        "2",
+        "4"
+      ],
+      "colors": [
+        "Fx",
+        "Peaks"
+      ],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Fade speed",
+          "description": "Fade speed"
+        },
+        {
+          "key": "c2",
+          "label": "Ripple decay",
+          "description": "Ripple decay"
+        },
+        {
+          "key": "c3",
+          "label": "# of bands",
+          "description": "# of bands"
+        },
+        {
+          "key": "o1",
+          "label": "Color bars",
+          "description": "Color bars"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "c3": 128,
+        "o1": 128
+      }
+    },
+    {
+      "id": 172,
+      "name": "Game Of Life",
+      "description": "Scrolling game of life.",
+      "flags": [
+        "2"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128
+      }
+    },
+    {
+      "id": 120,
+      "name": "Ghost Rider",
+      "description": "Color changing ghost riding a kite... in a tornado.",
+      "flags": [
+        "2"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Fade rate",
+          "description": "Fade rate"
+        },
+        {
+          "key": "c2",
+          "label": "Blur",
+          "description": "Blur"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128
+      }
+    },
+    {
+      "id": 87,
+      "name": "Glitter",
+      "description": "Rainbow with white sparkles",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "1",
+        "2",
+        "Glitter color"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "ix",
+          "label": "Intensity",
+          "description": "Intensity"
+        },
+        {
+          "key": "c1",
+          "label": "Overlay",
+          "description": "Overlay"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "ix": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 46,
+      "name": "Gradient",
+      "description": "Moves a saturation gradient of the primary color along the strip",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Spread",
+          "description": "Spread"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 156,
+      "name": "Gravcenter",
+      "description": "Volume reactive vu-meter from center with gravity and perlin noise.",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Rate of fall",
+          "description": "Rate of fall"
+        },
+        {
+          "key": "c2",
+          "label": "Sensitivity",
+          "description": "Sensitivity"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128
+      }
+    },
+    {
+      "id": 157,
+      "name": "Gravcentric",
+      "description": "Volume reactive vu-meter from center with gravity. Volume provides index to (time rotating) palette colour.",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Rate of fall",
+          "description": "Rate of fall"
+        },
+        {
+          "key": "c2",
+          "label": "Sensitivity",
+          "description": "Sensitivity"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128
+      }
+    },
+    {
+      "id": 158,
+      "name": "Gravfreq",
+      "description": "VU Meter from center. Log of frequency is index to center colour.",
+      "flags": [
+        "1",
+        "4"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Rate of fall",
+          "description": "Rate of fall"
+        },
+        {
+          "key": "c2",
+          "label": "Sensivity",
+          "description": "Sensivity"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128
+      }
+    },
+    {
+      "id": 132,
+      "name": "Gravimeter",
+      "description": "Volume reactive vu-meter with gravity and perlin noise.",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Rate of fall",
+          "description": "Rate of fall"
+        },
+        {
+          "key": "c2",
+          "label": "Sensitivity",
+          "description": "Sensitivity"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128
+      }
+    },
+    {
+      "id": 82,
+      "name": "Halloween Eyes",
+      "description": "One Pair of blinking eyes at random intervals along strip",
+      "flags": [
+        "1",
+        "2"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Duration",
+          "description": "Duration"
+        },
+        {
+          "key": "c2",
+          "label": "Eye fade time",
+          "description": "Eye fade time"
+        },
+        {
+          "key": "c3",
+          "label": "Overlay",
+          "description": "Overlay"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "c3": 128
+      }
+    },
+    {
+      "id": 100,
+      "name": "Heartbeat",
+      "description": "led strip pulsing rhythm similar to a heart beat",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "ix",
+          "label": "Intensity",
+          "description": "Intensity"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "ix": 128
+      }
+    },
+    {
+      "id": 180,
+      "name": "Hiphotic",
+      "description": "A moving plasma.",
+      "flags": [
+        "2"
+      ],
+      "colors": [
+        "Fx"
+      ],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "X scale",
+          "description": "X scale"
+        },
+        {
+          "key": "c2",
+          "label": "Y scale",
+          "description": "Y scale"
+        },
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "sx": 128
+      }
+    },
+    {
+      "id": 58,
+      "name": "ICU",
+      "description": "Two \"eyes\" running on opposite sides of the strip",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "ix",
+          "label": "Intensity",
+          "description": "Intensity"
+        },
+        {
+          "key": "c1",
+          "label": "Overlay",
+          "description": "Overlay"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "ix": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 64,
+      "name": "Juggle",
+      "description": "Eight colored dots running, leaving trails",
+      "flags": [
+        "1"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Trail",
+          "description": "Trail"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 130,
+      "name": "Juggles",
+      "description": "Juggling balls.",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "# of balls",
+          "description": "# of balls"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 168,
+      "name": "Julia",
+      "description": "Animated Julia set fractal named after mathematician Gaston Julia.",
+      "flags": [
+        "2"
+      ],
+      "colors": [
+        "Fx"
+      ],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Max iterations per pixel",
+          "description": "Max iterations per pixel"
+        },
+        {
+          "key": "c2",
+          "label": "X center",
+          "description": "X center"
+        },
+        {
+          "key": "c3",
+          "label": "Y center",
+          "description": "Y center"
+        },
+        {
+          "key": "o1",
+          "label": "Area size",
+          "description": "Area size"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "c3": 128,
+        "o1": 128
+      }
+    },
+    {
+      "id": 75,
+      "name": "Lake",
+      "description": "Calm palette waving",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128
+      }
+    },
+    {
+      "id": 41,
+      "name": "Lighthouse",
+      "description": "Dot moves from start to end, leaving behind a fading trail",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Fade rate",
+          "description": "Fade rate"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 57,
+      "name": "Lightning",
+      "description": "Short random white strobe similar to a lightning bolt",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "ix",
+          "label": "Intensity",
+          "description": "Intensity"
+        },
+        {
+          "key": "c1",
+          "label": "Overlay",
+          "description": "Overlay"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "ix": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 176,
+      "name": "Lissajous",
+      "description": "A frequency based Lissajous pattern.",
+      "flags": [
+        "2"
+      ],
+      "colors": [
+        "Fx"
+      ],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "X frequency",
+          "description": "X frequency"
+        },
+        {
+          "key": "c2",
+          "label": "Fade rate",
+          "description": "Fade rate"
+        },
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "sx": 128
+      }
+    },
+    {
+      "id": 47,
+      "name": "Loading",
+      "description": "Moves a sawtooth pattern along the strip",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Fade",
+          "description": "Fade"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 131,
+      "name": "Matripix",
+      "description": "Similar to Matrix.",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Brightness",
+          "description": "Brightness"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 153,
+      "name": "Matrix",
+      "description": "The Matrix, on a 2D matrix.",
+      "flags": [
+        "2"
+      ],
+      "colors": [
+        "Spawn",
+        "Trail"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Spawning rate",
+          "description": "Spawning rate"
+        },
+        {
+          "key": "c2",
+          "label": "Trail",
+          "description": "Trail"
+        },
+        {
+          "key": "c3",
+          "label": "Custom color",
+          "description": "Custom color"
+        }
+      ],
+      "palette": false,
+      "defaults": {
+        "sx": 128,
+        "c1": 128,
+        "c2": 128,
+        "c3": 128
+      }
+    },
+    {
+      "id": 154,
+      "name": "Metaballs",
+      "description": "A cool plasma type effect.",
+      "flags": [
+        "2"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128
+      }
+    },
+    {
+      "id": 76,
+      "name": "Meteor",
+      "description": "The primary color creates a trail of randomly decaying color",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Trail length",
+          "description": "Trail length"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 77,
+      "name": "Meteor Smooth",
+      "description": "Smoothly animated meteor",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Trail length",
+          "description": "Trail length"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 135,
+      "name": "Midnoise",
+      "description": "Perlin noise emanating from center.",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Fade rate",
+          "description": "Fade rate"
+        },
+        {
+          "key": "c2",
+          "label": "Max. length",
+          "description": "Max. length"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128
+      }
+    },
+    {
+      "id": 59,
+      "name": "Multi Comet",
+      "description": "Like Scanner, but creates multiple trails",
+      "flags": [
+        "1"
+      ],
+      "colors": [],
+      "parameters": [],
+      "palette": false
+    },
+    {
+      "id": 70,
+      "name": "Noise 1",
+      "description": "Fast Noise shift pattern",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128
+      }
+    },
+    {
+      "id": 71,
+      "name": "Noise 2",
+      "description": "Fast Noise shift pattern",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128
+      }
+    },
+    {
+      "id": 72,
+      "name": "Noise 3",
+      "description": "Noise shift pattern",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128
+      }
+    },
+    {
+      "id": 73,
+      "name": "Noise 4",
+      "description": "Noise sparkle pattern",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128
+      }
+    },
+    {
+      "id": 107,
+      "name": "Noise Pal",
+      "description": "Peaceful noise that's slow and with gradually changing palettes",
+      "flags": [
+        "1"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Scale",
+          "description": "Scale"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 146,
+      "name": "Noise2D",
+      "description": "",
+      "flags": [
+        "2"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Scale",
+          "description": "Scale"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 143,
+      "name": "Noisefire",
+      "description": "A perlin noise based volume reactive fire routine.",
+      "flags": [
+        "1"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "ix",
+          "label": "Intensity",
+          "description": "Intensity"
+        }
+      ],
+      "palette": false,
+      "defaults": {
+        "sx": 128,
+        "ix": 128
+      }
+    },
+    {
+      "id": 136,
+      "name": "Noisemeter",
+      "description": "Volume reactive vu-meter.",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Fade rate",
+          "description": "Fade rate"
+        },
+        {
+          "key": "c2",
+          "label": "Width",
+          "description": "Width"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128
+      }
+    },
+    {
+      "id": 145,
+      "name": "Noisemove",
+      "description": "Using perlin noise as movement for different frequency bins.",
+      "flags": [
+        "1",
+        "4"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Speed of perlin movement",
+          "description": "Speed of perlin movement"
+        },
+        {
+          "key": "c2",
+          "label": "Fade rate",
+          "description": "Fade rate"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128
+      }
+    },
+    {
+      "id": 126,
+      "name": "Octopus",
+      "description": "A cephalopod stuck in a whirlpool.",
+      "flags": [
+        "2"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Offset X",
+          "description": "Offset X"
+        },
+        {
+          "key": "c2",
+          "label": "Offset Y",
+          "description": "Offset Y"
+        },
+        {
+          "key": "c3",
+          "label": "Legs",
+          "description": "Legs"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128,
+        "c2": 128,
+        "c3": 128
+      }
+    },
+    {
+      "id": 62,
+      "name": "Oscillate",
+      "description": "Areas of primary and secondary colors move between opposite ends, combining colors where they touch",
+      "flags": [
+        "1"
+      ],
+      "colors": [],
+      "parameters": [],
+      "palette": false
+    },
+    {
+      "id": 101,
+      "name": "Pacifica",
+      "description": "Gentle ocean waves",
+      "flags": [
+        "1"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Angle",
+          "description": "Angle"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 65,
+      "name": "Palette",
+      "description": "Running color palette",
+      "flags": [
+        "1"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Cycle speed",
+          "description": "Cycle speed"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128
+      }
+    },
+    {
+      "id": 98,
+      "name": "Percent",
+      "description": "Lights up a percentage of segment",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "% of fill",
+          "description": "% of fill"
+        },
+        {
+          "key": "c2",
+          "label": "One color",
+          "description": "One color"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128
+      }
+    },
+    {
+      "id": 147,
+      "name": "Perlin Move",
+      "description": "Using Perlin Noise for movement.",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "# of pixels",
+          "description": "# of pixels"
+        },
+        {
+          "key": "c2",
+          "label": "Fade rate",
+          "description": "Fade rate"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128,
+        "c2": 128
+      }
+    },
+    {
+      "id": 105,
+      "name": "Phased",
+      "description": "Sine waves (in sourcecode)",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "ix",
+          "label": "Intensity",
+          "description": "Intensity"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "ix": 128
+      }
+    },
+    {
+      "id": 109,
+      "name": "Phased Noise",
+      "description": "Noisy sine waves",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "ix",
+          "label": "Intensity",
+          "description": "Intensity"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "ix": 128
+      }
+    },
+    {
+      "id": 128,
+      "name": "Pixels",
+      "description": "Random pixels",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Fade rate",
+          "description": "Fade rate"
+        },
+        {
+          "key": "c2",
+          "label": "# of pixels",
+          "description": "# of pixels"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128
+      }
+    },
+    {
+      "id": 129,
+      "name": "Pixelwave",
+      "description": "Pixels emanating from center",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Sensitivity",
+          "description": "Sensitivity"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 97,
+      "name": "Plasma",
+      "description": "Plasma lamp",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx"
+      ],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Phase",
+          "description": "Phase"
+        },
+        {
+          "key": "ix",
+          "label": "Intensity",
+          "description": "Intensity"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "ix": 128
+      }
+    },
+    {
+      "id": 178,
+      "name": "Plasma Ball",
+      "description": "A ball of plasma.",
+      "flags": [
+        "2"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Fade",
+          "description": "Fade"
+        },
+        {
+          "key": "c2",
+          "label": "Blur",
+          "description": "Blur"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128,
+        "c2": 128
+      }
+    },
+    {
+      "id": 133,
+      "name": "Plasmoid",
+      "description": "Sine wave based plasma.",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Phase",
+          "description": "Phase"
+        },
+        {
+          "key": "c2",
+          "label": "# of pixels",
+          "description": "# of pixels"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128
+      }
+    },
+    {
+      "id": 174,
+      "name": "Polar Lights",
+      "description": "The northern lights.",
+      "flags": [
+        "2"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Scale",
+          "description": "Scale"
+        }
+      ],
+      "palette": false,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 95,
+      "name": "Popcorn",
+      "description": "popping kernels",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg",
+        "Cs"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "ix",
+          "label": "Intensity",
+          "description": "Intensity"
+        },
+        {
+          "key": "c1",
+          "label": "Overlay",
+          "description": "Overlay"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "ix": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 63,
+      "name": "Pride 2015",
+      "description": "Rainbow cycling with brightness variation",
+      "flags": [
+        "1"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        }
+      ],
+      "palette": false,
+      "defaults": {
+        "sx": 128
+      }
+    },
+    {
+      "id": 144,
+      "name": "Puddlepeak",
+      "description": "Blast coloured puddles randomly up and down the strand with the 'beat'.",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Fade rate",
+          "description": "Fade rate"
+        },
+        {
+          "key": "c2",
+          "label": "Puddle size",
+          "description": "Puddle size"
+        },
+        {
+          "key": "c3",
+          "label": "Select bin",
+          "description": "Select bin"
+        },
+        {
+          "key": "o1",
+          "label": "Volume (min)",
+          "description": "Volume (min)"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "c3": 128,
+        "o1": 128
+      }
+    },
+    {
+      "id": 134,
+      "name": "Puddles",
+      "description": "Blast coloured puddles based on volume.",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Fade rate",
+          "description": "Fade rate"
+        },
+        {
+          "key": "c2",
+          "label": "Puddle size",
+          "description": "Puddle size"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128
+      }
+    },
+    {
+      "id": 162,
+      "name": "Pulser",
+      "description": "Travelling waves.",
+      "flags": [
+        "2"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Blur",
+          "description": "Blur"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 78,
+      "name": "Railway",
+      "description": "Shows primary and secondary color on alternating LEDs. All LEDs fade to their opposite color and back again",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "1",
+        "2"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Smoothness",
+          "description": "Smoothness"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 43,
+      "name": "Rain",
+      "description": "Like Fireworks, but the blobs move",
+      "flags": [
+        "1",
+        "2"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Spawning rate",
+          "description": "Spawning rate"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 9,
+      "name": "Rainbow",
+      "description": "Displays rainbow colors along the whole strip",
+      "flags": [
+        "1"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Size",
+          "description": "Size"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 33,
+      "name": "Rainbow Runner",
+      "description": "Like Chase, but the 2 LEDs light up in rainbow colors and leave a primary color trail",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Size",
+          "description": "Size"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 5,
+      "name": "Random Colors",
+      "description": "Applies a new random color to all LEDs",
+      "flags": [
+        "1"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Fade time",
+          "description": "Fade time"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 79,
+      "name": "Ripple",
+      "description": "Effect resembling random water ripples",
+      "flags": [
+        "1",
+        "2"
+      ],
+      "colors": [
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Wave #",
+          "description": "Wave #"
+        },
+        {
+          "key": "c2",
+          "label": "Overlay",
+          "description": "Overlay"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128,
+        "c2": 128
+      }
+    },
+    {
+      "id": 148,
+      "name": "Ripple Peak",
+      "description": "Peak detection triggers ripples.",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Fade rate",
+          "description": "Fade rate"
+        },
+        {
+          "key": "c2",
+          "label": "Max # of ripples",
+          "description": "Max # of ripples"
+        },
+        {
+          "key": "c3",
+          "label": "Select bin",
+          "description": "Select bin"
+        },
+        {
+          "key": "o1",
+          "label": "Volume (min)",
+          "description": "Volume (min)"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "c3": 128,
+        "o1": 128
+      }
+    },
+    {
+      "id": 99,
+      "name": "Ripple Rainbow",
+      "description": "Like ripple, but with a dimly lit changing background",
+      "flags": [
+        "1",
+        "2"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Wave #",
+          "description": "Wave #"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 185,
+      "name": "Rocktaves",
+      "description": "Colours the same for each note between octaves, with sine wave going back and forth.",
+      "flags": [
+        "1",
+        "4"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [],
+      "palette": true
+    },
+    {
+      "id": 15,
+      "name": "Running",
+      "description": "Sine Waves scrolling",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Wave width",
+          "description": "Wave width"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 52,
+      "name": "Running Dual",
+      "description": "Sine waves in both directions",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "L",
+        "Bg",
+        "R"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Wave width",
+          "description": "Wave width"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 16,
+      "name": "Saw",
+      "description": "Sawtooth Waves scrolling",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Width",
+          "description": "Width"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 10,
+      "name": "Scan",
+      "description": "A single primary colored light wanders between start and end",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg",
+        "Cs"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "# of dots",
+          "description": "# of dots"
+        },
+        {
+          "key": "c2",
+          "label": "Overlay",
+          "description": "Overlay"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128,
+        "c2": 128
+      }
+    },
+    {
+      "id": 11,
+      "name": "Scan Dual",
+      "description": "Same as Scan but uses two lights starting at both ends",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg",
+        "Cs"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "# of dots",
+          "description": "# of dots"
+        },
+        {
+          "key": "c2",
+          "label": "Overlay",
+          "description": "Overlay"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128,
+        "c2": 128
+      }
+    },
+    {
+      "id": 40,
+      "name": "Scanner",
+      "description": "Dot moves between ends, leaving behind a fading trail",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Fade rate",
+          "description": "Fade rate"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 60,
+      "name": "Scanner Dual",
+      "description": "Like Scanner, but with two dots running on opposite sides",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg",
+        "Cs"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Fade rate",
+          "description": "Fade rate"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 122,
+      "name": "Scrolling Text",
+      "description": "Edit segment name to set text (variables #DATE, #TIME, #DDMM, #MMDD, #HHMM, #HH, #MM; suffix with 0 to have leading 0s, i.e. #DATE0). Use segment grouping to increase text size on a large matrix.",
+      "flags": [
+        "2"
+      ],
+      "colors": [
+        "Fx",
+        "Bg",
+        "Gradient"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Y Offset",
+          "description": "Y Offset"
+        },
+        {
+          "key": "c2",
+          "label": "Trail",
+          "description": "Trail"
+        },
+        {
+          "key": "c3",
+          "label": "Font size",
+          "description": "Font size"
+        },
+        {
+          "key": "o1",
+          "label": "Gradient",
+          "description": "Gradient"
+        },
+        {
+          "key": "o2",
+          "label": "Overlay",
+          "description": "Overlay"
+        },
+        {
+          "key": "o3",
+          "label": "0",
+          "description": "0"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128,
+        "c2": 128,
+        "c3": 128,
+        "o1": 128,
+        "o2": 128,
+        "o3": 128
+      }
+    },
+    {
+      "id": 181,
+      "name": "Sindots",
+      "description": "Dots revolving in a circle while the 'camera'",
+      "flags": [
+        "2"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Dot distance",
+          "description": "Dot distance"
+        },
+        {
+          "key": "c2",
+          "label": "Fade rate",
+          "description": "Fade rate"
+        },
+        {
+          "key": "c3",
+          "label": "Blur",
+          "description": "Blur"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128,
+        "c2": 128,
+        "c3": 128
+      }
+    },
+    {
+      "id": 108,
+      "name": "Sine",
+      "description": "Controllable sine waves",
+      "flags": [
+        "1"
+      ],
+      "colors": [],
+      "parameters": [],
+      "palette": false
+    },
+    {
+      "id": 92,
+      "name": "Sinelon",
+      "description": "Fastled sinusoidal moving eye",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg",
+        "Cs"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Trail",
+          "description": "Trail"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 93,
+      "name": "Sinelon Dual",
+      "description": "Sinelon from both directions",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg",
+        "Cs"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Trail",
+          "description": "Trail"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 94,
+      "name": "Sinelon Rainbow",
+      "description": "Sinelon in rainbow colours",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Cs"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Trail",
+          "description": "Trail"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 125,
+      "name": "Soap",
+      "description": "Like soap bubbles, but lasts longer.",
+      "flags": [
+        "2"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Smoothness",
+          "description": "Smoothness"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 0,
+      "name": "Solid",
+      "description": "Solid primary color on all LEDs",
+      "flags": [
+        "1"
+      ],
+      "colors": [],
+      "parameters": [],
+      "palette": false
+    },
+    {
+      "id": 103,
+      "name": "Solid Glitter",
+      "description": "Like Glitter, but with solid color background",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Bg",
+        "Glitter color"
+      ],
+      "parameters": [
+        {
+          "key": "ix",
+          "label": "Intensity",
+          "description": "Intensity"
+        }
+      ],
+      "palette": false,
+      "defaults": {
+        "ix": 128
+      }
+    },
+    {
+      "id": 83,
+      "name": "Solid Pattern",
+      "description": "Speed sets number of LEDs on, intensity sets off",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fg",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Fg size",
+          "description": "Fg size"
+        },
+        {
+          "key": "c2",
+          "label": "Bg size",
+          "description": "Bg size"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128
+      }
+    },
+    {
+      "id": 84,
+      "name": "Solid Pattern Tri",
+      "description": "Solid Pattern with three colors",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "1",
+        "2",
+        "3"
+      ],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Size",
+          "description": "Size"
+        }
+      ],
+      "palette": false,
+      "defaults": {
+        "c1": 128
+      }
+    },
+    {
+      "id": 118,
+      "name": "Spaceships",
+      "description": "Circling ships with fading trails. Homage to 80s spaceship shooter games.",
+      "flags": [
+        "2"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Blur",
+          "description": "Blur"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 20,
+      "name": "Sparkle",
+      "description": "Single random LEDs light up in the primary color for a short time, secondary is background",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Overlay",
+          "description": "Overlay"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 21,
+      "name": "Sparkle Dark",
+      "description": "All LEDs are lit in the primary color, single random LEDs turn off for a short time",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Bg",
+        "Fx"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "ix",
+          "label": "Intensity",
+          "description": "Intensity"
+        },
+        {
+          "key": "c1",
+          "label": "Overlay",
+          "description": "Overlay"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "ix": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 22,
+      "name": "Sparkle+",
+      "description": "All LEDs are lit in the primary color, multiple random LEDs turn off for a short time",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Bg",
+        "Fx"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "ix",
+          "label": "Intensity",
+          "description": "Intensity"
+        },
+        {
+          "key": "c1",
+          "label": "Overlay",
+          "description": "Overlay"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "ix": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 85,
+      "name": "Spots",
+      "description": "Solid lights with even distance",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Spread",
+          "description": "Spread"
+        },
+        {
+          "key": "c2",
+          "label": "Width",
+          "description": "Width"
+        },
+        {
+          "key": "c3",
+          "label": "Overlay",
+          "description": "Overlay"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "c3": 128
+      }
+    },
+    {
+      "id": 86,
+      "name": "Spots Fade",
+      "description": "Spots, getting bigger and smaller",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Spread",
+          "description": "Spread"
+        },
+        {
+          "key": "c2",
+          "label": "Width",
+          "description": "Width"
+        },
+        {
+          "key": "c3",
+          "label": "Overlay",
+          "description": "Overlay"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "c3": 128
+      }
+    },
+    {
+      "id": 150,
+      "name": "Squared Swirl",
+      "description": "Boxes moving around",
+      "flags": [
+        "2"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Blur",
+          "description": "Blur"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128
+      }
+    },
+    {
+      "id": 39,
+      "name": "Stream",
+      "description": "Flush bands random hues along the string",
+      "flags": [
+        "1"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Zone size",
+          "description": "Zone size"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 61,
+      "name": "Stream 2",
+      "description": "Flush random hues along the string",
+      "flags": [
+        "1"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        }
+      ],
+      "palette": false,
+      "defaults": {
+        "sx": 128
+      }
+    },
+    {
+      "id": 23,
+      "name": "Strobe",
+      "description": "All LEDs are lit in the secondary color, all LEDs flash in a single short burst in primary color",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128
+      }
+    },
+    {
+      "id": 25,
+      "name": "Strobe Mega",
+      "description": "All LEDs are lit in the secondary color, all LEDs flash in several short bursts in primary color",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "ix",
+          "label": "Intensity",
+          "description": "Intensity"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "ix": 128
+      }
+    },
+    {
+      "id": 24,
+      "name": "Strobe Rainbow",
+      "description": "Same as strobe, cycles through the rainbow",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128
+      }
+    },
+    {
+      "id": 166,
+      "name": "Sun Radiation",
+      "description": "The sun! Doesn't support segments.",
+      "flags": [
+        "2"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Variance",
+          "description": "Variance"
+        },
+        {
+          "key": "c2",
+          "label": "Brightness",
+          "description": "Brightness"
+        }
+      ],
+      "palette": false,
+      "defaults": {
+        "c1": 128,
+        "c2": 128
+      }
+    },
+    {
+      "id": 104,
+      "name": "Sunrise",
+      "description": "Simulates a gradual sunrise or sunset. Speed sets: 0 - static sun, 1 - 60: sunrise time in minutes,60 - 120: sunset time in minutes - 60, above: \"breathing\" rise and set",
+      "flags": [
+        "1"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Time [min]",
+          "description": "Time [min]"
+        },
+        {
+          "key": "c2",
+          "label": "Width",
+          "description": "Width"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128
+      }
+    },
+    {
+      "id": 6,
+      "name": "Sweep",
+      "description": "Switches between primary and secondary, switching LEDs one by one, start to end to start",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "ix",
+          "label": "Intensity",
+          "description": "Intensity"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "ix": 128
+      }
+    },
+    {
+      "id": 36,
+      "name": "Sweep Random",
+      "description": "Like Sweep, but uses random colors",
+      "flags": [
+        "1"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128
+      }
+    },
+    {
+      "id": 175,
+      "name": "Swirl",
+      "description": "Several blurred circles. Looks good with pink plasma palette. Supports AGC.",
+      "flags": [
+        "2"
+      ],
+      "colors": [
+        "Bg Swirl"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Sensitivity",
+          "description": "Sensitivity"
+        },
+        {
+          "key": "c2",
+          "label": "Blur",
+          "description": "Blur"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128,
+        "c2": 128
+      }
+    },
+    {
+      "id": 116,
+      "name": "TV Simulator",
+      "description": "TV light spill simulation",
+      "flags": [
+        "1"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "ix",
+          "label": "Intensity",
+          "description": "Intensity"
+        }
+      ],
+      "palette": false,
+      "defaults": {
+        "sx": 128,
+        "ix": 128
+      }
+    },
+    {
+      "id": 173,
+      "name": "Tartan",
+      "description": "Plaid pattern of horizontal and vertical bands. Makes a great kilt.",
+      "flags": [
+        "2"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "X scale",
+          "description": "X scale"
+        },
+        {
+          "key": "c2",
+          "label": "Y scale",
+          "description": "Y scale"
+        },
+        {
+          "key": "c3",
+          "label": "Sharpness",
+          "description": "Sharpness"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "c3": 128
+      }
+    },
+    {
+      "id": 44,
+      "name": "Tetrix",
+      "description": "Falling blocks stack",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Width",
+          "description": "Width"
+        },
+        {
+          "key": "c2",
+          "label": "One color",
+          "description": "One color"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128,
+        "c2": 128
+      }
+    },
+    {
+      "id": 13,
+      "name": "Theater",
+      "description": "Pattern of one lit and two unlit LEDs running",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Gap size",
+          "description": "Gap size"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 14,
+      "name": "Theater Rainbow",
+      "description": "Same as Theater but uses colors of the rainbow",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Gap size",
+          "description": "Gap size"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 35,
+      "name": "Traffic Light",
+      "description": "Emulates a traffic light",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "US style",
+          "description": "US style"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 56,
+      "name": "Tri Fade",
+      "description": "Fades the whole strip from primary color to secondary color to off",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "1",
+        "2",
+        "3"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128
+      }
+    },
+    {
+      "id": 55,
+      "name": "Tri Wipe",
+      "description": "Like Wipe but turns LEDs off as \"third color\"",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "1",
+        "2",
+        "3"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128
+      }
+    },
+    {
+      "id": 17,
+      "name": "Twinkle",
+      "description": "Random LEDs light up in the primary color with secondary as background",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "ix",
+          "label": "Intensity",
+          "description": "Intensity"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "ix": 128
+      }
+    },
+    {
+      "id": 81,
+      "name": "Twinklecat",
+      "description": "Twinkling with fast in / slow out",
+      "flags": [
+        "1"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Twinkle rate",
+          "description": "Twinkle rate"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 80,
+      "name": "Twinklefox",
+      "description": "FastLED gentle twinkling with slow fade in/out",
+      "flags": [
+        "1"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Twinkle rate",
+          "description": "Twinkle rate"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128
+      }
+    },
+    {
+      "id": 106,
+      "name": "Twinkleup",
+      "description": "Twinkle effect with fade-in",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "ix",
+          "label": "Intensity",
+          "description": "Intensity"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "ix": 128
+      }
+    },
+    {
+      "id": 50,
+      "name": "Two Dots",
+      "description": "Two areas sweeping",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "1",
+        "2",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Dot size",
+          "description": "Dot size"
+        },
+        {
+          "key": "c2",
+          "label": "Overlay",
+          "description": "Overlay"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128,
+        "c2": 128
+      }
+    },
+    {
+      "id": 113,
+      "name": "Washing Machine",
+      "description": "Spins, slows, reverses directions",
+      "flags": [
+        "1"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "ix",
+          "label": "Intensity",
+          "description": "Intensity"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "ix": 128
+      }
+    },
+    {
+      "id": 140,
+      "name": "Waterfall",
+      "description": "A volume AND FFT version of a Waterfall that has 'beat' support.",
+      "flags": [
+        "1",
+        "4"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Adjust color",
+          "description": "Adjust color"
+        },
+        {
+          "key": "c2",
+          "label": "Select bin",
+          "description": "Select bin"
+        },
+        {
+          "key": "c3",
+          "label": "Volume (min)",
+          "description": "Volume (min)"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128,
+        "c2": 128,
+        "c3": 128
+      }
+    },
+    {
+      "id": 165,
+      "name": "Waverly",
+      "description": "Noise waves with some sound.",
+      "flags": [
+        "2"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Amplification",
+          "description": "Amplification"
+        },
+        {
+          "key": "c2",
+          "label": "Sensitivity",
+          "description": "Sensitivity"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128
+      }
+    },
+    {
+      "id": 184,
+      "name": "Wavesins",
+      "description": "Beat waves and phase shifting. Looks OK in 2D'ish as well.",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Brightness variation",
+          "description": "Brightness variation"
+        },
+        {
+          "key": "c2",
+          "label": "Starting color",
+          "description": "Starting color"
+        },
+        {
+          "key": "c3",
+          "label": "Range of colors",
+          "description": "Range of colors"
+        },
+        {
+          "key": "o1",
+          "label": "Color variation",
+          "description": "Color variation"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128,
+        "c2": 128,
+        "c3": 128,
+        "o1": 128
+      }
+    },
+    {
+      "id": 127,
+      "name": "Waving Cell",
+      "description": "If a bunch of eucaryotes went to a sports stadium and did the wave, it would look exactly like this.",
+      "flags": [
+        "2"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "c1",
+          "label": "Amplitude 1",
+          "description": "Amplitude 1"
+        },
+        {
+          "key": "c2",
+          "label": "Amplitude 2",
+          "description": "Amplitude 2"
+        },
+        {
+          "key": "c3",
+          "label": "Amplitude 3",
+          "description": "Amplitude 3"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "c1": 128,
+        "c2": 128,
+        "c3": 128
+      }
+    },
+    {
+      "id": 3,
+      "name": "Wipe",
+      "description": "Switches between primary and secondary, switching LEDs one by one, start to end",
+      "flags": [
+        "1"
+      ],
+      "colors": [
+        "Fx",
+        "Bg"
+      ],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        },
+        {
+          "key": "ix",
+          "label": "Intensity",
+          "description": "Intensity"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128,
+        "ix": 128
+      }
+    },
+    {
+      "id": 4,
+      "name": "Wipe Random",
+      "description": "Same as Wipe, but uses random colors",
+      "flags": [
+        "1"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "sx",
+          "label": "Speed",
+          "description": "Speed"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "sx": 128
+      }
+    },
+    {
+      "id": 187,
+      "name": "PS Volcano",
+      "description": "Erupting volcano.",
+      "flags": [
+        "2"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Speed: Particle speed",
+          "description": "Speed: Particle speed"
+        },
+        {
+          "key": "c2",
+          "label": "Intensity: Particles emitted",
+          "description": "Intensity: Particles emitted"
+        },
+        {
+          "key": "c3",
+          "label": "Move: Movement velocity",
+          "description": "Move: Movement velocity"
+        },
+        {
+          "key": "o1",
+          "label": "Bounce: Collision hardness",
+          "description": "Bounce: Collision hardness"
+        },
+        {
+          "key": "o2",
+          "label": "Spread: Emitter variation",
+          "description": "Spread: Emitter variation"
+        },
+        {
+          "key": "o3",
+          "label": "AgeColor: Color by particle age",
+          "description": "AgeColor: Color by particle age"
+        },
+        {
+          "key": "p1",
+          "label": "Walls: Enable side boundaries",
+          "description": "Walls: Enable side boundaries"
+        },
+        {
+          "key": "p2",
+          "label": "Collide: Enable particle-particle collisions",
+          "description": "Collide: Enable particle-particle collisions"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "c3": 128,
+        "o1": 128,
+        "o2": 128,
+        "o3": 128,
+        "p1": 128,
+        "p2": 128
+      }
+    },
+    {
+      "id": 188,
+      "name": "PS Fire",
+      "description": "Versatile and quite realistic fire effect.",
+      "flags": [
+        "2"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Speed: Flame speed",
+          "description": "Speed: Flame speed"
+        },
+        {
+          "key": "c2",
+          "label": "Intensity: Heat intensity",
+          "description": "Intensity: Heat intensity"
+        },
+        {
+          "key": "c3",
+          "label": "Flame height: Vertical reach",
+          "description": "Flame height: Vertical reach"
+        },
+        {
+          "key": "o1",
+          "label": "Wind: Wind speed",
+          "description": "Wind: Wind speed"
+        },
+        {
+          "key": "o2",
+          "label": "Spread: Fire width",
+          "description": "Spread: Fire width"
+        },
+        {
+          "key": "o3",
+          "label": "Smooth: Enable Smoothing/Blurring",
+          "description": "Smooth: Enable Smoothing/Blurring"
+        },
+        {
+          "key": "p1",
+          "label": "Cylinder: Wrap left & right",
+          "description": "Cylinder: Wrap left & right"
+        },
+        {
+          "key": "p2",
+          "label": "Turbulence: Add turbulence",
+          "description": "Turbulence: Add turbulence"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "c3": 128,
+        "o1": 128,
+        "o2": 128,
+        "o3": 128,
+        "p1": 128,
+        "p2": 128
+      }
+    },
+    {
+      "id": 189,
+      "name": "PS Fireworks",
+      "description": "Rockets shooting up and exploding in various ways and colors.",
+      "flags": [
+        "2"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Launches: Rocket launch frequency",
+          "description": "Launches: Rocket launch frequency"
+        },
+        {
+          "key": "c2",
+          "label": "Explosion Size: size of explosion",
+          "description": "Explosion Size: size of explosion"
+        },
+        {
+          "key": "c3",
+          "label": "Fuse: Detonation timer",
+          "description": "Fuse: Detonation timer"
+        },
+        {
+          "key": "o1",
+          "label": "Blur: Trail softness",
+          "description": "Blur: Trail softness"
+        },
+        {
+          "key": "o2",
+          "label": "Gravity: Pull force",
+          "description": "Gravity: Pull force"
+        },
+        {
+          "key": "o3",
+          "label": "Cylinder: Wrap left & right",
+          "description": "Cylinder: Wrap left & right"
+        },
+        {
+          "key": "p1",
+          "label": "Ground: Enable floor",
+          "description": "Ground: Enable floor"
+        },
+        {
+          "key": "p2",
+          "label": "Fast: Doubles speed",
+          "description": "Fast: Doubles speed"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "c3": 128,
+        "o1": 128,
+        "o2": 128,
+        "o3": 128,
+        "p1": 128,
+        "p2": 128
+      }
+    },
+    {
+      "id": 190,
+      "name": "PS Vortex",
+      "description": "Swirling particle vortex effect.",
+      "flags": [
+        "2"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Rotation Speed: Spin velocity",
+          "description": "Rotation Speed: Spin velocity"
+        },
+        {
+          "key": "c2",
+          "label": "Particle Speed: Radial velocity",
+          "description": "Particle Speed: Radial velocity"
+        },
+        {
+          "key": "c3",
+          "label": "Arms: Spiral count",
+          "description": "Arms: Spiral count"
+        },
+        {
+          "key": "o1",
+          "label": "Flip: Direction swap frequency",
+          "description": "Flip: Direction swap frequency"
+        },
+        {
+          "key": "o2",
+          "label": "Nozzle: Emission spread",
+          "description": "Nozzle: Emission spread"
+        },
+        {
+          "key": "o3",
+          "label": "Smear: Full blur",
+          "description": "Smear: Full blur"
+        },
+        {
+          "key": "p1",
+          "label": "Direction: left/right rotation",
+          "description": "Direction: left/right rotation"
+        },
+        {
+          "key": "p2",
+          "label": "Random Flip: Randomize flip intervals",
+          "description": "Random Flip: Randomize flip intervals"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "c3": 128,
+        "o1": 128,
+        "o2": 128,
+        "o3": 128,
+        "p1": 128,
+        "p2": 128
+      }
+    },
+    {
+      "id": 191,
+      "name": "PS Fuzzy Noise",
+      "description": "Organic flowing noise-based particle field.",
+      "flags": [
+        "2"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Speed: Noise change speed",
+          "description": "Speed: Noise change speed"
+        },
+        {
+          "key": "c2",
+          "label": "Particles: Particle count",
+          "description": "Particles: Particle count"
+        },
+        {
+          "key": "c3",
+          "label": "Bounce: Particle hardness",
+          "description": "Bounce: Particle hardness"
+        },
+        {
+          "key": "o1",
+          "label": "Friction: Movement drag",
+          "description": "Friction: Movement drag"
+        },
+        {
+          "key": "o2",
+          "label": "Scale: Noise field size",
+          "description": "Scale: Noise field size"
+        },
+        {
+          "key": "o3",
+          "label": "Cylinder: Wrap left & right",
+          "description": "Cylinder: Wrap left & right"
+        },
+        {
+          "key": "p1",
+          "label": "Smear: Full blur",
+          "description": "Smear: Full blur"
+        },
+        {
+          "key": "p2",
+          "label": "Collide: Enable particle-particle collisions",
+          "description": "Collide: Enable particle-particle collisions"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "c3": 128,
+        "o1": 128,
+        "o2": 128,
+        "o3": 128,
+        "p1": 128,
+        "p2": 128
+      }
+    },
+    {
+      "id": 192,
+      "name": "PS Ballpit",
+      "description": "Falling / bouncing balls simulation.",
+      "flags": [
+        "2"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Speed: Fall speed",
+          "description": "Speed: Fall speed"
+        },
+        {
+          "key": "c2",
+          "label": "Intensity: Ball count",
+          "description": "Intensity: Ball count"
+        },
+        {
+          "key": "c3",
+          "label": "Size: Ball size, max = random",
+          "description": "Size: Ball size, max = random"
+        },
+        {
+          "key": "o1",
+          "label": "Hardness: Ball hardness, sticky if very low",
+          "description": "Hardness: Ball hardness, sticky if very low"
+        },
+        {
+          "key": "o2",
+          "label": "Saturation: Color saturation",
+          "description": "Saturation: Color saturation"
+        },
+        {
+          "key": "o3",
+          "label": "Cylinder: Wrap left & right",
+          "description": "Cylinder: Wrap left & right"
+        },
+        {
+          "key": "p1",
+          "label": "Walls: Side boundaries",
+          "description": "Walls: Side boundaries"
+        },
+        {
+          "key": "p2",
+          "label": "Ground: Bottom floor",
+          "description": "Ground: Bottom floor"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "c3": 128,
+        "o1": 128,
+        "o2": 128,
+        "o3": 128,
+        "p1": 128,
+        "p2": 128
+      }
+    },
+    {
+      "id": 193,
+      "name": "PS Box",
+      "description": "Chaotic particles in a box.",
+      "flags": [
+        "2"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Speed: Direction change rate",
+          "description": "Speed: Direction change rate"
+        },
+        {
+          "key": "c2",
+          "label": "Particles: Count",
+          "description": "Particles: Count"
+        },
+        {
+          "key": "c3",
+          "label": "Tilt: Force strength",
+          "description": "Tilt: Force strength"
+        },
+        {
+          "key": "o1",
+          "label": "Hardness: Bounce hardness",
+          "description": "Hardness: Bounce hardness"
+        },
+        {
+          "key": "o2",
+          "label": "Size: Particle size, max = random",
+          "description": "Size: Particle size, max = random"
+        },
+        {
+          "key": "o3",
+          "label": "Random: Random force instead of circular",
+          "description": "Random: Random force instead of circular"
+        },
+        {
+          "key": "p1",
+          "label": "Washing Machine: Spin back and forth",
+          "description": "Washing Machine: Spin back and forth"
+        },
+        {
+          "key": "p2",
+          "label": "Sloshing: Rock my boat",
+          "description": "Sloshing: Rock my boat"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "c3": 128,
+        "o1": 128,
+        "o2": 128,
+        "o3": 128,
+        "p1": 128,
+        "p2": 128
+      }
+    },
+    {
+      "id": 194,
+      "name": "PS Attractor",
+      "description": "Particles swirling around a black hole.",
+      "flags": [
+        "2",
+        "4"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Mass: Pull-in strength",
+          "description": "Mass: Pull-in strength"
+        },
+        {
+          "key": "c2",
+          "label": "Particles: Count",
+          "description": "Particles: Count"
+        },
+        {
+          "key": "c3",
+          "label": "Size: Particle size",
+          "description": "Size: Particle size"
+        },
+        {
+          "key": "o1",
+          "label": "Collide: Enable particle-particle collisions",
+          "description": "Collide: Enable particle-particle collisions"
+        },
+        {
+          "key": "o2",
+          "label": "Friction: Drag",
+          "description": "Friction: Drag"
+        },
+        {
+          "key": "o3",
+          "label": "AgeColor: Color by particle age",
+          "description": "AgeColor: Color by particle age"
+        },
+        {
+          "key": "p1",
+          "label": "Move: Move the black hole",
+          "description": "Move: Move the black hole"
+        },
+        {
+          "key": "p2",
+          "label": "Swallow: Particles disappear when too close",
+          "description": "Swallow: Particles disappear when too close"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "c3": 128,
+        "o1": 128,
+        "o2": 128,
+        "o3": 128,
+        "p1": 128,
+        "p2": 128
+      }
+    },
+    {
+      "id": 195,
+      "name": "PS Impact",
+      "description": "Colorful meteor shower.",
+      "flags": [
+        "2"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Launches: Meteor launch frequency",
+          "description": "Launches: Meteor launch frequency"
+        },
+        {
+          "key": "c2",
+          "label": "Intensity: Splash size",
+          "description": "Intensity: Splash size"
+        },
+        {
+          "key": "c3",
+          "label": "Force: Impact power",
+          "description": "Force: Impact power"
+        },
+        {
+          "key": "o1",
+          "label": "Hardness: Bounce hardness",
+          "description": "Hardness: Bounce hardness"
+        },
+        {
+          "key": "o2",
+          "label": "Blur: Motion blur",
+          "description": "Blur: Motion blur"
+        },
+        {
+          "key": "o3",
+          "label": "Cylinder: Wrap left & right",
+          "description": "Cylinder: Wrap left & right"
+        },
+        {
+          "key": "p1",
+          "label": "Walls: Side collision",
+          "description": "Walls: Side collision"
+        },
+        {
+          "key": "p2",
+          "label": "Collide: Enable particle-particle collisions",
+          "description": "Collide: Enable particle-particle collisions"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "c3": 128,
+        "o1": 128,
+        "o2": 128,
+        "o3": 128,
+        "p1": 128,
+        "p2": 128
+      }
+    },
+    {
+      "id": 196,
+      "name": "PS Waterfall",
+      "description": "Flowing waterfall simulation.",
+      "flags": [
+        "2"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Speed: Flow velocity",
+          "description": "Speed: Flow velocity"
+        },
+        {
+          "key": "c2",
+          "label": "Intensity: Water density",
+          "description": "Intensity: Water density"
+        },
+        {
+          "key": "c3",
+          "label": "Variation: Flow randomness",
+          "description": "Variation: Flow randomness"
+        },
+        {
+          "key": "o1",
+          "label": "Collide: Enable particle-particle collisions",
+          "description": "Collide: Enable particle-particle collisions"
+        },
+        {
+          "key": "o2",
+          "label": "Position: Waterfall position left/right",
+          "description": "Position: Waterfall position left/right"
+        },
+        {
+          "key": "o3",
+          "label": "Cylinder: Wrap left & right",
+          "description": "Cylinder: Wrap left & right"
+        },
+        {
+          "key": "p1",
+          "label": "Walls: Side collision",
+          "description": "Walls: Side collision"
+        },
+        {
+          "key": "p2",
+          "label": "Ground: Splash floor",
+          "description": "Ground: Splash floor"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "c3": 128,
+        "o1": 128,
+        "o2": 128,
+        "o3": 128,
+        "p1": 128,
+        "p2": 128
+      }
+    },
+    {
+      "id": 197,
+      "name": "PS Spray",
+      "description": "Directional particle spray.",
+      "flags": [
+        "2",
+        "4"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Speed: Emit velocity",
+          "description": "Speed: Emit velocity"
+        },
+        {
+          "key": "c2",
+          "label": "Intensity: Emit amount",
+          "description": "Intensity: Emit amount"
+        },
+        {
+          "key": "c3",
+          "label": "Left/Right: Spray position",
+          "description": "Left/Right: Spray position"
+        },
+        {
+          "key": "o1",
+          "label": "Up/Down: Spray position",
+          "description": "Up/Down: Spray position"
+        },
+        {
+          "key": "o2",
+          "label": "Angle: Emit angle",
+          "description": "Angle: Emit angle"
+        },
+        {
+          "key": "o3",
+          "label": "Gravity: Force",
+          "description": "Gravity: Force"
+        },
+        {
+          "key": "p1",
+          "label": "Cylinder/Square: wrap or bounce left & right",
+          "description": "Cylinder/Square: wrap or bounce left & right"
+        },
+        {
+          "key": "p2",
+          "label": "Collide: Enable particle-particle collisions",
+          "description": "Collide: Enable particle-particle collisions"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "c3": 128,
+        "o1": 128,
+        "o2": 128,
+        "o3": 128,
+        "p1": 128,
+        "p2": 128
+      }
+    },
+    {
+      "id": 198,
+      "name": "PS GEQ 2D",
+      "description": "Particle based audio-reactive equalizer.",
+      "flags": [
+        "2",
+        "4"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Speed: Shoot up speed",
+          "description": "Speed: Shoot up speed"
+        },
+        {
+          "key": "c2",
+          "label": "Intensity: Emit amount",
+          "description": "Intensity: Emit amount"
+        },
+        {
+          "key": "c3",
+          "label": "Diverge: Spray spread",
+          "description": "Diverge: Spray spread"
+        },
+        {
+          "key": "o1",
+          "label": "Bounce: Ground bounce",
+          "description": "Bounce: Ground bounce"
+        },
+        {
+          "key": "o2",
+          "label": "Gravity: Pull down force",
+          "description": "Gravity: Pull down force"
+        },
+        {
+          "key": "o3",
+          "label": "Cylinder: Wrap left & right",
+          "description": "Cylinder: Wrap left & right"
+        },
+        {
+          "key": "p1",
+          "label": "Walls: Side collision",
+          "description": "Walls: Side collision"
+        },
+        {
+          "key": "p2",
+          "label": "Floor: Enable Floor",
+          "description": "Floor: Enable Floor"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "c3": 128,
+        "o1": 128,
+        "o2": 128,
+        "o3": 128,
+        "p1": 128,
+        "p2": 128
+      }
+    },
+    {
+      "id": 199,
+      "name": "PS GEQ Nova",
+      "description": "Radial / Rotating audio-reactive equalizer.",
+      "flags": [
+        "2",
+        "4"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Speed: Emit speed",
+          "description": "Speed: Emit speed"
+        },
+        {
+          "key": "c2",
+          "label": "Intensity: Emit amount",
+          "description": "Intensity: Emit amount"
+        },
+        {
+          "key": "c3",
+          "label": "Rotation Speed: Spin",
+          "description": "Rotation Speed: Spin"
+        },
+        {
+          "key": "o1",
+          "label": "Color Change: Hue shift speed",
+          "description": "Color Change: Hue shift speed"
+        },
+        {
+          "key": "o2",
+          "label": "Nozzle: Divergence rate",
+          "description": "Nozzle: Divergence rate"
+        },
+        {
+          "key": "o3",
+          "label": "Direction: Spin direction",
+          "description": "Direction: Spin direction"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "c3": 128,
+        "o1": 128,
+        "o2": 128,
+        "o3": 128
+      }
+    },
+    {
+      "id": 200,
+      "name": "PS Ghost Rider",
+      "description": "Spiraling trail effect like the original with more options.",
+      "flags": [
+        "2"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Speed: Travel velocity",
+          "description": "Speed: Travel velocity"
+        },
+        {
+          "key": "c2",
+          "label": "Spiral: Path curl rate",
+          "description": "Spiral: Path curl rate"
+        },
+        {
+          "key": "c3",
+          "label": "Blur: Motion blur amount",
+          "description": "Blur: Motion blur amount"
+        },
+        {
+          "key": "o1",
+          "label": "Color Cycle: Hue shift rate",
+          "description": "Color Cycle: Hue shift rate"
+        },
+        {
+          "key": "o2",
+          "label": "Spread: Trail divergence",
+          "description": "Spread: Trail divergence"
+        },
+        {
+          "key": "o3",
+          "label": "AgeColor: Color by particle age",
+          "description": "AgeColor: Color by particle age"
+        },
+        {
+          "key": "p1",
+          "label": "Walls: Bounce on boundaries",
+          "description": "Walls: Bounce on boundaries"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "c3": 128,
+        "o1": 128,
+        "o2": 128,
+        "o3": 128,
+        "p1": 128
+      }
+    },
+    {
+      "id": 201,
+      "name": "PS Blobs",
+      "description": "Blobs moving around randomly.",
+      "flags": [
+        "2",
+        "4"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Speed: Movement velocity",
+          "description": "Speed: Movement velocity"
+        },
+        {
+          "key": "c2",
+          "label": "Blobs: Blob count",
+          "description": "Blobs: Blob count"
+        },
+        {
+          "key": "c3",
+          "label": "Size: Radius",
+          "description": "Size: Radius"
+        },
+        {
+          "key": "o1",
+          "label": "Life: Respawn interval",
+          "description": "Life: Respawn interval"
+        },
+        {
+          "key": "o2",
+          "label": "Blur: Motion blur",
+          "description": "Blur: Motion blur"
+        },
+        {
+          "key": "o3",
+          "label": "Wobble: Cycle shape",
+          "description": "Wobble: Cycle shape"
+        },
+        {
+          "key": "p1",
+          "label": "Collide: Enable collisions",
+          "description": "Collide: Enable collisions"
+        },
+        {
+          "key": "p2",
+          "label": "Pulsate: Cycle size",
+          "description": "Pulsate: Cycle size"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "c3": 128,
+        "o1": 128,
+        "o2": 128,
+        "o3": 128,
+        "p1": 128,
+        "p2": 128
+      }
+    },
+    {
+      "id": 217,
+      "name": "PS Galaxy",
+      "description": "Rotating galaxy-style star field with \"hyper speed\" option.",
+      "flags": [
+        "2"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Speed: Star speed",
+          "description": "Speed: Star speed"
+        },
+        {
+          "key": "c2",
+          "label": "Intensity: Emit amount",
+          "description": "Intensity: Emit amount"
+        },
+        {
+          "key": "c3",
+          "label": "Size: Star size",
+          "description": "Size: Star size"
+        },
+        {
+          "key": "o1",
+          "label": "Color: Color shift speed",
+          "description": "Color: Color shift speed"
+        },
+        {
+          "key": "o2",
+          "label": "Starfield: Hyper Speed",
+          "description": "Starfield: Hyper Speed"
+        },
+        {
+          "key": "o3",
+          "label": "Trace: Motion blur",
+          "description": "Trace: Motion blur"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "c3": 128,
+        "o1": 128,
+        "o2": 128,
+        "o3": 128
+      }
+    },
+    {
+      "id": 202,
+      "name": "PS DripDrop",
+      "description": "Dripping liquid particle effect, combines the classic \"Drip\" and \"Rain\" effects with many additional options",
+      "flags": [
+        "1"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Speed: Fall speed",
+          "description": "Speed: Fall speed"
+        },
+        {
+          "key": "c2",
+          "label": "Intensity: Drop frequency",
+          "description": "Intensity: Drop frequency"
+        },
+        {
+          "key": "c3",
+          "label": "Splash: Splash size",
+          "description": "Splash: Splash size"
+        },
+        {
+          "key": "o1",
+          "label": "Blur: Motion blur",
+          "description": "Blur: Motion blur"
+        },
+        {
+          "key": "o2",
+          "label": "Gravity: Pull down force",
+          "description": "Gravity: Pull down force"
+        },
+        {
+          "key": "o3",
+          "label": "Rain: Rain mode",
+          "description": "Rain: Rain mode"
+        },
+        {
+          "key": "p1",
+          "label": "PushSplash: Collisions on splash",
+          "description": "PushSplash: Collisions on splash"
+        },
+        {
+          "key": "p2",
+          "label": "Smooth: 2-pixel interpolation",
+          "description": "Smooth: 2-pixel interpolation"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "c3": 128,
+        "o1": 128,
+        "o2": 128,
+        "o3": 128,
+        "p1": 128,
+        "p2": 128
+      }
+    },
+    {
+      "id": 203,
+      "name": "PS Pinball",
+      "description": "Pinball-style bouncing particles.",
+      "flags": [
+        "1"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Speed: Shoot speed",
+          "description": "Speed: Shoot speed"
+        },
+        {
+          "key": "c2",
+          "label": "Bounce: Ball hardness",
+          "description": "Bounce: Ball hardness"
+        },
+        {
+          "key": "c3",
+          "label": "Size: Ball size",
+          "description": "Size: Ball size"
+        },
+        {
+          "key": "o1",
+          "label": "Blur: Trail length",
+          "description": "Blur: Trail length"
+        },
+        {
+          "key": "o2",
+          "label": "Gravity: Pull down force",
+          "description": "Gravity: Pull down force"
+        },
+        {
+          "key": "o3",
+          "label": "Collide: Enable collisions",
+          "description": "Collide: Enable collisions"
+        },
+        {
+          "key": "p1",
+          "label": "Rolling: Rolling Balls style",
+          "description": "Rolling: Rolling Balls style"
+        },
+        {
+          "key": "p2",
+          "label": "Position Color: Color by position",
+          "description": "Position Color: Color by position"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "c3": 128,
+        "o1": 128,
+        "o2": 128,
+        "o3": 128,
+        "p1": 128,
+        "p2": 128
+      }
+    },
+    {
+      "id": 204,
+      "name": "PS Dancing Shadows",
+      "description": "Shadows rushing accross the strip.",
+      "flags": [
+        "1"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Speed: Movement speed",
+          "description": "Speed: Movement speed"
+        },
+        {
+          "key": "c2",
+          "label": "Intensity: Number of ghosts",
+          "description": "Intensity: Number of ghosts"
+        },
+        {
+          "key": "c3",
+          "label": "Blur: Motion blurring",
+          "description": "Blur: Motion blurring"
+        },
+        {
+          "key": "o1",
+          "label": "Color Cycle: Hue shift",
+          "description": "Color Cycle: Hue shift"
+        },
+        {
+          "key": "o2",
+          "label": "Smear: Maximum blur",
+          "description": "Smear: Maximum blur"
+        },
+        {
+          "key": "o3",
+          "label": "Position Color: Color by position",
+          "description": "Position Color: Color by position"
+        },
+        {
+          "key": "p1",
+          "label": "Smooth: 2-pixel interpolation",
+          "description": "Smooth: 2-pixel interpolation"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "c3": 128,
+        "o1": 128,
+        "o2": 128,
+        "o3": 128,
+        "p1": 128
+      }
+    },
+    {
+      "id": 205,
+      "name": "PS Fireworks 1D",
+      "description": "One-dimensional fireworks effect.",
+      "flags": [
+        "1"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Gravity: Pull down speed",
+          "description": "Gravity: Pull down speed"
+        },
+        {
+          "key": "c2",
+          "label": "Explosion: Blast size",
+          "description": "Explosion: Blast size"
+        },
+        {
+          "key": "c3",
+          "label": "Firing side: Starting point prefrence",
+          "description": "Firing side: Starting point prefrence"
+        },
+        {
+          "key": "o1",
+          "label": "Blur: Motion blur",
+          "description": "Blur: Motion blur"
+        },
+        {
+          "key": "o2",
+          "label": "Color: 0-15: desaturated, 16-23: full color, 24-30: color by speed, max: color by age or color by position, depending on \"colorful\" check",
+          "description": "Color: 0-15: desaturated, 16-23: full color, 24-30: color by speed, max: color by age or color by position, depending on \"colorful\" check"
+        },
+        {
+          "key": "o3",
+          "label": "Colorful: Random color (may override color slider)",
+          "description": "Colorful: Random color (may override color slider)"
+        },
+        {
+          "key": "p1",
+          "label": "Trail: Exhaust trail",
+          "description": "Trail: Exhaust trail"
+        },
+        {
+          "key": "p2",
+          "label": "Smooth: 2-pixel interpolation",
+          "description": "Smooth: 2-pixel interpolation"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "c3": 128,
+        "o1": 128,
+        "o2": 128,
+        "o3": 128,
+        "p1": 128,
+        "p2": 128
+      }
+    },
+    {
+      "id": 206,
+      "name": "PS Sparkler",
+      "description": "Versatile sparkler effect.",
+      "flags": [
+        "1"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Move: Emitter speed",
+          "description": "Move: Emitter speed"
+        },
+        {
+          "key": "c2",
+          "label": "Intensity: Fade speed",
+          "description": "Intensity: Fade speed"
+        },
+        {
+          "key": "c3",
+          "label": "Saturation: Color saturation",
+          "description": "Saturation: Color saturation"
+        },
+        {
+          "key": "o1",
+          "label": "Blur: Motion blur",
+          "description": "Blur: Motion blur"
+        },
+        {
+          "key": "o2",
+          "label": "Sparklers: Sparkle emitter count",
+          "description": "Sparklers: Sparkle emitter count"
+        },
+        {
+          "key": "o3",
+          "label": "Slide: Moving sparks",
+          "description": "Slide: Moving sparks"
+        },
+        {
+          "key": "p1",
+          "label": "Bounce: Edge bounce",
+          "description": "Bounce: Edge bounce"
+        },
+        {
+          "key": "p2",
+          "label": "Large: Large size sparks",
+          "description": "Large: Large size sparks"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "c3": 128,
+        "o1": 128,
+        "o2": 128,
+        "o3": 128,
+        "p1": 128,
+        "p2": 128
+      }
+    },
+    {
+      "id": 207,
+      "name": "PS Hourglass",
+      "description": "Particles falling like sand in an hourglass.",
+      "flags": [
+        "1"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Interval: Drop interval in 1/10s (10=1s, 20=2s)",
+          "description": "Interval: Drop interval in 1/10s (10=1s, 20=2s)"
+        },
+        {
+          "key": "c2",
+          "label": "Density: Particle count",
+          "description": "Density: Particle count"
+        },
+        {
+          "key": "c3",
+          "label": "Color: set one of the 8 color modes:",
+          "description": "Color: set one of the 8 color modes:"
+        },
+        {
+          "key": "o1",
+          "label": "0-31: fixed color from palette",
+          "description": "0-31: fixed color from palette"
+        },
+        {
+          "key": "o2",
+          "label": "32-63: single color",
+          "description": "32-63: single color"
+        },
+        {
+          "key": "o3",
+          "label": "64-95: bi-colored",
+          "description": "64-95: bi-colored"
+        },
+        {
+          "key": "p1",
+          "label": "96-127: tri-colored",
+          "description": "96-127: tri-colored"
+        },
+        {
+          "key": "p2",
+          "label": "128-159: gradient",
+          "description": "128-159: gradient"
+        },
+        {
+          "key": "p3",
+          "label": "160-191: multi gradient",
+          "description": "160-191: multi gradient"
+        },
+        {
+          "key": "p4",
+          "label": "192-223: moving gradient",
+          "description": "192-223: moving gradient"
+        },
+        {
+          "key": "p5",
+          "label": "224-255: color by position",
+          "description": "224-255: color by position"
+        },
+        {
+          "key": "p6",
+          "label": "Blur: Motion blur",
+          "description": "Blur: Motion blur"
+        },
+        {
+          "key": "p7",
+          "label": "Gravity: Fall speed",
+          "description": "Gravity: Fall speed"
+        },
+        {
+          "key": "p8",
+          "label": "Colorflip: Flip color when falling",
+          "description": "Colorflip: Flip color when falling"
+        },
+        {
+          "key": "p9",
+          "label": "Start: Auto start (pause if unchecked)",
+          "description": "Start: Auto start (pause if unchecked)"
+        },
+        {
+          "key": "p10",
+          "label": "Fast Reset: Move to initial position fast",
+          "description": "Fast Reset: Move to initial position fast"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "c3": 128,
+        "o1": 128,
+        "o2": 128,
+        "o3": 128,
+        "p1": 128,
+        "p2": 128,
+        "p3": 128,
+        "p4": 128,
+        "p5": 128,
+        "p6": 128,
+        "p7": 128,
+        "p8": 128,
+        "p9": 128,
+        "p10": 128
+      }
+    },
+    {
+      "id": 208,
+      "name": "PS Spray 1D",
+      "description": "Spray emitter: choose your settings.",
+      "flags": [
+        "1"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Speed(+/-): Emit velocity (upd/down)",
+          "description": "Speed(+/-): Emit velocity (upd/down)"
+        },
+        {
+          "key": "c2",
+          "label": "Intensity: Emit amount",
+          "description": "Intensity: Emit amount"
+        },
+        {
+          "key": "c3",
+          "label": "Position: Spray position",
+          "description": "Position: Spray position"
+        },
+        {
+          "key": "o1",
+          "label": "Blur: Motion blur",
+          "description": "Blur: Motion blur"
+        },
+        {
+          "key": "o2",
+          "label": "Gravity(+/-): Pull force direction",
+          "description": "Gravity(+/-): Pull force direction"
+        },
+        {
+          "key": "o3",
+          "label": "AgeColor: Color by age",
+          "description": "AgeColor: Color by age"
+        },
+        {
+          "key": "p1",
+          "label": "Bounce: Edge bounce",
+          "description": "Bounce: Edge bounce"
+        },
+        {
+          "key": "p2",
+          "label": "Position Color: Color by position",
+          "description": "Position Color: Color by position"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "c3": 128,
+        "o1": 128,
+        "o2": 128,
+        "o3": 128,
+        "p1": 128,
+        "p2": 128
+      }
+    },
+    {
+      "id": 209,
+      "name": "PS 1D Balance",
+      "description": "Particles flowing back and forth as if the LEDs were reacting to tilt.",
+      "flags": [
+        "1"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Speed: Tilt speed",
+          "description": "Speed: Tilt speed"
+        },
+        {
+          "key": "c2",
+          "label": "Intensity: Number of Particles",
+          "description": "Intensity: Number of Particles"
+        },
+        {
+          "key": "c3",
+          "label": "Hardness: Collision hardness",
+          "description": "Hardness: Collision hardness"
+        },
+        {
+          "key": "o1",
+          "label": "Blur: Motion blur",
+          "description": "Blur: Motion blur"
+        },
+        {
+          "key": "o2",
+          "label": "Tilt: Tilt strength",
+          "description": "Tilt: Tilt strength"
+        },
+        {
+          "key": "o3",
+          "label": "Position Color: Color by position",
+          "description": "Position Color: Color by position"
+        },
+        {
+          "key": "p1",
+          "label": "Wrap: Loop edges",
+          "description": "Wrap: Loop edges"
+        },
+        {
+          "key": "p2",
+          "label": "Random: Randomize tilt",
+          "description": "Random: Randomize tilt"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "c3": 128,
+        "o1": 128,
+        "o2": 128,
+        "o3": 128,
+        "p1": 128,
+        "p2": 128
+      }
+    },
+    {
+      "id": 210,
+      "name": "PS Chase",
+      "description": "Particles chasing along the strip in a regular pattern.",
+      "flags": [
+        "1"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Speed: Velocity",
+          "description": "Speed: Velocity"
+        },
+        {
+          "key": "c2",
+          "label": "Density: Spacing",
+          "description": "Density: Spacing"
+        },
+        {
+          "key": "c3",
+          "label": "Size: Particle width",
+          "description": "Size: Particle width"
+        },
+        {
+          "key": "o1",
+          "label": "Hue: Color interval, max = random",
+          "description": "Hue: Color interval, max = random"
+        },
+        {
+          "key": "o2",
+          "label": "Blur: Motion blur",
+          "description": "Blur: Motion blur"
+        },
+        {
+          "key": "o3",
+          "label": "Playful: Changes hue, size, speed and density over time",
+          "description": "Playful: Changes hue, size, speed and density over time"
+        },
+        {
+          "key": "p1",
+          "label": "Position Color: Color by position",
+          "description": "Position Color: Color by position"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "c3": 128,
+        "o1": 128,
+        "o2": 128,
+        "o3": 128,
+        "p1": 128
+      }
+    },
+    {
+      "id": 211,
+      "name": "PS Starburst",
+      "description": "Exploding starburst particles.",
+      "flags": [
+        "1"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Chance: Blast frequency",
+          "description": "Chance: Blast frequency"
+        },
+        {
+          "key": "c2",
+          "label": "Fragments: Number of star fragments",
+          "description": "Fragments: Number of star fragments"
+        },
+        {
+          "key": "c3",
+          "label": "Size: Fragment size",
+          "description": "Size: Fragment size"
+        },
+        {
+          "key": "o1",
+          "label": "Blur: Motion blur",
+          "description": "Blur: Motion blur"
+        },
+        {
+          "key": "o2",
+          "label": "Cooling: Fade time",
+          "description": "Cooling: Fade time"
+        },
+        {
+          "key": "o3",
+          "label": "Gravity: Pull fragments down",
+          "description": "Gravity: Pull fragments down"
+        },
+        {
+          "key": "p1",
+          "label": "Colorful: Random colors",
+          "description": "Colorful: Random colors"
+        },
+        {
+          "key": "p2",
+          "label": "Push: Enable collisions",
+          "description": "Push: Enable collisions"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "c3": 128,
+        "o1": 128,
+        "o2": 128,
+        "o3": 128,
+        "p1": 128,
+        "p2": 128
+      }
+    },
+    {
+      "id": 212,
+      "name": "PS GEQ 1D",
+      "description": "One-dimensional audio equalizer.",
+      "flags": [
+        "1",
+        "4"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Speed: Particle speed",
+          "description": "Speed: Particle speed"
+        },
+        {
+          "key": "c2",
+          "label": "Intensity: Particle count",
+          "description": "Intensity: Particle count"
+        },
+        {
+          "key": "c3",
+          "label": "Size: Particle size",
+          "description": "Size: Particle size"
+        },
+        {
+          "key": "o1",
+          "label": "Blur: Motion blur",
+          "description": "Blur: Motion blur"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "c3": 128,
+        "o1": 128
+      }
+    },
+    {
+      "id": 213,
+      "name": "PS Fire 1D",
+      "description": "One-dimensional particle fire effect.",
+      "flags": [
+        "1"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Speed: Flame velocity",
+          "description": "Speed: Flame velocity"
+        },
+        {
+          "key": "c2",
+          "label": "Intensity: Heat level",
+          "description": "Intensity: Heat level"
+        },
+        {
+          "key": "c3",
+          "label": "Cooling: Heat dissipation",
+          "description": "Cooling: Heat dissipation"
+        },
+        {
+          "key": "o1",
+          "label": "Blur: Motion blur",
+          "description": "Blur: Motion blur"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "c3": 128,
+        "o1": 128
+      }
+    },
+    {
+      "id": 214,
+      "name": "PS Sonic Stream",
+      "description": "Flowing audio-reactive stream.",
+      "flags": [
+        "1",
+        "4"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Speed: Flow speed",
+          "description": "Speed: Flow speed"
+        },
+        {
+          "key": "c2",
+          "label": "Intensity: Emit amount and sensitivity",
+          "description": "Intensity: Emit amount and sensitivity"
+        },
+        {
+          "key": "c3",
+          "label": "Color: Hue increment, min=white, max=color by position",
+          "description": "Color: Hue increment, min=white, max=color by position"
+        },
+        {
+          "key": "o1",
+          "label": "Blur: Motion blur",
+          "description": "Blur: Motion blur"
+        },
+        {
+          "key": "o2",
+          "label": "Bin: Frequency to react to",
+          "description": "Bin: Frequency to react to"
+        },
+        {
+          "key": "o3",
+          "label": "Mod: Color modulation (mid frequencies)",
+          "description": "Mod: Color modulation (mid frequencies)"
+        },
+        {
+          "key": "p1",
+          "label": "Filter: Audio filtering",
+          "description": "Filter: Audio filtering"
+        },
+        {
+          "key": "p2",
+          "label": "Push: Push instead of flow",
+          "description": "Push: Push instead of flow"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "c3": 128,
+        "o1": 128,
+        "o2": 128,
+        "o3": 128,
+        "p1": 128,
+        "p2": 128
+      }
+    },
+    {
+      "id": 215,
+      "name": "PS Sonic Boom",
+      "description": "Audio triggered particle bursts.",
+      "flags": [
+        "1",
+        "4"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Speed: Expansion speed",
+          "description": "Speed: Expansion speed"
+        },
+        {
+          "key": "c2",
+          "label": "Intensity: Boom size",
+          "description": "Intensity: Boom size"
+        },
+        {
+          "key": "c3",
+          "label": "Color: Hue increment, min=white, max=color by position",
+          "description": "Color: Hue increment, min=white, max=color by position"
+        },
+        {
+          "key": "o1",
+          "label": "Position: Below mid level: fixed position, above: advance per beat, max=random",
+          "description": "Position: Below mid level: fixed position, above: advance per beat, max=random"
+        },
+        {
+          "key": "o2",
+          "label": "Bin: Frequency to react to",
+          "description": "Bin: Frequency to react to"
+        },
+        {
+          "key": "o3",
+          "label": "Mod: Color modulation (mid frequencies)",
+          "description": "Mod: Color modulation (mid frequencies)"
+        },
+        {
+          "key": "p1",
+          "label": "Filter: Audio filtering",
+          "description": "Filter: Audio filtering"
+        },
+        {
+          "key": "p2",
+          "label": "Blur: Motion blur",
+          "description": "Blur: Motion blur"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "c3": 128,
+        "o1": 128,
+        "o2": 128,
+        "o3": 128,
+        "p1": 128,
+        "p2": 128
+      }
+    },
+    {
+      "id": 216,
+      "name": "PS Springy",
+      "description": "Particles connected by springs.",
+      "flags": [
+        "1"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Stiffness: Spring tension",
+          "description": "Stiffness: Spring tension"
+        },
+        {
+          "key": "c2",
+          "label": "Damping: Dampen oscillations",
+          "description": "Damping: Dampen oscillations"
+        },
+        {
+          "key": "c3",
+          "label": "Density: Particle count",
+          "description": "Density: Particle count"
+        },
+        {
+          "key": "o1",
+          "label": "Hue: Color gradient, 0=color by density",
+          "description": "Hue: Color gradient, 0=color by density"
+        },
+        {
+          "key": "o2",
+          "label": "Mode: Excitation:",
+          "description": "Mode: Excitation:"
+        },
+        {
+          "key": "o3",
+          "label": "Pulse: 0-5 apply at start, 6-10 apply at center",
+          "description": "Pulse: 0-5 apply at start, 6-10 apply at center"
+        },
+        {
+          "key": "p1",
+          "label": "Wave: 11-20 apply at start, 21-30 apply at center",
+          "description": "Wave: 11-20 apply at start, 21-30 apply at center"
+        },
+        {
+          "key": "p2",
+          "label": ">30 apply random pulse",
+          "description": ">30 apply random pulse"
+        },
+        {
+          "key": "p3",
+          "label": "Smear: Full blur",
+          "description": "Smear: Full blur"
+        },
+        {
+          "key": "p4",
+          "label": "XL: Large particles",
+          "description": "XL: Large particles"
+        },
+        {
+          "key": "p5",
+          "label": "AR: Audio reactive mode",
+          "description": "AR: Audio reactive mode"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "c3": 128,
+        "o1": 128,
+        "o2": 128,
+        "o3": 128,
+        "p1": 128,
+        "p2": 128,
+        "p3": 128,
+        "p4": 128,
+        "p5": 128
+      }
+    },
+    {
+      "id": 161,
+      "name": "Shimmer",
+      "description": "A shimmer moving accross the strip with optional modulators.",
+      "flags": [
+        "1"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Speed: Movement speed",
+          "description": "Speed: Movement speed"
+        },
+        {
+          "key": "c2",
+          "label": "Interval: Pause time",
+          "description": "Interval: Pause time"
+        },
+        {
+          "key": "c3",
+          "label": "Size: Width",
+          "description": "Size: Width"
+        },
+        {
+          "key": "o1",
+          "label": "Granular: Granularity size",
+          "description": "Granular: Granularity size"
+        },
+        {
+          "key": "o2",
+          "label": "Flow: Granularity movement",
+          "description": "Flow: Granularity movement"
+        },
+        {
+          "key": "o3",
+          "label": "Zebra: Regular stripes",
+          "description": "Zebra: Regular stripes"
+        },
+        {
+          "key": "p1",
+          "label": "Reverse: Invert direction",
+          "description": "Reverse: Invert direction"
+        },
+        {
+          "key": "p2",
+          "label": "Sporadic: Randomize intervals",
+          "description": "Sporadic: Randomize intervals"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "c3": 128,
+        "o1": 128,
+        "o2": 128,
+        "o3": 128,
+        "p1": 128,
+        "p2": 128
+      }
+    },
+    {
+      "id": 218,
+      "name": "Color Clouds",
+      "description": "Soft and slow evolving color cloud effect.",
+      "flags": [
+        "1"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Speed: Cloud movement",
+          "description": "Speed: Cloud movement"
+        },
+        {
+          "key": "c2",
+          "label": "Intensity: Color change speed",
+          "description": "Intensity: Color change speed"
+        },
+        {
+          "key": "c3",
+          "label": "Clouds: Number of clouds",
+          "description": "Clouds: Number of clouds"
+        },
+        {
+          "key": "o1",
+          "label": "Colors: Color variation",
+          "description": "Colors: Color variation"
+        },
+        {
+          "key": "o2",
+          "label": "Distance: Cloud spacing",
+          "description": "Distance: Cloud spacing"
+        },
+        {
+          "key": "o3",
+          "label": "Cozy: Calmer clouds",
+          "description": "Cozy: Calmer clouds"
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "c3": 128,
+        "o1": 128,
+        "o2": 128,
+        "o3": 128
+      }
+    },
+    {
+      "id": 219,
+      "name": "Slow Transition",
+      "description": "Very slow transitions up to 255 minutes",
+      "flags": [
+        "1"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Time (min): Transition time in minutes",
+          "description": "Time (min): Transition time in minutes"
+        },
+        {
+          "key": "c2",
+          "label": "Sweep: Sweeping color change",
+          "description": "Sweep: Sweeping color change"
+        },
+        {
+          "key": "c3",
+          "label": "Exmple: Create a preset with \"Solid\" FX and the starting color. Create a second preset with this FX and the end color/palette, set the fade time to 10. Create a playlist of these two presets: \"Solid\" preset 1s duration, set \"Slow Transition\" preset as end preset.",
+          "description": "Exmple: Create a preset with \"Solid\" FX and the starting color. Create a second preset with this FX and the end color/palette, set the fade time to 10. Create a playlist of these two presets: \"Solid\" preset 1s duration, set \"Slow Transition\" preset as end preset."
+        }
+      ],
+      "palette": true,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "c3": 128
+      }
+    },
+    {
+      "id": 151,
+      "name": "PacMan",
+      "description": "Pixel based Pac-Man.",
+      "flags": [
+        "1"
+      ],
+      "colors": [],
+      "parameters": [
+        {
+          "key": "c1",
+          "label": "Speed: Effect speed",
+          "description": "Speed: Effect speed"
+        },
+        {
+          "key": "c2",
+          "label": "# of PowerDots: Power-up dot density",
+          "description": "# of PowerDots: Power-up dot density"
+        },
+        {
+          "key": "c3",
+          "label": "Blink distance: Ghost start blinking distance",
+          "description": "Blink distance: Ghost start blinking distance"
+        },
+        {
+          "key": "o1",
+          "label": "Blur: Blurring",
+          "description": "Blur: Blurring"
+        },
+        {
+          "key": "o2",
+          "label": "# of Ghost: Number of ghosts",
+          "description": "# of Ghost: Number of ghosts"
+        },
+        {
+          "key": "o3",
+          "label": "Dots: Enable dots",
+          "description": "Dots: Enable dots"
+        },
+        {
+          "key": "p1",
+          "label": "Smear: Persistant tails",
+          "description": "Smear: Persistant tails"
+        },
+        {
+          "key": "p2",
+          "label": "Compact Narrow dots",
+          "description": "Compact Narrow dots"
+        }
+      ],
+      "palette": false,
+      "defaults": {
+        "c1": 128,
+        "c2": 128,
+        "c3": 128,
+        "o1": 128,
+        "o2": 128,
+        "o3": 128,
+        "p1": 128,
+        "p2": 128
+      }
+    }
+  ],
+  "palettes": [
+    {
+      "id": 0,
+      "name": "Default",
+      "description": "The palette is automatically selected depending on the effect. For most effects, this is the primary color"
+    },
+    {
+      "id": 2,
+      "name": "Color 1",
+      "description": "A palette consisting only of the primary color"
+    },
+    {
+      "id": 4,
+      "name": "Color Gradient",
+      "description": "A palette which is a mixture of all segment colors"
+    },
+    {
+      "id": 3,
+      "name": "Colors 1&2",
+      "description": "Consists of the primary and secondary color"
+    },
+    {
+      "id": 5,
+      "name": "Colors Only",
+      "description": "Contains primary, secondary and tertiary colors"
+    },
+    {
+      "id": 1,
+      "name": "Random Cycle",
+      "description": "The palette changes to a random one every few seconds. Subject to change"
+    },
+    {
+      "id": 18,
+      "name": "Analogous",
+      "description": "Red running on blue"
+    },
+    {
+      "id": 46,
+      "name": "April Night",
+      "description": "Dark blue background with colorful snowflakes"
+    },
+    {
+      "id": 63,
+      "name": "Aqua Flash",
+      "description": "Aqua gradient with a flash of yellow and white"
+    },
+    {
+      "id": 51,
+      "name": "Atlantica",
+      "description": "Greens & Blues of the ocean"
+    },
+    {
+      "id": 50,
+      "name": "Aurora",
+      "description": "Greens on dark blue"
+    },
+    {
+      "id": 55,
+      "name": "Aurora 2",
+      "description": "Aurora with some pinks & blue"
+    },
+    {
+      "id": 39,
+      "name": "Autumn",
+      "description": "Three white fields surrounded by yellow and dim red"
+    },
+    {
+      "id": 22,
+      "name": "Beach",
+      "description": "Different shades of light blue"
+    },
+    {
+      "id": 26,
+      "name": "Beech",
+      "description": "Teal and yellow gradient fading out"
+    },
+    {
+      "id": 67,
+      "name": "Blink Red",
+      "description": "Dark blue to dark red gradient with burst of purple"
+    },
+    {
+      "id": 15,
+      "name": "Breeze",
+      "description": "Teal colors with varying brightness"
+    },
+    {
+      "id": 48,
+      "name": "C9",
+      "description": "Christmas lights palette. Red - amber - green - blue"
+    },
+    {
+      "id": 52,
+      "name": "C9 2",
+      "description": "C9 plus yellow"
+    },
+    {
+      "id": 53,
+      "name": "C9 New",
+      "description": "C9, but brighter and with a less purple blue"
+    },
+    {
+      "id": 57,
+      "name": "Candy",
+      "description": "Vivid yellows, magenta, salmon and blues"
+    },
+    {
+      "id": 70,
+      "name": "Candy2",
+      "description": "Faded gradient of yellow, salmon and blue"
+    },
+    {
+      "id": 7,
+      "name": "Cloud",
+      "description": "Gray-blueish colors"
+    },
+    {
+      "id": 37,
+      "name": "Cyane",
+      "description": "Desaturated pastel colors"
+    },
+    {
+      "id": 24,
+      "name": "Departure",
+      "description": "Greens and white fading out"
+    },
+    {
+      "id": 30,
+      "name": "Drywet",
+      "description": "Blue and yellow gradient"
+    },
+    {
+      "id": 59,
+      "name": "Fairy Reaf",
+      "description": "Bright aqua to purple gradient"
+    },
+    {
+      "id": 35,
+      "name": "Fire",
+      "description": "White, yellow and fading red gradient"
+    },
+    {
+      "id": 10,
+      "name": "Forest",
+      "description": "Yellow and green hues"
+    },
+    {
+      "id": 32,
+      "name": "Grintage",
+      "description": "Yellow fading out"
+    },
+    {
+      "id": 28,
+      "name": "Hult",
+      "description": "White, magenta and teal"
+    },
+    {
+      "id": 29,
+      "name": "Hult 64",
+      "description": "Teal and yellow hues"
+    },
+    {
+      "id": 36,
+      "name": "Icefire",
+      "description": "Same as Fire, but with blue colors"
+    },
+    {
+      "id": 31,
+      "name": "Jul",
+      "description": "Pastel green and red"
+    },
+    {
+      "id": 25,
+      "name": "Landscape",
+      "description": "Blue, white and green gradient"
+    },
+    {
+      "id": 8,
+      "name": "Lava",
+      "description": "Dark red, yellow and bright white"
+    },
+    {
+      "id": 38,
+      "name": "Light Pink",
+      "description": "Desaturated purple hues"
+    },
+    {
+      "id": 65,
+      "name": "Lite Light",
+      "description": "Faint white and purple"
+    },
+    {
+      "id": 40,
+      "name": "Magenta",
+      "description": "White with magenta and blue"
+    },
+    {
+      "id": 41,
+      "name": "Magred",
+      "description": "Magenta and red hues"
+    },
+    {
+      "id": 9,
+      "name": "Ocean",
+      "description": "Blue, teal and white colors"
+    },
+    {
+      "id": 44,
+      "name": "Orange & Teal",
+      "description": "An Orange - Gray - Teal gradient"
+    },
+    {
+      "id": 47,
+      "name": "Orangery",
+      "description": "Orange and yellow tones"
+    },
+    {
+      "id": 6,
+      "name": "Party",
+      "description": "Rainbow without green hues"
+    },
+    {
+      "id": 20,
+      "name": "Pastel",
+      "description": "Different hues with very little saturation"
+    },
+    {
+      "id": 61,
+      "name": "Pink Candy",
+      "description": "White, pinks and purple"
+    },
+    {
+      "id": 11,
+      "name": "Rainbow",
+      "description": "Every hue"
+    },
+    {
+      "id": 12,
+      "name": "Rainbow Bands",
+      "description": "Rainbow colors with black spots in-between"
+    },
+    {
+      "id": 16,
+      "name": "Red & Blue",
+      "description": "Red running on blue"
+    },
+    {
+      "id": 66,
+      "name": "Red Flash",
+      "description": "Red gradient with burst of white in the center"
+    },
+    {
+      "id": 62,
+      "name": "Red Reaf",
+      "description": "Blue, aqua and red gradient"
+    },
+    {
+      "id": 68,
+      "name": "Red Shift",
+      "description": "Vibrant yellow to blue gradient with magenta, purple and red"
+    },
+    {
+      "id": 69,
+      "name": "Red Tide",
+      "description": "Waves of yellow, orange and red"
+    },
+    {
+      "id": 56,
+      "name": "Retro Clown",
+      "description": "Yellow to purple gradient"
+    },
+    {
+      "id": 33,
+      "name": "Rewhi",
+      "description": "Bright orange on desaturated purple"
+    },
+    {
+      "id": 14,
+      "name": "Rivendell",
+      "description": "Desaturated greens"
+    },
+    {
+      "id": 49,
+      "name": "Sakura",
+      "description": "Pink and rose tones"
+    },
+    {
+      "id": 60,
+      "name": "Semi Blue",
+      "description": "Dark blues with a bright blue burst"
+    },
+    {
+      "id": 27,
+      "name": "Sherbet",
+      "description": "Bright white, pink and mint colors"
+    },
+    {
+      "id": 19,
+      "name": "Splash",
+      "description": "Vibrant pink and magenta"
+    },
+    {
+      "id": 13,
+      "name": "Sunset",
+      "description": "Dark blue with purple, red and yellow hues"
+    },
+    {
+      "id": 21,
+      "name": "Sunset 2",
+      "description": "Yellow and white running on dim blue"
+    },
+    {
+      "id": 54,
+      "name": "Temperature",
+      "description": "Temperature mapping"
+    },
+    {
+      "id": 34,
+      "name": "Tertiary",
+      "description": "Red, green and blue gradient"
+    },
+    {
+      "id": 45,
+      "name": "Tiamat",
+      "description": "A bright meteor with blue, teal and magenta hues"
+    },
+    {
+      "id": 58,
+      "name": "Toxy Reaf",
+      "description": "Vivid aqua to purple gradient"
+    },
+    {
+      "id": 23,
+      "name": "Vintage",
+      "description": "Warm white running on very dim red"
+    },
+    {
+      "id": 43,
+      "name": "Yelblu",
+      "description": "Blue with a little yellow"
+    },
+    {
+      "id": 64,
+      "name": "Yelblu Hot",
+      "description": "Yellow, red, blue spectrum"
+    },
+    {
+      "id": 17,
+      "name": "Yellowout",
+      "description": "Yellow, fading out"
+    },
+    {
+      "id": 42,
+      "name": "Yelmag",
+      "description": "Magenta and red hues with a yellow"
+    }
+  ],
+  "version": "0.14",
+  "generatedAt": "2026-05-17"
+}
