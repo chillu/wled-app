@@ -158,9 +158,13 @@ A native iOS app that transforms the experience of controlling addressable LED s
 - **FR-L11:** The app must be able to update the effect catalog when WLED firmware versions change (new effects added, parameters changed), ideally by fetching and parsing the effect list from the connected device.
 
 ### 5.8 Apple Watch Companion
-- **FR-W1:** Read-only companion app showing list of patterns and effects.
-- **FR-W2:** Tap to activate pattern or trigger effect.
-- **FR-W3:** No creation or editing capabilities on watch.
+- **FR-W1:** A dedicated watchOS app called **"WLED Effects"** that provides quick access to one-off effects.
+- **FR-W2:** The watch app is **effects-only** for this release. It does not show or activate patterns.
+- **FR-W3:** The watch acts as a proxy to the paired iPhone. It does not connect to the WLED device directly. All WLED API calls happen on the iPhone via `WatchConnectivity`.
+- **FR-W4:** The watch receives the current effect list from the iPhone via application context sync.
+- **FR-W5:** Tapping an effect row triggers it immediately via the iPhone.
+- **FR-W6:** The focused effect row supports the **double-tap gesture** (thumb + index finger) via `handGestureShortcut(.primaryAction)` on watchOS 11+.
+- **FR-W7:** No creation, editing, or persistence on the watch. The watch is a stateless trigger surface.
 
 ---
 
@@ -181,7 +185,7 @@ A native iOS app that transforms the experience of controlling addressable LED s
 | Aspect | Requirement |
 |--------|-------------|
 | **Platform** | iOS 17+ (SwiftUI) |
-| **Watch** | watchOS companion (future) |
+| **Watch** | watchOS 11+ (SwiftUI, effects-only companion) |
 | **Hardware** | WLED-compatible LED controllers over local Wi-Fi |
 | **Protocol** | WLED JSON API (HTTP) |
 | **AI** | Apple Intelligence (preferred) + OpenAI-compatible fallback |
@@ -208,7 +212,7 @@ One-off effects with automatic state restoration, plus synchronized sound. The e
 Dynamic UI backgrounds, visual previews of patterns, and smarter LLM integration (Apple Intelligence, generated audio). Preset refinement via follow-up prompts unlocks iterative creative control — users evolve presets rather than starting over. The app feels alive and responsive.
 
 ### Phase E: Ecosystem
-Apple Watch companion, iCloud sync, and sharing. The experience extends beyond the phone.
+iCloud sync and sharing. The watch companion (effects-only) shipped earlier as a dedicated release. Future watch expansion may include pattern activation. The experience extends beyond the phone.
 
 ---
 
@@ -256,6 +260,8 @@ These are intentionally out of scope to maintain focus:
 | 13 | Does WLED's native preset/playlist system support randomized timing and overlays, or does the app need to orchestrate that? | Open | Need to research WLED's playlist API limits. App-level orchestration is a fallback. |
 | 14 | How do we represent a playlist in the UI for editing/refinement? | Open | Show timeline? List of steps? Abstract description? |
 | 15 | Should the LLM be allowed to invent effect descriptions for effects it hasn't seen, or strictly constrained to the catalog? | Open | Strict catalog reduces hallucination; but new WLED effects wouldn't be usable until catalog is updated. |
+| 16 | Should the watch app ever support patterns, or remain effects-only? | Open | Effects-only keeps the watch UI minimal. Pattern activation may be added later. |
+| 17 | How do we handle double-tap on watch when the iPhone app is in the background? | Resolved | WatchConnectivity `sendMessage` wakes the iPhone app via the session. The iPhone app must handle the trigger in the background. |
 
 ---
 

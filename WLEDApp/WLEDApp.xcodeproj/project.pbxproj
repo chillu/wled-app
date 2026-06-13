@@ -7,30 +7,89 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		2309DCB94C90EAD518EABD25 /* WLEDState.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA3C1A48C58A111C67367A9E /* WLEDState.swift */; };
+		06CC6DCA89DD5740DF215108 /* WLEDClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 119CC74C6267ED956A9FA62D /* WLEDClient.swift */; };
+		098A0FBE79D08BDE782C827A /* WatchSessionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 881E9B973FBB8C3E8AD46B30 /* WatchSessionManager.swift */; };
+		11036391C80A6B1850B47C0C /* WLEDCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBDFD3048D36981056E1D22E /* WLEDCore.swift */; };
+		2B3F914DE9B966682D3B651D /* WLEDShared.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 298B989C44C0FC8BA22A4A1C /* WLEDShared.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		46E9858810C6CDA5C3992536 /* EffectCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6ED4BD4AED90CAEFC99721E4 /* EffectCatalog.swift */; };
 		5029428CF258F739A379A799 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E46CD6EB44965872395221A /* ContentView.swift */; };
+		6D2F3802B68ED347A9C13A66 /* WatchSessionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC34A5AAAFF601ADE6999E08 /* WatchSessionManager.swift */; };
+		81F2A00FF83630D75C3ACC22 /* WLEDWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20CE713BF17004FD8A46AD10 /* WLEDWatchApp.swift */; };
 		868D9E3585A715326639B14F /* WLEDApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E73209C87FAFA3B56EAF748 /* WLEDApp.swift */; };
-		8EEBE33609BD33318758ACEF /* WLEDClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 992B190271F7F4FAB32CF1C4 /* WLEDClient.swift */; };
-		AAA10CFA9609A4D993E703F2 /* AudioManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 057D383921B18419D7416A96 /* AudioManager.swift */; };
-		7281D9DCD69CEE96C5EB72CF /* thunder-clap.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = ECFDE0D8282DD21646F5AC87 /* thunder-clap.mp3 */; };
+		92CF3147B39EE3B4C2B2C5F5 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CCD992CFE2E31B568982B76 /* ContentView.swift */; };
+		980AEB034F2BDF5AE16BEACF /* CreatePresetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E432F1E24BC0D7807BCDCA2 /* CreatePresetView.swift */; };
+		9EB3CEBA334A24643CE14533 /* effects-catalog.json in Resources */ = {isa = PBXBuildFile; fileRef = 0D849AF606F7B96E2AF87E5C /* effects-catalog.json */; };
+		A4F6BDCFBD7D3D43D9DBE32B /* EffectCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6ED4BD4AED90CAEFC99721E4 /* EffectCatalog.swift */; };
+		A6AF2D25EC57B6E12055DC13 /* AudioManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20960265CD95699AE8906C10 /* AudioManager.swift */; };
+		D72FFF547FE00B7DC9CFE65B /* WLEDClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 119CC74C6267ED956A9FA62D /* WLEDClient.swift */; };
+		E1F69CDD2298AE2810574793 /* thunder-clap.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 0301CF7C3D393F83E72D2EAF /* thunder-clap.mp3 */; };
+		E4B6896682C2F084729E3292 /* WLEDCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBDFD3048D36981056E1D22E /* WLEDCore.swift */; };
+		EAB921487FF79CE994704254 /* WLEDShared.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 298B989C44C0FC8BA22A4A1C /* WLEDShared.framework */; };
+		EDCEAFC76BB8991EB57DD756 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7C4328D87000B5943F5E694 /* AppState.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		8DD781077A48A3205B8F30A7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = EA5C6437FC77E1223BA4498A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 203692405763A45B343C9143;
+			remoteInfo = WLEDShared;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		9C91FBF343471B7E36207E47 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				2B3F914DE9B966682D3B651D /* WLEDShared.framework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		0301CF7C3D393F83E72D2EAF /* thunder-clap.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "thunder-clap.mp3"; sourceTree = "<group>"; };
+		0D849AF606F7B96E2AF87E5C /* effects-catalog.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "effects-catalog.json"; sourceTree = "<group>"; };
+		119CC74C6267ED956A9FA62D /* WLEDClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WLEDClient.swift; sourceTree = "<group>"; };
+		20960265CD95699AE8906C10 /* AudioManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioManager.swift; sourceTree = "<group>"; };
+		20CE713BF17004FD8A46AD10 /* WLEDWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WLEDWatchApp.swift; sourceTree = "<group>"; };
 		291664F1D74EA8D5D9EF8BA0 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		298B989C44C0FC8BA22A4A1C /* WLEDShared.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = WLEDShared.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		5E46CD6EB44965872395221A /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		6CCD992CFE2E31B568982B76 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		6ED4BD4AED90CAEFC99721E4 /* EffectCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EffectCatalog.swift; sourceTree = "<group>"; };
 		7E73209C87FAFA3B56EAF748 /* WLEDApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WLEDApp.swift; sourceTree = "<group>"; };
+		881E9B973FBB8C3E8AD46B30 /* WatchSessionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSessionManager.swift; sourceTree = "<group>"; };
+		8E432F1E24BC0D7807BCDCA2 /* CreatePresetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreatePresetView.swift; sourceTree = "<group>"; };
+		927939480E336429D8779B36 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		94519E85DA31F00AD1A4D4A6 /* WLEDApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WLEDApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		992B190271F7F4FAB32CF1C4 /* WLEDClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WLEDClient.swift; sourceTree = "<group>"; };
-		DA3C1A48C58A111C67367A9E /* WLEDState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WLEDState.swift; sourceTree = "<group>"; };
-		057D383921B18419D7416A96 /* AudioManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioManager.swift; sourceTree = "<group>"; };
-		ECFDE0D8282DD21646F5AC87 /* thunder-clap.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "thunder-clap.mp3"; sourceTree = "<group>"; };
+		B64FD4011C528B13814F2555 /* WLEDWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WLEDWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		BC34A5AAAFF601ADE6999E08 /* WatchSessionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSessionManager.swift; sourceTree = "<group>"; };
+		EBDFD3048D36981056E1D22E /* WLEDCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WLEDCore.swift; sourceTree = "<group>"; };
+		F7C4328D87000B5943F5E694 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		0828EA2D0B99941327477605 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EAB921487FF79CE994704254 /* WLEDShared.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		08199A95A17E40FBA6FEE5DB /* Models */ = {
 			isa = PBXGroup;
 			children = (
-				DA3C1A48C58A111C67367A9E /* WLEDState.swift */,
+				F7C4328D87000B5943F5E694 /* AppState.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -39,28 +98,65 @@
 			isa = PBXGroup;
 			children = (
 				94519E85DA31F00AD1A4D4A6 /* WLEDApp.app */,
+				298B989C44C0FC8BA22A4A1C /* WLEDShared.framework */,
+				B64FD4011C528B13814F2555 /* WLEDWatch.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		474FDA81E867314F29233385 /* WLEDWatch */ = {
+			isa = PBXGroup;
+			children = (
+				6CCD992CFE2E31B568982B76 /* ContentView.swift */,
+				927939480E336429D8779B36 /* Info.plist */,
+				BC34A5AAAFF601ADE6999E08 /* WatchSessionManager.swift */,
+				20CE713BF17004FD8A46AD10 /* WLEDWatchApp.swift */,
+			);
+			name = WLEDWatch;
+			path = ../WLEDWatch;
 			sourceTree = "<group>";
 		};
 		72FC0CFE02AE5B1865441C1E = {
 			isa = PBXGroup;
 			children = (
 				F9C64A1AF92E5803E86BA9F3 /* WLEDApp */,
+				9CCEEE8B0D69AF5DB1493BD0 /* WLEDShared */,
+				474FDA81E867314F29233385 /* WLEDWatch */,
 				397F18B66A9E40ADD387ABAF /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		75A0F9D101B05417E7F599B1 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				8E432F1E24BC0D7807BCDCA2 /* CreatePresetView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		9CCEEE8B0D69AF5DB1493BD0 /* WLEDShared */ = {
+			isa = PBXGroup;
+			children = (
+				6ED4BD4AED90CAEFC99721E4 /* EffectCatalog.swift */,
+				119CC74C6267ED956A9FA62D /* WLEDClient.swift */,
+				EBDFD3048D36981056E1D22E /* WLEDCore.swift */,
+			);
+			name = WLEDShared;
+			path = ../WLEDShared;
 			sourceTree = "<group>";
 		};
 		F9C64A1AF92E5803E86BA9F3 /* WLEDApp */ = {
 			isa = PBXGroup;
 			children = (
+				20960265CD95699AE8906C10 /* AudioManager.swift */,
 				5E46CD6EB44965872395221A /* ContentView.swift */,
+				0D849AF606F7B96E2AF87E5C /* effects-catalog.json */,
 				291664F1D74EA8D5D9EF8BA0 /* Info.plist */,
+				0301CF7C3D393F83E72D2EAF /* thunder-clap.mp3 */,
+				881E9B973FBB8C3E8AD46B30 /* WatchSessionManager.swift */,
 				7E73209C87FAFA3B56EAF748 /* WLEDApp.swift */,
-				992B190271F7F4FAB32CF1C4 /* WLEDClient.swift */,
-				057D383921B18419D7416A96 /* AudioManager.swift */,
-				ECFDE0D8282DD21646F5AC87 /* thunder-clap.mp3 */,
 				08199A95A17E40FBA6FEE5DB /* Models */,
+				75A0F9D101B05417E7F599B1 /* Views */,
 			);
 			path = WLEDApp;
 			sourceTree = "<group>";
@@ -73,11 +169,14 @@
 			buildConfigurationList = 312D9D4BE293409C57D1A3C3 /* Build configuration list for PBXNativeTarget "WLEDApp" */;
 			buildPhases = (
 				4310EA66333E79542CC8E05F /* Sources */,
-				8C7DBDAC5023B1D0E406DDB0 /* Resources */,
+				477BA53D94FD6CCED7844E55 /* Resources */,
+				0828EA2D0B99941327477605 /* Frameworks */,
+				9C91FBF343471B7E36207E47 /* Embed Frameworks */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				31427011DAF6D76D3A6A3823 /* PBXTargetDependency */,
 			);
 			name = WLEDApp;
 			packageProductDependencies = (
@@ -85,6 +184,40 @@
 			productName = WLEDApp;
 			productReference = 94519E85DA31F00AD1A4D4A6 /* WLEDApp.app */;
 			productType = "com.apple.product-type.application";
+		};
+		203692405763A45B343C9143 /* WLEDShared */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B6ED637073749E3F0559DACA /* Build configuration list for PBXNativeTarget "WLEDShared" */;
+			buildPhases = (
+				BAB623D7CA10D51000C7BD15 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = WLEDShared;
+			packageProductDependencies = (
+			);
+			productName = WLEDShared;
+			productReference = 298B989C44C0FC8BA22A4A1C /* WLEDShared.framework */;
+			productType = "com.apple.product-type.framework";
+		};
+		E5E182EAA1CF0F910DC28687 /* WLEDWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5185431D4EB1ED112DA51E4F /* Build configuration list for PBXNativeTarget "WLEDWatch" */;
+			buildPhases = (
+				37627EFEF97F5C2743CADD18 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = WLEDWatch;
+			packageProductDependencies = (
+			);
+			productName = WLEDWatch;
+			productReference = B64FD4011C528B13814F2555 /* WLEDWatch.app */;
+			productType = "com.apple.product-type.application.watchapp2";
 		};
 /* End PBXNativeTarget section */
 
@@ -110,37 +243,87 @@
 			projectRoot = "";
 			targets = (
 				0ABE0799477349D02FD7CA29 /* WLEDApp */,
+				203692405763A45B343C9143 /* WLEDShared */,
+				E5E182EAA1CF0F910DC28687 /* WLEDWatch */,
 			);
 		};
 /* End PBXProject section */
 
-/* Begin PBXSourcesBuildPhase section */
-		4310EA66333E79542CC8E05F /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				5029428CF258F739A379A799 /* ContentView.swift in Sources */,
-				868D9E3585A715326639B14F /* WLEDApp.swift in Sources */,
-				8EEBE33609BD33318758ACEF /* WLEDClient.swift in Sources */,
-				2309DCB94C90EAD518EABD25 /* WLEDState.swift in Sources */,
-				AAA10CFA9609A4D993E703F2 /* AudioManager.swift in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXSourcesBuildPhase section */
-
 /* Begin PBXResourcesBuildPhase section */
-		8C7DBDAC5023B1D0E406DDB0 /* Resources */ = {
+		477BA53D94FD6CCED7844E55 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				7281D9DCD69CEE96C5EB72CF /* thunder-clap.mp3 in Resources */,
+				9EB3CEBA334A24643CE14533 /* effects-catalog.json in Resources */,
+				E1F69CDD2298AE2810574793 /* thunder-clap.mp3 in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
+/* Begin PBXSourcesBuildPhase section */
+		37627EFEF97F5C2743CADD18 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				92CF3147B39EE3B4C2B2C5F5 /* ContentView.swift in Sources */,
+				46E9858810C6CDA5C3992536 /* EffectCatalog.swift in Sources */,
+				06CC6DCA89DD5740DF215108 /* WLEDClient.swift in Sources */,
+				11036391C80A6B1850B47C0C /* WLEDCore.swift in Sources */,
+				81F2A00FF83630D75C3ACC22 /* WLEDWatchApp.swift in Sources */,
+				6D2F3802B68ED347A9C13A66 /* WatchSessionManager.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4310EA66333E79542CC8E05F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EDCEAFC76BB8991EB57DD756 /* AppState.swift in Sources */,
+				A6AF2D25EC57B6E12055DC13 /* AudioManager.swift in Sources */,
+				5029428CF258F739A379A799 /* ContentView.swift in Sources */,
+				980AEB034F2BDF5AE16BEACF /* CreatePresetView.swift in Sources */,
+				868D9E3585A715326639B14F /* WLEDApp.swift in Sources */,
+				098A0FBE79D08BDE782C827A /* WatchSessionManager.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BAB623D7CA10D51000C7BD15 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A4F6BDCFBD7D3D43D9DBE32B /* EffectCatalog.swift in Sources */,
+				D72FFF547FE00B7DC9CFE65B /* WLEDClient.swift in Sources */,
+				E4B6896682C2F084729E3292 /* WLEDCore.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		31427011DAF6D76D3A6A3823 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 203692405763A45B343C9143 /* WLEDShared */;
+			targetProxy = 8DD781077A48A3205B8F30A7 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		36E1542E4845654D27EE4C5D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = Y9AF3JTNBU;
+				INFOPLIST_FILE = ../WLEDWatch/Info.plist;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.chillu.wledapp.watch;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Debug;
+		};
 		4A7E56201C8C93DFDDE9785D /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -189,7 +372,6 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 5.0;
@@ -200,7 +382,8 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = Y9AF3JTNBU;
 				INFOPLIST_FILE = WLEDApp/Info.plist;
@@ -211,10 +394,26 @@
 				);
 				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.chillu.wledapp;
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
+		};
+		96F602156D61E92A5D6D184E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = Y9AF3JTNBU;
+				INFOPLIST_FILE = ../WLEDWatch/Info.plist;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.chillu.wledapp.watch;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Release;
 		};
 		B51F0E225E5064FFEE4E1D35 /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -271,18 +470,46 @@
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 			};
 			name = Debug;
 		};
+		B93C3EF707DB5315B3A63754 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DEVELOPMENT_TEAM = "";
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GENERATE_INFOPLIST_FILE = YES;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.chillu.wledapp.shared;
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = Release;
+		};
 		D3A1CC25117B6DB275E82D25 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = Y9AF3JTNBU;
 				INFOPLIST_FILE = WLEDApp/Info.plist;
@@ -293,10 +520,41 @@
 				);
 				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.chillu.wledapp;
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
+		};
+		F33A487DD819B22C95D6F0BC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DEVELOPMENT_TEAM = "";
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GENERATE_INFOPLIST_FILE = YES;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.chillu.wledapp.shared;
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = Debug;
+		};
+			name = Debug;
 		};
 /* End XCBuildConfiguration section */
 
@@ -306,6 +564,24 @@
 			buildConfigurations = (
 				66D147C25E3BE565BDD6FDAE /* Debug */,
 				D3A1CC25117B6DB275E82D25 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5185431D4EB1ED112DA51E4F /* Build configuration list for PBXNativeTarget "WLEDWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				36E1542E4845654D27EE4C5D /* Debug */,
+				96F602156D61E92A5D6D184E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B6ED637073749E3F0559DACA /* Build configuration list for PBXNativeTarget "WLEDShared" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F33A487DD819B22C95D6F0BC /* Debug */,
+				B93C3EF707DB5315B3A63754 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

@@ -1,0 +1,77 @@
+import SwiftUI
+import WatchConnectivity
+
+struct ContentView: View {
+    @State private var effects: [WLEDOneOffEffect] = WLEDOneOffEffect.all
+    @State private var selectedEffect: WLEDOneOffEffect? = nil
+    @State private var isTriggering: Bool = false
+    @State private var statusMessage: String = ""
+    @State private var showStatus: Bool = false
+    
+    var body: some View {
+        NavigationStack {
+            List(effects) { effect in
+                Button(action: { trigger(effect) }) {
+                    HStack {
+                        Image(systemName: "bolt.fill")
+                            .foregroundStyle(.yellow)
+                        Text(effect.name)
+                            .font(.headline)
+                        Spacer()
+                        if isTriggering && selectedEffect?.id == effect.id {
+                            ProgressView()
+                        }
+                    }
+                }
+                .handGestureShortcut(.primaryAction)
+                .disabled(isTriggering)
+            }
+            .navigationTitle("WLED Effects")
+            .overlay {
+                if showStatus, !statusMessage.isEmpty {
+                    VStack {
+                        Spacer()
+                        Text(statusMessage)
+                            .font(.caption)
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 8)
+                            .background(.ultraThinMaterial)
+                            .cornerRadius(20)
+                            .padding(.bottom, 8)
+                    }
+                }
+            }
+        }
+        .onAppear {
+            WatchSessionManager.shared.activate()
+        }
+    }
+    
+    private func trigger(_ effect: WLEDOneOffEffect) {
+        guard !isTriggering else { return }
+        
+        selectedEffect = effect
+        isTriggering = true
+        statusMessage = ""
+        showStatus = false
+        
+        WatchSessionManager.shared.trigger(effect) { result in
+            switch result {
+            case .success(let message):
+                statusMessage = message
+                WKInterfaceDevice.current().play(.success)
+            case .failure(let error):
+                statusMessage = error.localizedDescription
+                WKInterfaceDevice.current().play(.failure)
+            }
+            
+            showStatus = true
+            isTriggering = false
+            
+            // Hide status after 2 seconds
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+                showStatus = false
+            }
+        }
+    }
+}

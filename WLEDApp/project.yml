@@ -6,6 +6,11 @@ targets:
     deploymentTarget: "17.0"
     sources:
       - WLEDApp
+    resources:
+      - WLEDApp/effects-catalog.json
+      - WLEDApp/thunder-clap.mp3
+    dependencies:
+      - target: WLEDShared
     settings:
       base:
         INFOPLIST_FILE: WLEDApp/Info.plist
@@ -34,3 +39,29 @@ targets:
           - UIInterfaceOrientationPortraitUpsideDown
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
+
+  WLEDShared:
+    type: framework
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - ../WLEDShared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.chillu.wledapp.shared
+        MARKETING_VERSION: 1.0.0
+        CURRENT_PROJECT_VERSION: 1
+
+  WLEDWatch:
+    type: application.watchapp2
+    platform: watchOS
+    deploymentTarget: "11.0"
+    sources:
+      - ../WLEDWatch
+      - ../WLEDShared
+    settings:
+      base:
+        INFOPLIST_FILE: ../WLEDWatch/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.chillu.wledapp.watch
+        MARKETING_VERSION: 1.0.0
+        CURRENT_PROJECT_VERSION: 1
