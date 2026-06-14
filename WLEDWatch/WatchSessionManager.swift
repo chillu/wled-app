@@ -3,6 +3,11 @@ import Foundation
 import Combine
 import OSLog
 
+/// watchOS-side sender that forwards "triggerEffect" requests to the paired iPhone via
+/// WatchConnectivity. Sends immediately when reachable, otherwise queues via transferUserInfo.
+/// The actual WLED HTTP work is done on the iPhone side.
+///
+/// Paired with `WLEDApp/WLEDApp/WatchSessionManager.swift` which is the receiver counterpart on iOS.
 public class WatchSessionManager: NSObject, ObservableObject, WCSessionDelegate {
     public static let shared = WatchSessionManager()
     

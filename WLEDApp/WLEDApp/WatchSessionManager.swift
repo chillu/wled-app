@@ -3,6 +3,11 @@ import Foundation
 import WLEDShared
 import OSLog
 
+/// iOS-side receiver that listens for "triggerEffect" messages from the paired watch via
+/// WatchConnectivity. Receives the effect request (immediate or queued), uses WLEDClient
+/// to apply the effect on the WLED device, waits for the duration, then restores prior state.
+///
+/// Paired with `WLEDWatch/WatchSessionManager.swift` which is the sender counterpart on watchOS.
 class WatchSessionManager: NSObject, ObservableObject, WCSessionDelegate {
     static let shared = WatchSessionManager()
     
