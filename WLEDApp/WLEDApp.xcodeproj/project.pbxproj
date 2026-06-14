@@ -7,21 +7,22 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		06CC6DCA89DD5740DF215108 /* WLEDClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 119CC74C6267ED956A9FA62D /* WLEDClient.swift */; };
 		098A0FBE79D08BDE782C827A /* WatchSessionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 881E9B973FBB8C3E8AD46B30 /* WatchSessionManager.swift */; };
+		11036391C80A6B1850B47C0C /* WLEDCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBDFD3048D36981056E1D22E /* WLEDCore.swift */; };
+		21C274A1C7E150C97C87DE8D /* WLED Watch Watch App.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 0F891F1D0309B85BEF408478 /* WLED Watch Watch App.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		2B3F914DE9B966682D3B651D /* WLEDShared.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 298B989C44C0FC8BA22A4A1C /* WLEDShared.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		46E9858810C6CDA5C3992536 /* EffectCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6ED4BD4AED90CAEFC99721E4 /* EffectCatalog.swift */; };
 		5029428CF258F739A379A799 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E46CD6EB44965872395221A /* ContentView.swift */; };
+		6D2F3802B68ED347A9C13A66 /* WatchSessionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC34A5AAAFF601ADE6999E08 /* WatchSessionManager.swift */; };
+		81F2A00FF83630D75C3ACC22 /* WLEDWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20CE713BF17004FD8A46AD10 /* WLEDWatchApp.swift */; };
 		868D9E3585A715326639B14F /* WLEDApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E73209C87FAFA3B56EAF748 /* WLEDApp.swift */; };
+		92CF3147B39EE3B4C2B2C5F5 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CCD992CFE2E31B568982B76 /* ContentView.swift */; };
 		980AEB034F2BDF5AE16BEACF /* CreatePresetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E432F1E24BC0D7807BCDCA2 /* CreatePresetView.swift */; };
 		9EB3CEBA334A24643CE14533 /* effects-catalog.json in Resources */ = {isa = PBXBuildFile; fileRef = 0D849AF606F7B96E2AF87E5C /* effects-catalog.json */; };
 		A4F6BDCFBD7D3D43D9DBE32B /* EffectCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6ED4BD4AED90CAEFC99721E4 /* EffectCatalog.swift */; };
 		A6AF2D25EC57B6E12055DC13 /* AudioManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20960265CD95699AE8906C10 /* AudioManager.swift */; };
-		B6F590EF2FDE1C5A00598357 /* WLED Watch Watch App.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = B6F590E52FDE1C5A00598357 /* WLED Watch Watch App.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		B6F590F42FDE1D2B00598357 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CCD992CFE2E31B568982B76 /* ContentView.swift */; };
-		B6F590F52FDE1D3100598357 /* WatchSessionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC34A5AAAFF601ADE6999E08 /* WatchSessionManager.swift */; };
-		B6F590F62FDE1D3600598357 /* WLEDWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20CE713BF17004FD8A46AD10 /* WLEDWatchApp.swift */; };
-		B6F590F72FDE1D4400598357 /* EffectCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6ED4BD4AED90CAEFC99721E4 /* EffectCatalog.swift */; };
-		B6F590F82FDE1D4A00598357 /* WLEDClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 119CC74C6267ED956A9FA62D /* WLEDClient.swift */; };
-		B6F590F92FDE1D4F00598357 /* WLEDCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBDFD3048D36981056E1D22E /* WLEDCore.swift */; };
+		B012AFA9257125811BB0A351 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8564ECD17E9B8BA297B7EF1B /* Assets.xcassets */; };
 		D72FFF547FE00B7DC9CFE65B /* WLEDClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 119CC74C6267ED956A9FA62D /* WLEDClient.swift */; };
 		E1F69CDD2298AE2810574793 /* thunder-clap.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 0301CF7C3D393F83E72D2EAF /* thunder-clap.mp3 */; };
 		E4B6896682C2F084729E3292 /* WLEDCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBDFD3048D36981056E1D22E /* WLEDCore.swift */; };
@@ -30,19 +31,19 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		0E877E96DBD1C0464D9BC8FB /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = EA5C6437FC77E1223BA4498A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E5E182EAA1CF0F910DC28687;
+			remoteInfo = WLEDWatch;
+		};
 		8DD781077A48A3205B8F30A7 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = EA5C6437FC77E1223BA4498A /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 203692405763A45B343C9143;
 			remoteInfo = WLEDShared;
-		};
-		B6F590ED2FDE1C5A00598357 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = EA5C6437FC77E1223BA4498A /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = B6F590E42FDE1C5A00598357;
-			remoteInfo = "WLED Watch Watch App";
 		};
 /* End PBXContainerItemProxy section */
 
@@ -58,13 +59,13 @@
 			name = "Embed Frameworks";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		B6F590F32FDE1C5A00598357 /* Embed Watch Content */ = {
+		FAE14A3F3DF57DCB88689348 /* Embed Watch Content */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
 			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
 			dstSubfolderSpec = 16;
 			files = (
-				B6F590EF2FDE1C5A00598357 /* WLED Watch Watch App.app in Embed Watch Content */,
+				21C274A1C7E150C97C87DE8D /* WLED Watch Watch App.app in Embed Watch Content */,
 			);
 			name = "Embed Watch Content";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -74,6 +75,7 @@
 /* Begin PBXFileReference section */
 		0301CF7C3D393F83E72D2EAF /* thunder-clap.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "thunder-clap.mp3"; sourceTree = "<group>"; };
 		0D849AF606F7B96E2AF87E5C /* effects-catalog.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "effects-catalog.json"; sourceTree = "<group>"; };
+		0F891F1D0309B85BEF408478 /* WLED Watch Watch App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "WLED Watch Watch App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		119CC74C6267ED956A9FA62D /* WLEDClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WLEDClient.swift; sourceTree = "<group>"; };
 		20960265CD95699AE8906C10 /* AudioManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioManager.swift; sourceTree = "<group>"; };
 		20CE713BF17004FD8A46AD10 /* WLEDWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WLEDWatchApp.swift; sourceTree = "<group>"; };
@@ -83,23 +85,14 @@
 		6CCD992CFE2E31B568982B76 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		6ED4BD4AED90CAEFC99721E4 /* EffectCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EffectCatalog.swift; sourceTree = "<group>"; };
 		7E73209C87FAFA3B56EAF748 /* WLEDApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WLEDApp.swift; sourceTree = "<group>"; };
+		8564ECD17E9B8BA297B7EF1B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		881E9B973FBB8C3E8AD46B30 /* WatchSessionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSessionManager.swift; sourceTree = "<group>"; };
 		8E432F1E24BC0D7807BCDCA2 /* CreatePresetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreatePresetView.swift; sourceTree = "<group>"; };
-		927939480E336429D8779B36 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
-		94519E85DA31F00AD1A4D4A6 /* WLEDApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WLEDApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		B6F590E52FDE1C5A00598357 /* WLED Watch Watch App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "WLED Watch Watch App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		94519E85DA31F00AD1A4D4A6 /* WLEDApp.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = WLEDApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		BC34A5AAAFF601ADE6999E08 /* WatchSessionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSessionManager.swift; sourceTree = "<group>"; };
 		EBDFD3048D36981056E1D22E /* WLEDCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WLEDCore.swift; sourceTree = "<group>"; };
 		F7C4328D87000B5943F5E694 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
-
-/* Begin PBXFileSystemSynchronizedRootGroup section */
-		B6F590E62FDE1C5A00598357 /* WLED Watch Watch App */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = "WLED Watch Watch App";
-			sourceTree = "<group>";
-		};
-/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		0828EA2D0B99941327477605 /* Frameworks */ = {
@@ -110,16 +103,17 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		B6F590E22FDE1C5A00598357 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		01DEFB2CA34B203FF713A48E /* WLED Watch Watch App */ = {
+			isa = PBXGroup;
+			children = (
+				8564ECD17E9B8BA297B7EF1B /* Assets.xcassets */,
+			);
+			path = "WLED Watch Watch App";
+			sourceTree = "<group>";
+		};
 		08199A95A17E40FBA6FEE5DB /* Models */ = {
 			isa = PBXGroup;
 			children = (
@@ -131,9 +125,9 @@
 		397F18B66A9E40ADD387ABAF /* Products */ = {
 			isa = PBXGroup;
 			children = (
+				0F891F1D0309B85BEF408478 /* WLED Watch Watch App.app */,
 				94519E85DA31F00AD1A4D4A6 /* WLEDApp.app */,
 				298B989C44C0FC8BA22A4A1C /* WLEDShared.framework */,
-				B6F590E52FDE1C5A00598357 /* WLED Watch Watch App.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -142,7 +136,6 @@
 			isa = PBXGroup;
 			children = (
 				6CCD992CFE2E31B568982B76 /* ContentView.swift */,
-				927939480E336429D8779B36 /* Info.plist */,
 				BC34A5AAAFF601ADE6999E08 /* WatchSessionManager.swift */,
 				20CE713BF17004FD8A46AD10 /* WLEDWatchApp.swift */,
 			);
@@ -153,10 +146,10 @@
 		72FC0CFE02AE5B1865441C1E = {
 			isa = PBXGroup;
 			children = (
+				01DEFB2CA34B203FF713A48E /* WLED Watch Watch App */,
 				F9C64A1AF92E5803E86BA9F3 /* WLEDApp */,
 				9CCEEE8B0D69AF5DB1493BD0 /* WLEDShared */,
 				474FDA81E867314F29233385 /* WLEDWatch */,
-				B6F590E62FDE1C5A00598357 /* WLED Watch Watch App */,
 				397F18B66A9E40ADD387ABAF /* Products */,
 			);
 			sourceTree = "<group>";
@@ -207,13 +200,13 @@
 				477BA53D94FD6CCED7844E55 /* Resources */,
 				0828EA2D0B99941327477605 /* Frameworks */,
 				9C91FBF343471B7E36207E47 /* Embed Frameworks */,
-				B6F590F32FDE1C5A00598357 /* Embed Watch Content */,
+				FAE14A3F3DF57DCB88689348 /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 				31427011DAF6D76D3A6A3823 /* PBXTargetDependency */,
-				B6F590EE2FDE1C5A00598357 /* PBXTargetDependency */,
+				35B1241C5F0F3AE0E11F37C6 /* PBXTargetDependency */,
 			);
 			name = WLEDApp;
 			packageProductDependencies = (
@@ -239,26 +232,22 @@
 			productReference = 298B989C44C0FC8BA22A4A1C /* WLEDShared.framework */;
 			productType = "com.apple.product-type.framework";
 		};
-		B6F590E42FDE1C5A00598357 /* WLED Watch Watch App */ = {
+		E5E182EAA1CF0F910DC28687 /* WLEDWatch */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = B6F590F02FDE1C5A00598357 /* Build configuration list for PBXNativeTarget "WLED Watch Watch App" */;
+			buildConfigurationList = 5185431D4EB1ED112DA51E4F /* Build configuration list for PBXNativeTarget "WLEDWatch" */;
 			buildPhases = (
-				B6F590E12FDE1C5A00598357 /* Sources */,
-				B6F590E22FDE1C5A00598357 /* Frameworks */,
-				B6F590E32FDE1C5A00598357 /* Resources */,
+				37627EFEF97F5C2743CADD18 /* Sources */,
+				8AE9D93BB531B9A8FC306267 /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
-			fileSystemSynchronizedGroups = (
-				B6F590E62FDE1C5A00598357 /* WLED Watch Watch App */,
-			);
-			name = "WLED Watch Watch App";
+			name = WLEDWatch;
 			packageProductDependencies = (
 			);
-			productName = "WLED Watch Watch App";
-			productReference = B6F590E52FDE1C5A00598357 /* WLED Watch Watch App.app */;
+			productName = WLEDWatch;
+			productReference = 0F891F1D0309B85BEF408478 /* WLED Watch Watch App.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -268,11 +257,19 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastSwiftUpdateCheck = 2650;
-				LastUpgradeCheck = 2650;
+				LastUpgradeCheck = 1430;
 				TargetAttributes = {
-					B6F590E42FDE1C5A00598357 = {
-						CreatedOnToolsVersion = 26.5;
+					0ABE0799477349D02FD7CA29 = {
+						DevelopmentTeam = Y9AF3JTNBU;
+						ProvisioningStyle = Automatic;
+					};
+					203692405763A45B343C9143 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+					E5E182EAA1CF0F910DC28687 = {
+						DevelopmentTeam = Y9AF3JTNBU;
+						ProvisioningStyle = Automatic;
 					};
 				};
 			};
@@ -292,7 +289,7 @@
 			targets = (
 				0ABE0799477349D02FD7CA29 /* WLEDApp */,
 				203692405763A45B343C9143 /* WLEDShared */,
-				B6F590E42FDE1C5A00598357 /* WLED Watch Watch App */,
+				E5E182EAA1CF0F910DC28687 /* WLEDWatch */,
 			);
 		};
 /* End PBXProject section */
@@ -307,16 +304,30 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		B6F590E32FDE1C5A00598357 /* Resources */ = {
+		8AE9D93BB531B9A8FC306267 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B012AFA9257125811BB0A351 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		37627EFEF97F5C2743CADD18 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				92CF3147B39EE3B4C2B2C5F5 /* ContentView.swift in Sources */,
+				46E9858810C6CDA5C3992536 /* EffectCatalog.swift in Sources */,
+				06CC6DCA89DD5740DF215108 /* WLEDClient.swift in Sources */,
+				11036391C80A6B1850B47C0C /* WLEDCore.swift in Sources */,
+				81F2A00FF83630D75C3ACC22 /* WLEDWatchApp.swift in Sources */,
+				6D2F3802B68ED347A9C13A66 /* WatchSessionManager.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		4310EA66333E79542CC8E05F /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -327,19 +338,6 @@
 				980AEB034F2BDF5AE16BEACF /* CreatePresetView.swift in Sources */,
 				868D9E3585A715326639B14F /* WLEDApp.swift in Sources */,
 				098A0FBE79D08BDE782C827A /* WatchSessionManager.swift in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		B6F590E12FDE1C5A00598357 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				B6F590F72FDE1D4400598357 /* EffectCatalog.swift in Sources */,
-				B6F590F62FDE1D3600598357 /* WLEDWatchApp.swift in Sources */,
-				B6F590F82FDE1D4A00598357 /* WLEDClient.swift in Sources */,
-				B6F590F52FDE1D3100598357 /* WatchSessionManager.swift in Sources */,
-				B6F590F92FDE1D4F00598357 /* WLEDCore.swift in Sources */,
-				B6F590F42FDE1D2B00598357 /* ContentView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -361,14 +359,58 @@
 			target = 203692405763A45B343C9143 /* WLEDShared */;
 			targetProxy = 8DD781077A48A3205B8F30A7 /* PBXContainerItemProxy */;
 		};
-		B6F590EE2FDE1C5A00598357 /* PBXTargetDependency */ = {
+		35B1241C5F0F3AE0E11F37C6 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = B6F590E42FDE1C5A00598357 /* WLED Watch Watch App */;
-			targetProxy = B6F590ED2FDE1C5A00598357 /* PBXContainerItemProxy */;
+			target = E5E182EAA1CF0F910DC28687 /* WLEDWatch */;
+			targetProxy = 0E877E96DBD1C0464D9BC8FB /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		36E1542E4845654D27EE4C5D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = Y9AF3JTNBU;
+				ENABLE_PREVIEWS = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ../WLEDWatch/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "WLED Watch";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.chillu.wledapp;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.chillu.wledapp.watchkitapp;
+				PRODUCT_NAME = "WLED Watch Watch App";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26.5;
+			};
+			name = Debug;
+		};
 		4A7E56201C8C93DFDDE9785D /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -451,6 +493,46 @@
 			};
 			name = Debug;
 		};
+		96F602156D61E92A5D6D184E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = Y9AF3JTNBU;
+				ENABLE_PREVIEWS = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ../WLEDWatch/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "WLED Watch";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.chillu.wledapp;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.chillu.wledapp.watchkitapp;
+				PRODUCT_NAME = "WLED Watch Watch App";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 26.5;
+			};
+			name = Release;
+		};
 		B51F0E225E5064FFEE4E1D35 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -514,88 +596,6 @@
 				SWIFT_VERSION = 5.0;
 			};
 			name = Debug;
-		};
-		B6F590F12FDE1C5A00598357 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
-				CODE_SIGN_IDENTITY = "Apple Development";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = Y9AF3JTNBU;
-				ENABLE_PREVIEWS = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu17;
-				GCC_PREPROCESSOR_DEFINITIONS = (
-					"DEBUG=1",
-					"$(inherited)",
-				);
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "WLED Watch";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
-				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.chillu.wledapp;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.chillu.wledapp.watchkitapp;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = watchos;
-				SKIP_INSTALL = YES;
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 4;
-				WATCHOS_DEPLOYMENT_TARGET = 26.5;
-			};
-			name = Debug;
-		};
-		B6F590F22FDE1C5A00598357 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
-				CODE_SIGN_IDENTITY = "Apple Development";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = Y9AF3JTNBU;
-				ENABLE_PREVIEWS = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu17;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "WLED Watch";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
-				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.chillu.wledapp;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.chillu.wledapp.watchkitapp;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = watchos;
-				SKIP_INSTALL = YES;
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 4;
-				VALIDATE_PRODUCT = YES;
-				WATCHOS_DEPLOYMENT_TARGET = 26.5;
-			};
-			name = Release;
 		};
 		B93C3EF707DB5315B3A63754 /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -693,20 +693,20 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
+		5185431D4EB1ED112DA51E4F /* Build configuration list for PBXNativeTarget "WLEDWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				36E1542E4845654D27EE4C5D /* Debug */,
+				96F602156D61E92A5D6D184E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		B6ED637073749E3F0559DACA /* Build configuration list for PBXNativeTarget "WLEDShared" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				F33A487DD819B22C95D6F0BC /* Debug */,
 				B93C3EF707DB5315B3A63754 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Debug;
-		};
-		B6F590F02FDE1C5A00598357 /* Build configuration list for PBXNativeTarget "WLED Watch Watch App" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				B6F590F12FDE1C5A00598357 /* Debug */,
-				B6F590F22FDE1C5A00598357 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
