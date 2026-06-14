@@ -55,6 +55,7 @@ struct ContentView: View {
                             get: { appState.wledDeviceAddress },
                             set: { newValue in
                                 appState.wledDeviceAddress = newValue
+                                WatchSessionManager.shared.setDeviceAddress(newValue)
                                 try? modelContext.save()
                             }
                         ))
@@ -237,11 +238,7 @@ struct ContentView: View {
         .onAppear {
             AudioManager.shared.configure(enabled: audioEffectsEnabled)
             ensureAppStateExists()
-            
-            // Wire up watch session to trigger effects
-            WatchSessionManager.shared.setEffectTriggerHandler { effect in
-                await self.playOneOffEffect(effect)
-            }
+            WatchSessionManager.shared.setDeviceAddress(appState.wledDeviceAddress)
             
             // Sync current effect list to watch
             WatchSessionManager.shared.syncEffectList(WLEDOneOffEffect.all)
