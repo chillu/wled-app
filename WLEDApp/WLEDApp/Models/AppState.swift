@@ -39,12 +39,19 @@ class UserPreset {
     var createdAt: Date
     var updatedAt: Date
     
+    /// If this preset was imported from a WLED device, the slot ID it came from.
+    var sourcePresetId: Int?
+    /// If this preset was imported from a WLED device, the address of that device.
+    var sourceDeviceAddress: String?
+    
     init(
         title: String,
         userPrompt: String,
         type: PresetType,
         configuration: PresetConfiguration,
-        audioAssetName: String? = nil
+        audioAssetName: String? = nil,
+        sourcePresetId: Int? = nil,
+        sourceDeviceAddress: String? = nil
     ) {
         self.id = UUID()
         self.title = title
@@ -52,6 +59,8 @@ class UserPreset {
         self.type = type
         self.configuration = configuration
         self.audioAssetName = audioAssetName
+        self.sourcePresetId = sourcePresetId
+        self.sourceDeviceAddress = sourceDeviceAddress
         self.createdAt = Date()
         self.updatedAt = Date()
     }

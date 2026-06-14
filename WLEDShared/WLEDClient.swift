@@ -145,6 +145,27 @@ public actor WLEDClient {
         }
     }
     
+    // MARK: - Presets
+    
+    /// Fetches saved presets from /json/presets.
+    /// Returns a dictionary keyed by the WLED preset slot ID.
+    public func fetchPresets() async throws -> [Int: WLEDPreset] {
+        let url = baseURL.appendingPathComponent("presets")
+        let data = try await performRequest(to: url)
+        
+        do {
+            let decoded = try JSONDecoder().decode([String: WLEDPreset].self, from: data)
+            return decoded.reduce(into: [Int: WLEDPreset]()) { result, pair in
+                if let id = Int(pair.key) {
+                    result[id] = pair.value
+                }
+            }
+        } catch {
+            let preview = String(data: data, encoding: .utf8)?.prefix(200) ?? "<not UTF-8>"
+            throw WLEDError.decodingFailed("Presets decode failed. Raw response: \(preview)")
+        }
+    }
+    
     // MARK: - Convenience
     
     public func setEffect(

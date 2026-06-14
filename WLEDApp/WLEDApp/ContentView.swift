@@ -34,6 +34,7 @@ struct ContentView: View {
     @State private var detectedTopology: LEDTopology = .strip1D
     @State private var ledCount: Int = 0
     @State private var showCreateSheet: Bool = false
+    @State private var hasAutoConnected: Bool = false
     
     private var client: WLEDClient? {
         let trimmed = appState.wledDeviceAddress.trimmingCharacters(in: .whitespaces)
@@ -242,6 +243,12 @@ struct ContentView: View {
             
             // Sync current effect list to watch
             WatchSessionManager.shared.syncEffectList(WLEDOneOffEffect.all)
+            
+            // Auto-connect on launch if a device address is saved
+            if !hasAutoConnected && !appState.wledDeviceAddress.isEmpty && !isConnected {
+                hasAutoConnected = true
+                testConnection()
+            }
         }
         .sheet(isPresented: $showCreateSheet) {
             CreatePresetView(topology: detectedTopology, isPresented: $showCreateSheet)
@@ -291,6 +298,66 @@ struct ContentView: View {
             // TODO: Implement sequence player
             await MainActor.run {
                 statusMessage = "Sequence playback not yet implemented"
+            }
+        }
+    }
+    
+    private func loadPresetsFromDevice() async {
+        guard let client = client, isConnected else { return }
+        
+        do {
+            let devicePresets = try await client.fetchPresets()
+            let address = appState.wledDeviceAddress
+            
+            // Build a lookup of existing imported presets by slot ID
+            let existingBySlot = presets.reduce(into: [Int: UserPreset]()) { result, preset in
+                if let slotId = preset.sourcePresetId,
+                   preset.sourceDeviceAddress == address {
+                    result[slotId] = preset
+                }
+            }
+            
+            var importedCount = 0
+            var updatedCount = 0
+            
+            for (slotId, preset) in devicePresets {
+                guard let state = preset.state else {
+                    // Skip playlist or empty presets for now
+                    continue
+                }
+                
+                let title = preset.name?.trimmingCharacters(in: .whitespaces) ?? "Preset \(slotId)"
+                let configuration = PresetConfiguration.simple(state)
+                
+                if let existing = existingBySlot[slotId] {
+                    existing.title = title
+                    existing.configuration = configuration
+                    existing.updatedAt = Date()
+                    updatedCount += 1
+                } else {
+                    let imported = UserPreset(
+                        title: title,
+                        userPrompt: "Imported from WLED device",
+                        type: .pattern,
+                        configuration: configuration,
+                        sourcePresetId: slotId,
+                        sourceDeviceAddress: address
+                    )
+                    modelContext.insert(imported)
+                    importedCount += 1
+                }
+            }
+            
+            try? modelContext.save()
+            
+            await MainActor.run {
+                if importedCount > 0 || updatedCount > 0 {
+                    statusMessage = "Loaded \(importedCount) new preset(s), updated \(updatedCount) from device"
+                }
+            }
+        } catch {
+            await MainActor.run {
+                statusMessage = "Presets load failed: \(error.localizedDescription)"
             }
         }
     }
@@ -377,6 +444,9 @@ struct ContentView: View {
                     statusMessage = "Connected to \(info.name) (\(topology == .strip1D ? "Strip" : "Matrix"))"
                     isLoading = false
                 }
+                
+                // Load saved presets from the device after connecting
+                await loadPresetsFromDevice()
             } catch let error as WLEDError {
                 await MainActor.run {
                     isConnected = false

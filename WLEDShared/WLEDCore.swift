@@ -193,6 +193,43 @@ public struct WLEDOneOffEffect: Identifiable, Codable {
     }
 }
 
+// MARK: - WLED Preset
+
+/// Represents a preset returned by the WLED `/json/presets` endpoint.
+/// WLED presets are keyed by numeric slot IDs and contain a display name (`n`)
+/// plus the same state fields as `/json/state`.
+public struct WLEDPreset: Decodable {
+    public let name: String?
+    public let state: WLEDState?
+    
+    private enum CodingKeys: String, CodingKey {
+        case name = "n"
+        case on, bri, transition, tt, seg
+    }
+    
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.name = try container.decodeIfPresent(String.self, forKey: .name)
+        
+        let on = try container.decodeIfPresent(Bool.self, forKey: .on)
+        let bri = try container.decodeIfPresent(Int.self, forKey: .bri)
+        let transition = try container.decodeIfPresent(Int.self, forKey: .transition)
+        let tt = try container.decodeIfPresent(Int.self, forKey: .tt)
+        let seg = try container.decodeIfPresent([WLEDSegment].self, forKey: .seg)
+        
+        if on != nil || bri != nil || transition != nil || tt != nil || seg != nil {
+            self.state = WLEDState(on: on, bri: bri, transition: transition, tt: tt, seg: seg)
+        } else {
+            self.state = nil
+        }
+    }
+    
+    public init(name: String? = nil, state: WLEDState? = nil) {
+        self.name = name
+        self.state = state
+    }
+}
+
 public extension WLEDOneOffEffect {
     static let all: [WLEDOneOffEffect] = [
         WLEDOneOffEffect(
