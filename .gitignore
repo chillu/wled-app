@@ -2,3 +2,9 @@
 *.xcuserstate
 xcuserdata/
 .opencode/
+
+# Xcode
+build/
+DerivedData/
+*.xcworkspacedata
+*.xcuserdata

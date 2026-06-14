@@ -1,12 +1,17 @@
 import WatchConnectivity
 import Foundation
+import Combine
+import OSLog
 
 public class WatchSessionManager: NSObject, ObservableObject, WCSessionDelegate {
     public static let shared = WatchSessionManager()
     
     @Published public var isConnected: Bool = false
     
-    private var triggerCompletion: ((Result<String, Error>) -> Void)?
+    private let logger = Logger(
+        subsystem: Bundle.main.bundleIdentifier ?? "WLEDWatch",
+        category: "WatchSession"
+    )
     
     private override init() {
         super.init()
@@ -20,28 +25,25 @@ public class WatchSessionManager: NSObject, ObservableObject, WCSessionDelegate 
     }
     
     public func trigger(_ effect: WLEDOneOffEffect, completion: @escaping (Result<String, Error>) -> Void) {
-        guard WCSession.default.isReachable else {
-            completion(.failure(WatchError.notReachable))
+        guard WCSession.isSupported() else {
+            complete(.failure(WatchError.notSupported), completion: completion)
             return
         }
         
-        triggerCompletion = completion
-        WCSession.default.sendMessage(
-            ["action": "triggerEffect", "effectId": effect.id.uuidString],
-            replyHandler: { reply in
-                if let status = reply["status"] as? String,
-                   let message = reply["message"] as? String,
-                   status == "success" {
-                    completion(.success(message))
-                } else {
-                    let errorMsg = reply["message"] as? String ?? "Unknown error"
-                    completion(.failure(WatchError.serverError(errorMsg)))
-                }
-            },
-            errorHandler: { error in
-                completion(.failure(error))
-            }
-        )
+        let session = WCSession.default
+        let payload = triggerPayload(for: effect)
+        
+        guard session.activationState == .activated else {
+            logger.error("Cannot trigger effect because WatchConnectivity is not activated. effect=\(effect.name, privacy: .public) effectId=\(effect.effectId)")
+            complete(.failure(WatchError.notActivated), completion: completion)
+            return
+        }
+        
+        if session.isReachable {
+            sendImmediateTrigger(payload, effect: effect, completion: completion)
+        } else {
+            queueTrigger(payload, effect: effect, completion: completion)
+        }
     }
     
     // MARK: - WCSessionDelegate
@@ -49,6 +51,10 @@ public class WatchSessionManager: NSObject, ObservableObject, WCSessionDelegate 
     public func session(_ session: WCSession, activationDidCompleteWith activationState: WCSessionActivationState, error: Error?) {
         DispatchQueue.main.async {
             self.isConnected = session.isReachable
+        }
+        
+        if let error {
+            logger.error("WCSession activation failed: \(error.localizedDescription, privacy: .public)")
         }
     }
     
@@ -61,16 +67,76 @@ public class WatchSessionManager: NSObject, ObservableObject, WCSessionDelegate 
     public func session(_ session: WCSession, didReceiveApplicationContext applicationContext: [String : Any]) {
         // Future: receive updated effect list from iPhone
     }
+    
+    // MARK: - Private Helpers
+    
+    private func triggerPayload(for effect: WLEDOneOffEffect) -> [String: Any] {
+        [
+            "action": "triggerEffect",
+            "effectId": effect.effectId,
+            "effectName": effect.name,
+            "requestedAt": Date().timeIntervalSince1970
+        ]
+    }
+    
+    private func sendImmediateTrigger(
+        _ payload: [String: Any],
+        effect: WLEDOneOffEffect,
+        completion: @escaping (Result<String, Error>) -> Void
+    ) {
+        logger.info("Sending immediate triggerEffect message. effect=\(effect.name, privacy: .public) effectId=\(effect.effectId)")
+        
+        WCSession.default.sendMessage(
+            payload,
+            replyHandler: { reply in
+                let replyDescription = String(describing: reply)
+                self.logger.info("Received triggerEffect reply: \(replyDescription, privacy: .public)")
+                
+                if let status = reply["status"] as? String,
+                   let message = reply["message"] as? String,
+                   status == "success" {
+                    self.complete(.success(message), completion: completion)
+                } else {
+                    let errorMsg = reply["message"] as? String ?? "Unknown error"
+                    self.logger.error("triggerEffect failed. message=\(errorMsg, privacy: .public) reply=\(replyDescription, privacy: .public)")
+                    self.complete(.failure(WatchError.serverError(errorMsg)), completion: completion)
+                }
+            },
+            errorHandler: { error in
+                self.logger.error("WCSession sendMessage failed. Queueing triggerEffect instead. error=\(error.localizedDescription, privacy: .public)")
+                self.queueTrigger(payload, effect: effect, completion: completion)
+            }
+        )
+    }
+    
+    private func queueTrigger(
+        _ payload: [String: Any],
+        effect: WLEDOneOffEffect,
+        completion: @escaping (Result<String, Error>) -> Void
+    ) {
+        logger.info("Queueing triggerEffect transfer. effect=\(effect.name, privacy: .public) effectId=\(effect.effectId)")
+        WCSession.default.transferUserInfo(payload)
+        complete(.success("\(effect.name) queued for iPhone"), completion: completion)
+    }
+    
+    private func complete(_ result: Result<String, Error>, completion: @escaping (Result<String, Error>) -> Void) {
+        DispatchQueue.main.async {
+            completion(result)
+        }
+    }
 }
 
 public enum WatchError: Error, LocalizedError {
-    case notReachable
+    case notSupported
+    case notActivated
     case serverError(String)
     
     public var errorDescription: String? {
         switch self {
-        case .notReachable:
-            return "iPhone is not reachable. Make sure the WLED app is open on your iPhone."
+        case .notSupported:
+            return "WatchConnectivity is not available on this device."
+        case .notActivated:
+            return "Apple Watch is still connecting. Try again in a moment."
         case .serverError(let message):
             return "Failed to trigger effect: \(message)"
         }
