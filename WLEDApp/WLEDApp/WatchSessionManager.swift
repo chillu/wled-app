@@ -133,6 +133,8 @@ class WatchSessionManager: NSObject, ObservableObject, WCSessionDelegate {
             throw WatchTriggerError.missingDeviceAddress
         }
         
+        AudioManager.shared.play(for: effect.name)
+
         let client = try WLEDClient(address: trimmed)
         let savedState = try await client.fetchState()
         
