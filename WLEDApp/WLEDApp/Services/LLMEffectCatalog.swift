@@ -267,12 +267,14 @@ struct LLMPromptBuilder {
                 }
                 prompt += "  Segments:\n"
                 for segment in preset.segments {
-                    let direction = segment.isReversed ? " (reversed)" : ""
-                    prompt += "    - Segment \(segment.id) \"\(segment.name)\": \(segment.length) LEDs\(direction)\n"
+                    let wiringCorrection = segment.isReversed ? "reverse enabled" : "normal"
+                    prompt += "    - Segment \(segment.id) \"\(segment.name)\": \(segment.length) LEDs, wiring correction: \(wiringCorrection)\n"
                 }
                 prompt += "  Layout notes:\n"
                 if preset.isAlternating {
-                    prompt += "    - Alternating up/down strands. Great for: sparkle_random effects (rain, twinkles, fireworks), or per-strand variations.\n"
+                    prompt += "    - Alternating strand layout. The wiring correction is already saved in the WLED preset and is applied automatically when the preset is activated.\n"
+                    prompt += "    - For directional effects, assign effects for the intended physical motion; do not invert, avoid, or compensate for strands with reverse enabled.\n"
+                    prompt += "    - Great for: sparkle_random effects (rain, twinkles, fireworks), or per-strand variations.\n"
                 }
                 if preset.isContinuous {
                     prompt += "    - Continuous/unified direction. Great for: motion_directional effects (chase, running, wipe, rainbow runner).\n"

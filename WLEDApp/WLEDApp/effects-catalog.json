@@ -3752,7 +3752,8 @@
       },
       "tags": [
         "simulation_natural",
-        "sparkle_random"
+        "sparkle_random",
+        "baseline"
       ]
     },
     {
