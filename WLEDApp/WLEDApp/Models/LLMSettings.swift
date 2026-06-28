@@ -13,9 +13,9 @@ class LLMSettings {
     /// Ignored for non-reasoning models.
     var reasoningEffort: String
     
-    /// Effect tags to exclude from the LLM context by default.
-    /// Stored as a comma-separated string for SwiftData compatibility.
-    var excludedTagsString: String
+    /// Effect tags to include in the LLM context by default.
+    /// When empty, all effects are available. Stored as a comma-separated string for SwiftData compatibility.
+    var includedTagsString: String
     
     var createdAt: Date
     var updatedAt: Date
@@ -24,25 +24,25 @@ class LLMSettings {
         baseURL: String = "https://api.openai.com/v1",
         modelName: String = "gpt-5.5",
         reasoningEffort: String = "low",
-        excludedTags: [String] = ["game_2d", "text_image"]
+        includedTags: [String] = []
     ) {
         self.baseURL = baseURL
         self.modelName = modelName
         self.reasoningEffort = reasoningEffort
-        self.excludedTagsString = excludedTags.joined(separator: ",")
+        self.includedTagsString = includedTags.joined(separator: ",")
         self.createdAt = Date()
         self.updatedAt = Date()
     }
     
-    var excludedTags: [String] {
+    var includedTags: [String] {
         get {
-            excludedTagsString
+            includedTagsString
                 .split(separator: ",")
                 .map { $0.trimmingCharacters(in: .whitespaces) }
                 .filter { !$0.isEmpty }
         }
         set {
-            excludedTagsString = newValue.joined(separator: ",")
+            includedTagsString = newValue.joined(separator: ",")
         }
     }
 }

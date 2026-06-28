@@ -18,9 +18,14 @@ struct CreatePresetView: View {
     @State private var showVoiceInput: Bool = false
     @State private var generatedResponse: LLMSceneResponse?
     @State private var showSettings: Bool = false
+    @State private var effectNamesById: [Int: String] = [:]
     
     private var settings: LLMSettings? { settingsList.first }
     private var deviceAddress: String { appStates.first?.wledDeviceAddress ?? "" }
+    
+    private func effectName(for effectId: Int) -> String {
+        effectNamesById[effectId] ?? "Effect \(effectId)"
+    }
     
     // Suggested prompts
     private let suggestedPrompts = [
@@ -93,7 +98,8 @@ struct CreatePresetView: View {
                                 .font(.subheadline)
                             
                             ForEach(response.segmentEffects, id: \.segmentId) { effect in
-                                Text("Segment \(effect.segmentId): effect \(effect.effectId), speed \(effect.speed ?? 128), intensity \(effect.intensity ?? 128)")
+                                let name = effectName(for: effect.effectId)
+                                Text("Segment \(effect.segmentId): \(name) (speed \(effect.speed ?? 128), intensity \(effect.intensity ?? 128))")
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
                             }
@@ -159,6 +165,22 @@ struct CreatePresetView: View {
             .sheet(isPresented: $showSettings) {
                 SettingsView()
             }
+        }
+        .task {
+            await loadEffectNames()
+        }
+    }
+    
+    private func loadEffectNames() async {
+        do {
+            let names = try await client.fetchEffectsList()
+            var lookup: [Int: String] = [:]
+            for (index, name) in names.enumerated() {
+                lookup[index] = name
+            }
+            effectNamesById = lookup
+        } catch {
+            // Silent fallback — preview will show "Effect N" if lookup fails
         }
     }
     
