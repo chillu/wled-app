@@ -19,12 +19,12 @@ struct WLEDApp: App {
     /// deletes the store so the app gets a fresh start.
     private func createModelContainer() -> ModelContainer {
         do {
-            return try ModelContainer(for: AppState.self, Scene.self)
+            return try ModelContainer(for: AppState.self, Scene.self, LLMSettings.self)
         } catch {
             // Schema mismatch — find and delete the incompatible store files
             deleteStoreFiles()
             do {
-                return try ModelContainer(for: AppState.self, Scene.self)
+                return try ModelContainer(for: AppState.self, Scene.self, LLMSettings.self)
             } catch {
                 fatalError("Could not create ModelContainer even after resetting store: \(error)")
             }

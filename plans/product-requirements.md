@@ -1,7 +1,7 @@
 # WLED Controller — Product Requirements Document
 
 > **Status:** Draft  
-> **Last updated:** 2026-05-17 (updated with effect catalog, playlists, generative refinement & variations)  
+> **Last updated:** 2026-06-28 (updated with LLM integration, effect tags, and OpenAI-compatible provider)  
 > **Purpose:** Define *what* we are building and *why*, independent of implementation timeline.
 
 ---
@@ -63,7 +63,9 @@ A native iOS app that transforms the experience of controlling addressable LED s
   - The effect name (e.g., "Raindrops", "Twinkle")
   - A rich visual description of what the effect looks like (e.g., "individual LEDs drop downward like falling rain")
   - The available tunable parameters (speed, intensity, color, etc.) and what each parameter controls
+  - **Effect tags** (e.g., `motion_directional`, `sparkle_random`, `simulation_natural`, `game_2d`, `text_image`) that describe the behaviour category of each effect
 - This catalog is injected into the LLM's **system prompt** so the model reasons about real, available effects rather than hallucinating configurations.
+- Tags are used to **filter effects out of the LLM context** when they are inappropriate for the installation (e.g., `game_2d` and `text_image` effects are hidden by default for 1D strip installs).
 - Example: if a user asks for "spaghetti popcorn party," the LLM might select the "Twinkle" effect with red and yellow colors, knowing those parameters exist because the catalog told it so.
 
 ### 4.6 Playlists & Multi-Effect Presets (Advanced)
@@ -141,21 +143,24 @@ A native iOS app that transforms the experience of controlling addressable LED s
 - **FR-A5 (future):** Audio generation from pattern descriptions.
 
 ### 5.7 LLM Integration
-- **FR-L1:** Primary integration targets Apple Intelligence (on-device) for privacy and latency.
-- **FR-L2:** Fallback to OpenAI-compatible API (user-provided API key) for devices without Apple Intelligence.
-- **FR-L3:** The LLM interface must be abstracted so the provider can be swapped without changing business logic.
+- **FR-L1:** The LLM interface is abstracted so the provider can be swapped without changing business logic.
+- **FR-L2:** The current implementation uses an **OpenAI-compatible API** (user-provided API key and configurable base URL) as the default provider. Apple Intelligence remains a future option.
+- **FR-L3:** LLM settings are stored securely: API key in the iOS Keychain, provider/model/tag preferences in SwiftData.
 - **FR-L4:** System prompts must be **versioned and tunable** to improve WLED state generation quality over time.
 - **FR-L5:** There must be **at least two distinct system prompts**:
   - **Creation prompt:** For generating new patterns/effects from a raw description.
   - **Refinement prompt:** For modifying an existing WLED state based on a change request.
-- **FR-L6:** The LLM must support returning **multiple variations** in a single response for user selection.
-- **FR-L7:** Fine-tuning capability: the system should allow iterative prompt tuning (e.g., adjusting temperature, system prompt text, or few-shot examples) to improve output quality without code changes.
+- **FR-L6:** The LLM returns a **single generated scene** in the first release. Multiple variations remain a future enhancement.
+- **FR-L7:** Fine-tuning capability: the system should allow iterative prompt tuning (e.g., adjusting system prompt text or model choice) to improve output quality without code changes.
 - **FR-L8:** The system prompt must include a **complete, structured catalog of all available WLED effects** with:
-  - Effect ID, name, and human-readable visual description.
-  - Available parameters (speed `sx`, intensity `ix`, palette `pal`, colors `col`, etc.) and what each parameter controls for that specific effect.
+  - Effect ID, name, human-readable visual description, and behaviour tags.
+  - Available parameters (speed `sx`, intensity `ix`, colors `col`, etc.) and what each parameter controls for that specific effect.
 - **FR-L9:** The catalog must also include **available color palettes** with descriptions so the LLM can choose contextually appropriate palettes (e.g., "ocean" palette for a beach scene).
 - **FR-L10:** The LLM must reason about **playlists and multi-effect compositions** where a single user description maps to a sequence or overlay of multiple catalog effects, not just one.
 - **FR-L11:** The app must be able to update the effect catalog when WLED firmware versions change (new effects added, parameters changed), ideally by fetching and parsing the effect list from the connected device.
+- **FR-L12:** The LLM must choose an appropriate **device preset layout** based on the preset name and its segment structure (e.g., alternating Up/Down strands for sparkle effects, continuous strands for chase effects).
+- **FR-L13:** The LLM must assign **different effects to different named segments** where it enhances the scene (e.g., "Hat" segment gets a sparkle while strand segments get rain).
+- **FR-L14:** LLM settings (provider base URL, model name, reasoning effort, API key, excluded effect tags) must be configurable in a dedicated settings screen.
 
 ### 5.8 Apple Watch Companion
 - **FR-W1:** A dedicated watchOS app called **"WLED Effects"** that provides quick access to one-off effects.
@@ -247,21 +252,23 @@ These are intentionally out of scope to maintain focus:
 |---|----------|--------|-------|
 | 1 | How do we visually represent patterns in the UI before real-time preview exists? | Open | Color strips? Gradients? Abstract generative art? |
 | 2 | Should patterns include audio by default, or is audio opt-in per pattern? | Open | Leaning toward opt-in to keep creation flow fast. |
-| 3 | What is the exact LLM abstraction layer in Swift? | Open | Need to evaluate existing Swift AI SDKs vs. custom protocol. |
+| 3 | What is the exact LLM abstraction layer in Swift? | Resolved | Custom `LLMClient` actor with a provider-agnostic request/response shape. OpenAI-compatible chat completions are implemented first. |
 | 4 | How do we handle LLM-generated states that are invalid or crash WLED? | Open | Need validation layer + graceful error messaging. |
 | 5 | Should there be a "favorites" or "quick access" subset of patterns? | Open | Could reduce scrolling for users with many presets. |
 | 6 | What happens if the WLED device goes offline mid-session? | Open | Reconnect logic, error state, or local queue? |
-| 7 | How many LLM variations should we request per generation? | Open | 2? 3? 4? Trade-off between choice and latency/cost. |
+| 7 | How many LLM variations should we request per generation? | Resolved | Single generation for the first release. Multi-variation support is a future enhancement. |
 | 8 | Should refinement always overwrite, or always prompt "save vs. save as new"? | Open | Overwrite is faster; "save as new" is safer. Maybe default to overwrite with undo? |
 | 9 | How do we surface voice dictation UI — inline mic button, full-screen dictation, or system keyboard mic? | Open | Inline mic is most seamless. |
 | 10 | Where do suggested prompts come from — static curated list, LLM-generated based on user history, or both? | Open | Static is fast; dynamic is more personal. Could start static. |
-| 11 | How do we discover and keep the effect catalog in sync with the WLED device firmware version? | Open | Can fetch `/json/effects` and `/json/palettes` from the device; need to map IDs to rich descriptions. |
-| 12 | How do we describe 100+ WLED effects to the LLM without exceeding token limits? | Open | Need to be concise but evocative. Possibly tiered: full catalog for creation, subset for refinement. |
+| 11 | How do we discover and keep the effect catalog in sync with the WLED device firmware version? | Resolved | The bundled catalog is enriched at runtime with device effect/palette lists from `/json/eff`, `/json/pal`, and `/json/fxdata`. |
+| 12 | How do we describe 100+ WLED effects to the LLM without exceeding token limits? | Resolved | Flat, denormalised prose list with inline tags and parameters. Tags let the model reason by category. |
 | 13 | Does WLED's native preset/playlist system support randomized timing and overlays, or does the app need to orchestrate that? | Open | Need to research WLED's playlist API limits. App-level orchestration is a fallback. |
 | 14 | How do we represent a playlist in the UI for editing/refinement? | Open | Show timeline? List of steps? Abstract description? |
-| 15 | Should the LLM be allowed to invent effect descriptions for effects it hasn't seen, or strictly constrained to the catalog? | Open | Strict catalog reduces hallucination; but new WLED effects wouldn't be usable until catalog is updated. |
+| 15 | Should the LLM be allowed to invent effect descriptions for effects it hasn't seen, or strictly constrained to the catalog? | Resolved | Strictly constrained to the catalog. Effects not in the bundled catalog fall back to "No description available" but are still listed. |
 | 16 | Should the watch app ever support patterns, or remain effects-only? | Open | Effects-only keeps the watch UI minimal. Pattern activation may be added later. |
 | 17 | How do we handle double-tap on watch when the iPhone app is in the background? | Resolved | WatchConnectivity `sendMessage` wakes the iPhone app via the session. The iPhone app must handle the trigger in the background. |
+| 18 | How should effect categories (tags) be maintained and extended? | Open | Current taxonomy is heuristic-based. May need manual curation or user overrides for best results. |
+| 19 | Should palette selection be applied per segment, or only via explicit RGB colours? | Open | `SegmentEffectAssignment` currently lacks a palette field; palette support would require updating the shared model. |
 
 ---
 
@@ -273,7 +280,9 @@ These are intentionally out of scope to maintain focus:
 | **Effect** | A one-off, temporary LED sequence that restores the previous pattern when done. |
 | **Preset** | A saved pattern or effect, including its title, description, and WLED state. |
 | **WLED State** | The JSON payload sent to the WLED controller defining on/off, brightness, effect, colors, speed, etc. |
-| **Effect Catalog** | A structured list of all built-in WLED effects and palettes with descriptions and parameter metadata, provided to the LLM as context. |
+| **Effect Catalog** | A structured list of all built-in WLED effects and palettes with descriptions, parameter metadata, and behaviour tags, provided to the LLM as context. |
+| **Effect Tags** | Behaviour categories (e.g., `motion_directional`, `sparkle_random`, `game_2d`) assigned to each effect so the LLM can reason by category and so the app can filter inappropriate effects. |
+| **Layout Preset** | A device-stored WLED preset that defines the physical segment layout (e.g., Hat + alternating strands). The LLM chooses one per generated scene. |
 | **Playlist** | A preset composed of multiple effects arranged sequentially or as overlays, potentially with randomized timing. |
 | **Variation** | One of multiple candidate presets (single effect or playlist) generated by the LLM for a single description. |
 | **Refinement** | The process of modifying an existing preset via a follow-up LLM prompt. |

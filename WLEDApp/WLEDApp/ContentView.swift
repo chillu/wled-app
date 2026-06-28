@@ -8,6 +8,7 @@ struct ContentView: View {
     // SwiftData queries
     @Query private var appStates: [AppState]
     @Query(sort: \Scene.createdAt, order: .reverse) private var scenes: [Scene]
+    @Query private var llmSettingsList: [LLMSettings]
     
     private var deviceScenes: [Scene] {
         scenes.filter { $0.kind == .devicePreset }
@@ -41,6 +42,7 @@ struct ContentView: View {
     @State private var detectedTopology: LEDTopology = .strip1D
     @State private var ledCount: Int = 0
     @State private var showCreateSheet: Bool = false
+    @State private var showSettings: Bool = false
     @State private var hasAutoConnected: Bool = false
     
     private var client: WLEDClient? {
@@ -232,6 +234,7 @@ struct ContentView: View {
                     Button("Create New Scene...") {
                         showCreateSheet = true
                     }
+                    .disabled(!isConnected || client == nil)
                 }
                 
                 Section("One-Off Effects") {
@@ -276,11 +279,21 @@ struct ContentView: View {
                 }
             }
             .navigationTitle("WLED Control")
+            .toolbar {
+                ToolbarItem(placement: .primaryAction) {
+                    Button {
+                        showSettings = true
+                    } label: {
+                        Image(systemName: "gear")
+                    }
+                }
+            }
         }
         .preferredColorScheme(.dark)
         .onAppear {
             AudioManager.shared.configure(enabled: audioEffectsEnabled)
             ensureAppStateExists()
+            ensureLLMSettingsExist()
             WatchSessionManager.shared.setDeviceAddress(appState.wledDeviceAddress)
             
             // Sync current effect list to watch
@@ -293,7 +306,12 @@ struct ContentView: View {
             }
         }
         .sheet(isPresented: $showCreateSheet) {
-            CreatePresetView(topology: detectedTopology, isPresented: $showCreateSheet)
+            if let client = client {
+                CreatePresetView(topology: detectedTopology, client: client, isPresented: $showCreateSheet)
+            }
+        }
+        .sheet(isPresented: $showSettings) {
+            SettingsView()
         }
     }
     
@@ -309,6 +327,14 @@ struct ContentView: View {
     private func ensureAppStateExists() {
         if appStates.isEmpty {
             createDefaultAppState()
+        }
+    }
+    
+    private func ensureLLMSettingsExist() {
+        if llmSettingsList.isEmpty {
+            let settings = LLMSettings()
+            modelContext.insert(settings)
+            try? modelContext.save()
         }
     }
     

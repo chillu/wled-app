@@ -11,9 +11,12 @@
 		098A0FBE79D08BDE782C827A /* WatchSessionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 881E9B973FBB8C3E8AD46B30 /* WatchSessionManager.swift */; };
 		11036391C80A6B1850B47C0C /* WLEDCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBDFD3048D36981056E1D22E /* WLEDCore.swift */; };
 		21C274A1C7E150C97C87DE8D /* WLED Watch Watch App.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 0F891F1D0309B85BEF408478 /* WLED Watch Watch App.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		22919C6768323FBBEAAE41DB /* LLMSceneGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA86BEB3A397C243CED2ADBD /* LLMSceneGenerator.swift */; };
 		2B3F914DE9B966682D3B651D /* WLEDShared.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 298B989C44C0FC8BA22A4A1C /* WLEDShared.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		3BA7212878F7ACB9FBD53C4B /* LLMEffectCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED480906C267930EB8454CA9 /* LLMEffectCatalog.swift */; };
 		46E9858810C6CDA5C3992536 /* EffectCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6ED4BD4AED90CAEFC99721E4 /* EffectCatalog.swift */; };
 		5029428CF258F739A379A799 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E46CD6EB44965872395221A /* ContentView.swift */; };
+		5098E62F9BA0B139D5BCCF3E /* LLMClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AD3EF24B179EF15684A96CA /* LLMClient.swift */; };
 		6D2F3802B68ED347A9C13A66 /* WatchSessionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC34A5AAAFF601ADE6999E08 /* WatchSessionManager.swift */; };
 		81F2A00FF83630D75C3ACC22 /* WLEDWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20CE713BF17004FD8A46AD10 /* WLEDWatchApp.swift */; };
 		868D9E3585A715326639B14F /* WLEDApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E73209C87FAFA3B56EAF748 /* WLEDApp.swift */; };
@@ -23,11 +26,14 @@
 		A4F6BDCFBD7D3D43D9DBE32B /* EffectCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6ED4BD4AED90CAEFC99721E4 /* EffectCatalog.swift */; };
 		A6AF2D25EC57B6E12055DC13 /* AudioManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20960265CD95699AE8906C10 /* AudioManager.swift */; };
 		B012AFA9257125811BB0A351 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8564ECD17E9B8BA297B7EF1B /* Assets.xcassets */; };
+		CEC3E17D66EC23BBB0E84835 /* KeychainHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = C590492C329A38B4B4966336 /* KeychainHelper.swift */; };
 		D72FFF547FE00B7DC9CFE65B /* WLEDClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 119CC74C6267ED956A9FA62D /* WLEDClient.swift */; };
 		E1F69CDD2298AE2810574793 /* thunder-clap.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 0301CF7C3D393F83E72D2EAF /* thunder-clap.mp3 */; };
 		E4B6896682C2F084729E3292 /* WLEDCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBDFD3048D36981056E1D22E /* WLEDCore.swift */; };
 		EAB921487FF79CE994704254 /* WLEDShared.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 298B989C44C0FC8BA22A4A1C /* WLEDShared.framework */; };
 		EDCEAFC76BB8991EB57DD756 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7C4328D87000B5943F5E694 /* AppState.swift */; };
+		FA78387522794A78E0E34F87 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FEBBC3A0AB2DC15D9ABCA15 /* SettingsView.swift */; };
+		FFD47F9FF1A4B5521CC97FC3 /* LLMSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EFE47B1EDAD5A7437FF6511 /* LLMSettings.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -82,15 +88,21 @@
 		291664F1D74EA8D5D9EF8BA0 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		298B989C44C0FC8BA22A4A1C /* WLEDShared.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = WLEDShared.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		5E46CD6EB44965872395221A /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		5EFE47B1EDAD5A7437FF6511 /* LLMSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LLMSettings.swift; sourceTree = "<group>"; };
+		6AD3EF24B179EF15684A96CA /* LLMClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LLMClient.swift; sourceTree = "<group>"; };
 		6CCD992CFE2E31B568982B76 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		6ED4BD4AED90CAEFC99721E4 /* EffectCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EffectCatalog.swift; sourceTree = "<group>"; };
 		7E73209C87FAFA3B56EAF748 /* WLEDApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WLEDApp.swift; sourceTree = "<group>"; };
 		8564ECD17E9B8BA297B7EF1B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		881E9B973FBB8C3E8AD46B30 /* WatchSessionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSessionManager.swift; sourceTree = "<group>"; };
 		8E432F1E24BC0D7807BCDCA2 /* CreatePresetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreatePresetView.swift; sourceTree = "<group>"; };
+		8FEBBC3A0AB2DC15D9ABCA15 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		94519E85DA31F00AD1A4D4A6 /* WLEDApp.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = WLEDApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		BC34A5AAAFF601ADE6999E08 /* WatchSessionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSessionManager.swift; sourceTree = "<group>"; };
+		C590492C329A38B4B4966336 /* KeychainHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainHelper.swift; sourceTree = "<group>"; };
+		CA86BEB3A397C243CED2ADBD /* LLMSceneGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LLMSceneGenerator.swift; sourceTree = "<group>"; };
 		EBDFD3048D36981056E1D22E /* WLEDCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WLEDCore.swift; sourceTree = "<group>"; };
+		ED480906C267930EB8454CA9 /* LLMEffectCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LLMEffectCatalog.swift; sourceTree = "<group>"; };
 		F7C4328D87000B5943F5E694 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -118,6 +130,7 @@
 			isa = PBXGroup;
 			children = (
 				F7C4328D87000B5943F5E694 /* AppState.swift */,
+				5EFE47B1EDAD5A7437FF6511 /* LLMSettings.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -143,6 +156,17 @@
 			path = ../WLEDWatch;
 			sourceTree = "<group>";
 		};
+		5DF552586788135A558DFEB4 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				C590492C329A38B4B4966336 /* KeychainHelper.swift */,
+				6AD3EF24B179EF15684A96CA /* LLMClient.swift */,
+				ED480906C267930EB8454CA9 /* LLMEffectCatalog.swift */,
+				CA86BEB3A397C243CED2ADBD /* LLMSceneGenerator.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
 		72FC0CFE02AE5B1865441C1E = {
 			isa = PBXGroup;
 			children = (
@@ -158,6 +182,7 @@
 			isa = PBXGroup;
 			children = (
 				8E432F1E24BC0D7807BCDCA2 /* CreatePresetView.swift */,
+				8FEBBC3A0AB2DC15D9ABCA15 /* SettingsView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -184,6 +209,7 @@
 				881E9B973FBB8C3E8AD46B30 /* WatchSessionManager.swift */,
 				7E73209C87FAFA3B56EAF748 /* WLEDApp.swift */,
 				08199A95A17E40FBA6FEE5DB /* Models */,
+				5DF552586788135A558DFEB4 /* Services */,
 				75A0F9D101B05417E7F599B1 /* Views */,
 			);
 			path = WLEDApp;
@@ -336,6 +362,12 @@
 				A6AF2D25EC57B6E12055DC13 /* AudioManager.swift in Sources */,
 				5029428CF258F739A379A799 /* ContentView.swift in Sources */,
 				980AEB034F2BDF5AE16BEACF /* CreatePresetView.swift in Sources */,
+				CEC3E17D66EC23BBB0E84835 /* KeychainHelper.swift in Sources */,
+				5098E62F9BA0B139D5BCCF3E /* LLMClient.swift in Sources */,
+				3BA7212878F7ACB9FBD53C4B /* LLMEffectCatalog.swift in Sources */,
+				22919C6768323FBBEAAE41DB /* LLMSceneGenerator.swift in Sources */,
+				FFD47F9FF1A4B5521CC97FC3 /* LLMSettings.swift in Sources */,
+				FA78387522794A78E0E34F87 /* SettingsView.swift in Sources */,
 				868D9E3585A715326639B14F /* WLEDApp.swift in Sources */,
 				098A0FBE79D08BDE782C827A /* WatchSessionManager.swift in Sources */,
 			);

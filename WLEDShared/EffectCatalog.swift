@@ -13,6 +13,7 @@ public struct CatalogEffect: Codable {
     public let description: String
     public let flags: [String]
     public let colors: [String]?
+    public let tags: [String]
     public let parameters: [EffectParameter]
     public let palette: Bool
     public let defaults: [String: Int]?
@@ -37,6 +38,7 @@ public struct AnnotatedEffect {
     public let name: String
     public let description: String
     public let flags: [String]
+    public let tags: [String]
     public let parameters: [EffectParameter]
     public let palette: Bool
     public let defaults: [String: Int]?
@@ -102,6 +104,7 @@ public actor EffectCatalogLoader {
                 name: name,
                 description: description,
                 flags: flags,
+                tags: bundledEffect?.tags ?? [],
                 parameters: parameters,
                 palette: palette,
                 defaults: defaults,

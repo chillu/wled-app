@@ -4,14 +4,23 @@ import WLEDShared
 
 struct CreatePresetView: View {
     let topology: LEDTopology
+    let client: WLEDClient
     @Binding var isPresented: Bool
     
     @Environment(\.modelContext) private var modelContext
+    
+    @Query private var settingsList: [LLMSettings]
+    @Query private var appStates: [AppState]
     
     @State private var userPrompt: String = ""
     @State private var isGenerating: Bool = false
     @State private var statusMessage: String = ""
     @State private var showVoiceInput: Bool = false
+    @State private var generatedResponse: LLMSceneResponse?
+    @State private var showSettings: Bool = false
+    
+    private var settings: LLMSettings? { settingsList.first }
+    private var deviceAddress: String { appStates.first?.wledDeviceAddress ?? "" }
     
     // Suggested prompts
     private let suggestedPrompts = [
@@ -69,10 +78,40 @@ struct CreatePresetView: View {
                     }
                 }
                 
+                if let response = generatedResponse {
+                    Section("Generated Scene") {
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text(response.title)
+                                .font(.headline)
+                            Text(response.description)
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                            
+                            Divider()
+                            
+                            Text("Preset #\(response.presetId)")
+                                .font(.subheadline)
+                            
+                            ForEach(response.segmentEffects, id: \.segmentId) { effect in
+                                Text("Segment \(effect.segmentId): effect \(effect.effectId), speed \(effect.speed ?? 128), intensity \(effect.intensity ?? 128)")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+                    
+                    Section {
+                        Button("Save Scene") {
+                            saveScene(response)
+                        }
+                        .disabled(userPrompt.isEmpty)
+                    }
+                }
+                
                 Section {
                     Button(action: generatePreset) {
                         HStack {
-                            Text("Generate Preset")
+                            Text(generatedResponse == nil ? "Generate Preset" : "Regenerate")
                             Spacer()
                             if isGenerating {
                                 ProgressView()
@@ -106,32 +145,65 @@ struct CreatePresetView: View {
                         isPresented = false
                     }
                 }
+                ToolbarItem(placement: .primaryAction) {
+                    Button {
+                        showSettings = true
+                    } label: {
+                        Image(systemName: "gear")
+                    }
+                }
             }
             .sheet(isPresented: $showVoiceInput) {
                 VoiceInputView(text: $userPrompt, isPresented: $showVoiceInput)
+            }
+            .sheet(isPresented: $showSettings) {
+                SettingsView()
             }
         }
     }
     
     private func generatePreset() {
-        isGenerating = true
-        statusMessage = "This is a placeholder. LLM integration coming in next phase."
-        
-        // Placeholder: Create a simple scene for testing
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
-            let scene = Scene(
-                title: "Test: \(userPrompt)",
-                userPrompt: userPrompt,
-                kind: .composite,
-                presetId: nil,
-                segmentEffects: nil
-            )
-            modelContext.insert(scene)
-            try? modelContext.save()
-            
-            isGenerating = false
-            isPresented = false
+        guard let settings else {
+            statusMessage = "LLM settings not configured. Open settings from the gear icon."
+            return
         }
+        
+        guard (try? KeychainHelper.loadAPIKey()) != nil else {
+            statusMessage = "API key not set. Open settings from the gear icon."
+            return
+        }
+        
+        isGenerating = true
+        statusMessage = ""
+        generatedResponse = nil
+        
+        let generator = LLMSceneGenerator(settings: settings, client: client)
+        
+        Task {
+            await generator.generate(userPrompt: userPrompt)
+            
+            await MainActor.run {
+                isGenerating = false
+                if let response = generator.generatedResponse {
+                    generatedResponse = response
+                    statusMessage = "Generated: \(response.title)"
+                } else if let error = generator.errorMessage {
+                    statusMessage = error
+                }
+            }
+        }
+    }
+    
+    private func saveScene(_ response: LLMSceneResponse) {
+        let scene = LLMSceneGenerator.makeScene(
+            from: response,
+            userPrompt: userPrompt,
+            sourceAddress: deviceAddress
+        )
+        
+        modelContext.insert(scene)
+        try? modelContext.save()
+        isPresented = false
     }
 }
 
