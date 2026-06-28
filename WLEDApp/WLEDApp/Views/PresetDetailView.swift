@@ -35,6 +35,7 @@ struct SceneSummaryView: View {
                         Text(effectOverview(for: assignment))
                             .font(.caption)
                             .foregroundStyle(.secondary)
+                        ColorPreviewRow(colors: assignment.color)
                     }
                 }
             }
@@ -53,16 +54,72 @@ struct SceneSummaryView: View {
         let speed = assignment.speed ?? 128
         let intensity = assignment.intensity ?? 128
         let brightness = assignment.brightness ?? 255
-        let colorDescription: String
-        if let color = assignment.color, !color.isEmpty {
-            colorDescription = color.map { rgb in
-                "[\(rgb.map(String.init).joined(separator: ","))]"
-            }.joined(separator: ", ")
-        } else {
-            colorDescription = "default"
-        }
 
-        return "speed \(speed), intensity \(intensity), brightness \(brightness), color \(colorDescription)"
+        return "speed \(speed), intensity \(intensity), brightness \(brightness)"
+    }
+}
+
+private struct ColorPreviewRow: View {
+    let colors: [[Int]]?
+
+    var body: some View {
+        if let colorValues = colors, !colorValues.isEmpty {
+            VStack(alignment: .leading, spacing: 6) {
+                Text("Stored RGB colors")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+
+                HStack(alignment: .top, spacing: 8) {
+                    ForEach(Array(colorValues.enumerated()), id: \.offset) { index, rgb in
+                        VStack(alignment: .center, spacing: 4) {
+                            RoundedRectangle(cornerRadius: 4)
+                                .fill(color(for: rgb))
+                                .frame(width: 34, height: 22)
+                                .overlay {
+                                    RoundedRectangle(cornerRadius: 4)
+                                        .stroke(.secondary.opacity(0.35), lineWidth: 1)
+                                }
+                                .accessibilityLabel("Color \(index + 1), \(rgbDescription(for: rgb))")
+                            Text(rgbDescription(for: rgb))
+                                .font(.caption2)
+                                .foregroundStyle(.secondary)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.75)
+                        }
+                    }
+                }
+            }
+        } else {
+            Text("Stored RGB colors: default")
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+        }
+    }
+
+    private func color(for rgb: [Int]) -> Color {
+        let channels = normalizedChannels(for: rgb)
+        return Color(
+            red: Double(channels.red) / 255.0,
+            green: Double(channels.green) / 255.0,
+            blue: Double(channels.blue) / 255.0
+        )
+    }
+
+    private func rgbDescription(for rgb: [Int]) -> String {
+        let channels = normalizedChannels(for: rgb)
+        return "\(channels.red),\(channels.green),\(channels.blue)"
+    }
+
+    private func normalizedChannels(for rgb: [Int]) -> (red: Int, green: Int, blue: Int) {
+        let red = rgb.indices.contains(0) ? rgb[0] : 0
+        let green = rgb.indices.contains(1) ? rgb[1] : 0
+        let blue = rgb.indices.contains(2) ? rgb[2] : 0
+
+        return (
+            red: min(max(red, 0), 255),
+            green: min(max(green, 0), 255),
+            blue: min(max(blue, 0), 255)
+        )
     }
 }
 
