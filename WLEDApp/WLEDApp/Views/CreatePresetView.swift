@@ -19,12 +19,17 @@ struct CreatePresetView: View {
     @State private var generatedResponse: LLMSceneResponse?
     @State private var showSettings: Bool = false
     @State private var effectNamesById: [Int: String] = [:]
+    @State private var segmentNamesById: [Int: String] = [:]
     
     private var settings: LLMSettings? { settingsList.first }
     private var deviceAddress: String { appStates.first?.wledDeviceAddress ?? "" }
     
     private func effectName(for effectId: Int) -> String {
         effectNamesById[effectId] ?? "Effect \(effectId)"
+    }
+    
+    private func segmentName(for segmentId: Int) -> String {
+        segmentNamesById[segmentId] ?? "Segment \(segmentId)"
     }
     
     // Suggested prompts
@@ -98,8 +103,9 @@ struct CreatePresetView: View {
                                 .font(.subheadline)
                             
                             ForEach(response.segmentEffects, id: \.segmentId) { effect in
+                                let segment = segmentName(for: effect.segmentId)
                                 let name = effectName(for: effect.effectId)
-                                Text("Segment \(effect.segmentId): \(name) (speed \(effect.speed ?? 128), intensity \(effect.intensity ?? 128))")
+                                Text("\(segment): \(name) (speed \(effect.speed ?? 128), intensity \(effect.intensity ?? 128))")
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
                             }
@@ -209,10 +215,29 @@ struct CreatePresetView: View {
                 if let response = generator.generatedResponse {
                     generatedResponse = response
                     statusMessage = "Generated: \(response.title)"
+                    Task {
+                        await loadSegmentNames(for: response.presetId)
+                    }
                 } else if let error = generator.errorMessage {
                     statusMessage = error
                 }
             }
+        }
+    }
+    
+    private func loadSegmentNames(for presetId: Int) async {
+        do {
+            let presets = try await client.fetchPresets(diagnostics: PresetFetchDiagnostics())
+            guard let preset = presets[presetId],
+                  let segments = preset.state?.seg else { return }
+            
+            var lookup: [Int: String] = [:]
+            for segment in segments {
+                lookup[segment.id] = segment.n ?? "Segment \(segment.id)"
+            }
+            segmentNamesById = lookup
+        } catch {
+            // Silent fallback — preview will show "Segment N" if lookup fails
         }
     }
     

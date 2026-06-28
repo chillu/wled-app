@@ -49,6 +49,7 @@ struct ContentView: View {
     @State private var showCreateSheet: Bool = false
     @State private var showSettings: Bool = false
     @State private var hasAutoConnected: Bool = false
+    @State private var selectedPresetForDetail: Scene? = nil
     
     private var client: WLEDClient? {
         let trimmed = appState.wledDeviceAddress.trimmingCharacters(in: .whitespaces)
@@ -198,11 +199,19 @@ struct ContentView: View {
                                 }
                                 Spacer()
                                 Button(action: {
+                                    selectedPresetForDetail = scene
+                                }) {
+                                    Image(systemName: "info.circle")
+                                        .foregroundStyle(.secondary)
+                                }
+                                .buttonStyle(.plain)
+                                Button(action: {
                                     Task { await activateScene(scene) }
                                 }) {
                                     Image(systemName: "play.fill")
                                         .foregroundStyle(Color.accentColor)
                                 }
+                                .buttonStyle(.plain)
                             }
                         }
                     }
@@ -317,6 +326,9 @@ struct ContentView: View {
         }
         .sheet(isPresented: $showSettings) {
             SettingsView()
+        }
+        .sheet(item: $selectedPresetForDetail) { scene in
+            PresetDetailView(scene: scene)
         }
     }
     
