@@ -53,6 +53,7 @@ struct LLMAnnotatedPalette {
 struct LLMPresetLayout {
     let slotId: Int
     let name: String
+    let layoutDescription: String?
     let segments: [LLMPresetSegment]
     let totalLEDs: Int
     let isAlternating: Bool
@@ -131,7 +132,11 @@ actor LLMEffectCatalogLoader {
     
     // MARK: - Preset Layout Builder
     
-    func buildPresetLayouts(from presets: [Int: WLEDPreset], totalLEDs: Int) -> [LLMPresetLayout] {
+    func buildPresetLayouts(
+        from presets: [Int: WLEDPreset],
+        totalLEDs: Int,
+        presetDescriptionsBySlotId: [Int: String] = [:]
+    ) -> [LLMPresetLayout] {
         presets.compactMap { slotId, preset in
             guard let state = preset.state,
                   let segments = state.seg else { return nil }
@@ -164,6 +169,7 @@ actor LLMEffectCatalogLoader {
             return LLMPresetLayout(
                 slotId: slotId,
                 name: preset.name ?? "Preset \(slotId)",
+                layoutDescription: presetDescriptionsBySlotId[slotId],
                 segments: Array(validSegments),
                 totalLEDs: totalLEDs,
                 isAlternating: hasAlternatingDirections,
@@ -252,7 +258,13 @@ struct LLMPromptBuilder {
             prompt += "No presets loaded. Use presetId 0 and only segment 0.\n"
         } else {
             for preset in presets {
-                prompt += "\nPreset #\(preset.slotId): \"\(preset.name)\"\n"
+                prompt += "\nPreset #\(preset.slotId)\n"
+                if let description = preset.layoutDescription?.trimmingCharacters(in: .whitespacesAndNewlines),
+                   !description.isEmpty {
+                    prompt += "  Description: \(description)\n"
+                } else {
+                    prompt += "  Title: \"\(preset.name)\"\n"
+                }
                 prompt += "  Segments:\n"
                 for segment in preset.segments {
                     let direction = segment.isReversed ? " (reversed)" : ""

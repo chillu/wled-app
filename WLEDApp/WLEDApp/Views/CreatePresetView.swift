@@ -11,6 +11,7 @@ struct CreatePresetView: View {
     
     @Query private var settingsList: [LLMSettings]
     @Query private var appStates: [AppState]
+    @Query private var scenes: [Scene]
     
     @State private var userPrompt: String = ""
     @State private var isGenerating: Bool = false
@@ -20,9 +21,22 @@ struct CreatePresetView: View {
     @State private var showSettings: Bool = false
     @State private var effectNamesById: [Int: String] = [:]
     @State private var segmentNamesById: [Int: String] = [:]
+    @State private var lastSystemPrompt: String = ""
+    @State private var lastUserPrompt: String = ""
     
     private var settings: LLMSettings? { settingsList.first }
     private var deviceAddress: String { appStates.first?.wledDeviceAddress ?? "" }
+    private var isPromptInspectorEnabled: Bool { settings?.debugPromptModeEnabled ?? false }
+    private var presetDescriptionsBySlotId: [Int: String] {
+        scenes.reduce(into: [Int: String]()) { result, scene in
+            guard scene.kind == .devicePreset,
+                  scene.sourceDeviceAddress == deviceAddress,
+                  let presetId = scene.presetId,
+                  let description = scene.layoutDescription?.trimmingCharacters(in: .whitespacesAndNewlines),
+                  !description.isEmpty else { return }
+            result[presetId] = description
+        }
+    }
     
     private func effectName(for effectId: Int) -> String {
         effectNamesById[effectId] ?? "Effect \(effectId)"
@@ -133,6 +147,31 @@ struct CreatePresetView: View {
                     .disabled(userPrompt.isEmpty || isGenerating)
                 }
                 
+                if isPromptInspectorEnabled {
+                    Section("Prompt Inspector") {
+                        if lastSystemPrompt.isEmpty {
+                            Text("Generate a scene to inspect the prompt.")
+                                .foregroundStyle(.secondary)
+                        } else {
+                            VStack(alignment: .leading, spacing: 8) {
+                                Text("User Prompt")
+                                    .font(.headline)
+                                Text(lastUserPrompt)
+                                    .font(.footnote)
+                                    .textSelection(.enabled)
+                                
+                                Divider()
+                                
+                                Text("System Prompt")
+                                    .font(.headline)
+                                Text(lastSystemPrompt)
+                                    .font(.footnote)
+                                    .textSelection(.enabled)
+                            }
+                        }
+                    }
+                }
+                
                 if !statusMessage.isEmpty {
                     Section {
                         Text(statusMessage)
@@ -204,14 +243,22 @@ struct CreatePresetView: View {
         isGenerating = true
         statusMessage = ""
         generatedResponse = nil
+        lastSystemPrompt = ""
+        lastUserPrompt = ""
         
-        let generator = LLMSceneGenerator(settings: settings, client: client)
+        let generator = LLMSceneGenerator(
+            settings: settings,
+            client: client,
+            presetDescriptionsBySlotId: presetDescriptionsBySlotId
+        )
         
         Task {
             await generator.generate(userPrompt: userPrompt)
             
             await MainActor.run {
                 isGenerating = false
+                lastSystemPrompt = generator.lastSystemPrompt ?? ""
+                lastUserPrompt = generator.lastUserPrompt ?? userPrompt
                 if let response = generator.generatedResponse {
                     generatedResponse = response
                     statusMessage = "Generated: \(response.title)"
@@ -245,6 +292,7 @@ struct CreatePresetView: View {
         let scene = LLMSceneGenerator.makeScene(
             from: response,
             userPrompt: userPrompt,
+            systemPrompt: lastSystemPrompt.isEmpty ? nil : lastSystemPrompt,
             sourceAddress: deviceAddress
         )
         

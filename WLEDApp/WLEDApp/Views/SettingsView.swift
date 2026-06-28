@@ -14,6 +14,7 @@ struct SettingsView: View {
     @State private var modelName: String = ""
     @State private var reasoningEffort: String = "low"
     @State private var selectedIncludedTags: Set<String> = []
+    @State private var debugPromptModeEnabled: Bool = false
     @State private var availableTags: [String] = []
     @State private var apiKey: String = ""
     @State private var statusMessage: String = ""
@@ -79,6 +80,14 @@ struct SettingsView: View {
                     }
                 }
                 
+                Section("Debug") {
+                    Toggle("Show Prompt Inspector", isOn: $debugPromptModeEnabled)
+                    
+                    Text("Shows the exact system prompt and user prompt inline in the New Scene sheet.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                
                 Section {
                     Text("Only effects with at least one selected tag are shown to the LLM. Select no tags to include all effects.")
                         .font(.caption)
@@ -139,6 +148,7 @@ struct SettingsView: View {
         modelName = settings.modelName
         reasoningEffort = settings.reasoningEffort
         selectedIncludedTags = Set(settings.includedTags)
+        debugPromptModeEnabled = settings.debugPromptModeEnabled
         
         do {
             apiKey = try KeychainHelper.loadAPIKey()
@@ -176,6 +186,7 @@ struct SettingsView: View {
         settings.modelName = modelName.trimmingCharacters(in: .whitespaces)
         settings.reasoningEffort = reasoningEffort
         settings.includedTags = Array(selectedIncludedTags)
+        settings.debugPromptModeEnabled = debugPromptModeEnabled
         settings.updatedAt = Date()
         
         do {

@@ -20,20 +20,29 @@ final class LLMSceneGenerator: ObservableObject {
     @Published var isGenerating = false
     @Published var generatedResponse: LLMSceneResponse?
     @Published var errorMessage: String?
+    @Published var lastSystemPrompt: String?
+    @Published var lastUserPrompt: String?
     
     private let settings: LLMSettings
     private let client: WLEDClient
+    private let presetDescriptionsBySlotId: [Int: String]
     private let catalogLoader = LLMEffectCatalogLoader()
     
-    init(settings: LLMSettings, client: WLEDClient) {
+    init(
+        settings: LLMSettings,
+        client: WLEDClient,
+        presetDescriptionsBySlotId: [Int: String] = [:]
+    ) {
         self.settings = settings
         self.client = client
+        self.presetDescriptionsBySlotId = presetDescriptionsBySlotId
     }
     
     func generate(userPrompt: String) async {
         isGenerating = true
         errorMessage = nil
         generatedResponse = nil
+        lastUserPrompt = userPrompt
         
         do {
             guard let apiKey = try? KeychainHelper.loadAPIKey(), !apiKey.isEmpty else {
@@ -71,7 +80,8 @@ final class LLMSceneGenerator: ObservableObject {
             
             let presetLayouts = await catalogLoader.buildPresetLayouts(
                 from: presets,
-                totalLEDs: info.ledCount
+                totalLEDs: info.ledCount,
+                presetDescriptionsBySlotId: presetDescriptionsBySlotId
             )
             
             guard !presetLayouts.isEmpty else {
@@ -85,6 +95,7 @@ final class LLMSceneGenerator: ObservableObject {
                 includedTags: settings.includedTags,
                 topology: topology
             )
+            lastSystemPrompt = systemPrompt
             
             let llmClient = LLMClient(
                 baseURL: settings.baseURL,
@@ -110,7 +121,12 @@ final class LLMSceneGenerator: ObservableObject {
         isGenerating = false
     }
     
-    static func makeScene(from response: LLMSceneResponse, userPrompt: String, sourceAddress: String) -> Scene {
+    static func makeScene(
+        from response: LLMSceneResponse,
+        userPrompt: String,
+        systemPrompt: String? = nil,
+        sourceAddress: String
+    ) -> Scene {
         let segmentEffects = response.segmentEffects.map { assignment in
             SegmentEffectAssignment(
                 segmentId: assignment.segmentId,
@@ -129,6 +145,7 @@ final class LLMSceneGenerator: ObservableObject {
             presetId: response.presetId,
             segmentEffects: segmentEffects,
             layoutDescription: response.description,
+            llmSystemPrompt: systemPrompt,
             sourceDeviceAddress: sourceAddress
         )
     }
