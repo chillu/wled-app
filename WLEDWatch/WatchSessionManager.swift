@@ -12,6 +12,7 @@ public class WatchSessionManager: NSObject, ObservableObject, WCSessionDelegate 
     public static let shared = WatchSessionManager()
     
     @Published public var isConnected: Bool = false
+    @Published public var gestureEffect: WLEDOneOffEffect? = WLEDOneOffEffect.all.first
     
     private let logger = Logger(
         subsystem: Bundle.main.bundleIdentifier ?? "WLEDWatch",
@@ -70,7 +71,13 @@ public class WatchSessionManager: NSObject, ObservableObject, WCSessionDelegate 
     }
     
     public func session(_ session: WCSession, didReceiveApplicationContext applicationContext: [String : Any]) {
-        // Future: receive updated effect list from iPhone
+        if let gestureDict = applicationContext["gestureEffect"] as? [String: Any],
+           let effectId = gestureDict["effectId"] as? Int,
+           let effect = WLEDOneOffEffect.all.first(where: { $0.effectId == effectId }) {
+            DispatchQueue.main.async {
+                self.gestureEffect = effect
+            }
+        }
     }
     
     // MARK: - Private Helpers

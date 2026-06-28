@@ -24,7 +24,7 @@ class LLMSettings {
         baseURL: String = "https://api.openai.com/v1",
         modelName: String = "gpt-5.5",
         reasoningEffort: String = "low",
-        includedTags: [String] = []
+        includedTags: [String] = ["baseline"]
     ) {
         self.baseURL = baseURL
         self.modelName = modelName

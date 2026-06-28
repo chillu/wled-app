@@ -36,10 +36,17 @@ class WatchSessionManager: NSObject, ObservableObject, WCSessionDelegate {
         UserDefaults.standard.set(trimmed, forKey: deviceAddressKey)
     }
     
-    func syncEffectList(_ effects: [WLEDOneOffEffect]) {
+    func syncWatchContext(effects: [WLEDOneOffEffect], gestureEffect: WLEDOneOffEffect?) {
         guard WCSession.default.activationState == .activated else { return }
         let context: [String: Any] = [
-            "effects": effects.map { $0.name }
+            "effects": effects.map { [
+                "effectId": $0.effectId,
+                "effectName": $0.name
+            ] },
+            "gestureEffect": gestureEffect.map { [
+                "effectId": $0.effectId,
+                "effectName": $0.name
+            ] } ?? [:]
         ]
         do {
             try WCSession.default.updateApplicationContext(context)

@@ -23,6 +23,11 @@ struct ContentView: View {
     }
     
     @AppStorage("audioEffectsEnabled") private var audioEffectsEnabled: Bool = false
+    @AppStorage("watchGestureEffectId") private var watchGestureEffectId: String = WLEDOneOffEffect.all.first?.id.uuidString ?? ""
+    
+    private var watchGestureEffect: WLEDOneOffEffect {
+        WLEDOneOffEffect.all.first(where: { $0.id.uuidString == watchGestureEffectId }) ?? WLEDOneOffEffect.all.first!
+    }
     
     // Existing UI state
     @State private var isOn: Bool = false
@@ -296,8 +301,8 @@ struct ContentView: View {
             ensureLLMSettingsExist()
             WatchSessionManager.shared.setDeviceAddress(appState.wledDeviceAddress)
             
-            // Sync current effect list to watch
-            WatchSessionManager.shared.syncEffectList(WLEDOneOffEffect.all)
+            // Sync current effect list and gesture effect to watch
+            WatchSessionManager.shared.syncWatchContext(effects: WLEDOneOffEffect.all, gestureEffect: watchGestureEffect)
             
             // Auto-connect on launch if a device address is saved
             if !hasAutoConnected && !appState.wledDeviceAddress.isEmpty && !isConnected {

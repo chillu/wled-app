@@ -82,7 +82,7 @@ final class LLMSceneGenerator: ObservableObject {
                 effects: effects,
                 palettes: palettes,
                 presets: presetLayouts,
-                excludedTags: settings.excludedTags,
+                includedTags: settings.includedTags,
                 topology: topology
             )
             

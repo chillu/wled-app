@@ -206,11 +206,11 @@ struct LLMPromptBuilder {
         effects: [LLMAnnotatedEffect],
         palettes: [LLMAnnotatedPalette],
         presets: [LLMPresetLayout],
-        excludedTags: [String],
+        includedTags: [String],
         topology: LEDTopology
     ) -> String {
         let visibleEffects = effects.filter { effect in
-            !excludedTags.contains(where: { effect.tags.contains($0) })
+            includedTags.isEmpty || effect.tags.contains(where: { includedTags.contains($0) })
         }
         
         var prompt = "You are an expert LED lighting designer for a WLED installation.\n\n"

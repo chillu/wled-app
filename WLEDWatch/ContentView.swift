@@ -2,29 +2,70 @@ import SwiftUI
 import WatchConnectivity
 
 struct ContentView: View {
+    @StateObject private var session = WatchSessionManager.shared
+    
     @State private var effects: [WLEDOneOffEffect] = WLEDOneOffEffect.all
     @State private var selectedEffect: WLEDOneOffEffect? = nil
     @State private var isTriggering: Bool = false
     @State private var statusMessage: String = ""
     @State private var showStatus: Bool = false
     
+    private var gestureEffect: WLEDOneOffEffect? {
+        session.gestureEffect
+    }
+    
     var body: some View {
         NavigationStack {
-            List(effects) { effect in
-                Button(action: { trigger(effect) }) {
-                    HStack {
-                        Image(systemName: "bolt.fill")
-                            .foregroundStyle(.yellow)
-                        Text(effect.name)
-                            .font(.headline)
-                        Spacer()
-                        if isTriggering && selectedEffect?.id == effect.id {
-                            ProgressView()
+            List {
+                if let gestureEffect {
+                    Section {
+                        Button(action: { trigger(gestureEffect) }) {
+                            HStack {
+                                Image(systemName: "hand.tap.fill")
+                                    .foregroundStyle(.cyan)
+                                VStack(alignment: .leading) {
+                                    Text(gestureEffect.name)
+                                        .font(.headline)
+                                    Text("Gesture effect")
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
+                                Spacer()
+                                if isTriggering && selectedEffect?.id == gestureEffect.id {
+                                    ProgressView()
+                                }
+                            }
                         }
+                        .handGestureShortcut(.primaryAction)
+                        .disabled(isTriggering)
+                    } header: {
+                        Text("Watch Gesture")
                     }
                 }
-                .handGestureShortcut(.primaryAction)
-                .disabled(isTriggering)
+                
+                Section {
+                    ForEach(effects) { effect in
+                        Button(action: { trigger(effect) }) {
+                            HStack {
+                                Image(systemName: "bolt.fill")
+                                    .foregroundStyle(.yellow)
+                                Text(effect.name)
+                                    .font(.headline)
+                                Spacer()
+                                if isGestureEffect(effect) {
+                                    Image(systemName: "hand.tap.fill")
+                                        .foregroundStyle(.cyan)
+                                }
+                                if isTriggering && selectedEffect?.id == effect.id {
+                                    ProgressView()
+                                }
+                            }
+                        }
+                        .disabled(isTriggering)
+                    }
+                } header: {
+                    Text("All Effects")
+                }
             }
             .navigationTitle("WLED Effects")
             .overlay {
@@ -45,6 +86,10 @@ struct ContentView: View {
         .onAppear {
             WatchSessionManager.shared.activate()
         }
+    }
+    
+    private func isGestureEffect(_ effect: WLEDOneOffEffect) -> Bool {
+        effect.id == gestureEffect?.id
     }
     
     private func trigger(_ effect: WLEDOneOffEffect) {
