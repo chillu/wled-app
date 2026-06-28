@@ -6,6 +6,7 @@ struct SceneSummaryView: View {
     let title: String
     let description: String
     let presetId: Int
+    let presetName: String?
     let segmentEffects: [SegmentEffectAssignment]
     let effectNamesById: [Int: String]
     let segmentNamesById: [Int: String]
@@ -20,7 +21,7 @@ struct SceneSummaryView: View {
 
             Divider()
 
-            Text("Preset #\(presetId)")
+            Text(presetLabel)
                 .font(.subheadline)
 
             if segmentEffects.isEmpty {
@@ -44,6 +45,15 @@ struct SceneSummaryView: View {
 
     private func effectName(for effectId: Int) -> String {
         effectNamesById[effectId] ?? "Effect \(effectId)"
+    }
+
+    private var presetLabel: String {
+        guard let presetName = presetName?.trimmingCharacters(in: .whitespacesAndNewlines),
+              !presetName.isEmpty else {
+            return "Preset #\(presetId)"
+        }
+
+        return "\(presetName) (#\(presetId))"
     }
 
     private func segmentName(for segmentId: Int) -> String {
@@ -134,6 +144,7 @@ struct PresetDetailView: View {
     @State private var context: String = ""
     @State private var effectNamesById: [Int: String] = [:]
     @State private var segmentNamesById: [Int: String] = [:]
+    @State private var presetName: String?
 
     private var isPromptInspectorEnabled: Bool {
         settingsList.first?.debugPromptModeEnabled ?? false
@@ -146,7 +157,7 @@ struct PresetDetailView: View {
                     LabeledContent("Title", value: scene.title)
                     LabeledContent("Type", value: scene.kind == .devicePreset ? "Device Preset" : "Composite Scene")
                     if let presetId = scene.presetId {
-                        LabeledContent("Preset", value: "#\(presetId)")
+                        LabeledContent("Preset", value: presetLabel(for: presetId))
                     }
                     if let sourceAddress = scene.sourceDeviceAddress, !sourceAddress.isEmpty {
                         LabeledContent("Device", value: sourceAddress)
@@ -174,6 +185,7 @@ struct PresetDetailView: View {
                             title: scene.title,
                             description: scene.layoutDescription ?? "",
                             presetId: scene.presetId ?? 0,
+                            presetName: presetName,
                             segmentEffects: scene.segmentEffects ?? [],
                             effectNamesById: effectNamesById,
                             segmentNamesById: segmentNamesById
@@ -249,18 +261,32 @@ struct PresetDetailView: View {
             }
 
             var segmentLookup: [Int: String] = [:]
+            var fetchedPresetName: String?
             if let presetId = scene.presetId,
-               let segments = presets[presetId]?.state?.seg {
-                for segment in segments {
-                    segmentLookup[segment.id] = segment.n ?? "Segment \(segment.id)"
+               let preset = presets[presetId] {
+                fetchedPresetName = preset.name
+                if let segments = preset.state?.seg {
+                    for segment in segments {
+                        segmentLookup[segment.id] = segment.n ?? "Segment \(segment.id)"
+                    }
                 }
             }
 
             effectNamesById = effectLookup
             segmentNamesById = segmentLookup
+            presetName = fetchedPresetName
         } catch {
             // Silent fallback to ID-based labels.
         }
+    }
+
+    private func presetLabel(for presetId: Int) -> String {
+        guard let presetName = presetName?.trimmingCharacters(in: .whitespacesAndNewlines),
+              !presetName.isEmpty else {
+            return "#\(presetId)"
+        }
+
+        return "\(presetName) (#\(presetId))"
     }
 
     private func save() {

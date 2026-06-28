@@ -21,6 +21,7 @@ struct CreatePresetView: View {
     @State private var showSettings: Bool = false
     @State private var effectNamesById: [Int: String] = [:]
     @State private var segmentNamesById: [Int: String] = [:]
+    @State private var presetName: String?
     @State private var lastSystemPrompt: String = ""
     @State private var lastUserPrompt: String = ""
     
@@ -108,6 +109,7 @@ struct CreatePresetView: View {
                             title: response.title,
                             description: response.description,
                             presetId: response.presetId,
+                            presetName: presetName,
                             segmentEffects: response.segmentEffects.map { effect in
                                 SegmentEffectAssignment(
                                     segmentId: effect.segmentId,
@@ -240,6 +242,8 @@ struct CreatePresetView: View {
         isGenerating = true
         statusMessage = ""
         generatedResponse = nil
+        presetName = nil
+        segmentNamesById = [:]
         lastSystemPrompt = ""
         lastUserPrompt = ""
         
@@ -272,9 +276,12 @@ struct CreatePresetView: View {
     private func loadSegmentNames(for presetId: Int) async {
         do {
             let presets = try await client.fetchPresets(diagnostics: PresetFetchDiagnostics())
-            guard let preset = presets[presetId],
-                  let segments = preset.state?.seg else { return }
+            guard let preset = presets[presetId] else { return }
             
+            presetName = preset.name
+
+            guard let segments = preset.state?.seg else { return }
+
             var lookup: [Int: String] = [:]
             for segment in segments {
                 lookup[segment.id] = segment.n ?? "Segment \(segment.id)"
