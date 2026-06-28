@@ -29,7 +29,10 @@
       "defaults": {
         "c1": 128,
         "c2": 128
-      }
+      },
+      "tags": [
+        "text_image"
+      ]
     },
     {
       "id": 27,
@@ -58,7 +61,10 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "motion_directional"
+      ]
     },
     {
       "id": 38,
@@ -88,7 +94,10 @@
       "defaults": {
         "sx": 128,
         "ix": 128
-      }
+      },
+      "tags": [
+        "motion_organic"
+      ]
     },
     {
       "id": 183,
@@ -140,7 +149,10 @@
         "o1": 128,
         "o2": 128,
         "o3": 128
-      }
+      },
+      "tags": [
+        "game_2d"
+      ]
     },
     {
       "id": 115,
@@ -166,7 +178,10 @@
       "defaults": {
         "c1": 128,
         "c2": 128
-      }
+      },
+      "tags": [
+        "motion_organic"
+      ]
     },
     {
       "id": 1,
@@ -195,7 +210,11 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "sparkle_random",
+        "static_glow"
+      ]
     },
     {
       "id": 26,
@@ -224,7 +243,11 @@
       "defaults": {
         "c1": 128,
         "c2": 128
-      }
+      },
+      "tags": [
+        "simulation_natural",
+        "sparkle_random"
+      ]
     },
     {
       "id": 121,
@@ -258,7 +281,10 @@
         "sx": 128,
         "c1": 128,
         "c2": 128
-      }
+      },
+      "tags": [
+        "game_2d"
+      ]
     },
     {
       "id": 163,
@@ -288,7 +314,10 @@
       "defaults": {
         "c1": 128,
         "c2": 128
-      }
+      },
+      "tags": [
+        "reactive_audio"
+      ]
     },
     {
       "id": 91,
@@ -324,7 +353,11 @@
         "c1": 128,
         "c2": 128,
         "c3": 128
-      }
+      },
+      "tags": [
+        "pattern_geometric",
+        "sparkle_random"
+      ]
     },
     {
       "id": 68,
@@ -346,7 +379,12 @@
       "palette": true,
       "defaults": {
         "sx": 128
-      }
+      },
+      "tags": [
+        "motion_organic",
+        "pattern_geometric",
+        "baseline"
+      ]
     },
     {
       "id": 2,
@@ -369,7 +407,11 @@
       "palette": true,
       "defaults": {
         "sx": 128
-      }
+      },
+      "tags": [
+        "static_glow",
+        "baseline"
+      ]
     },
     {
       "id": 88,
@@ -398,7 +440,12 @@
       "defaults": {
         "sx": 128,
         "ix": 128
-      }
+      },
+      "tags": [
+        "simulation_natural",
+        "static_glow",
+        "baseline"
+      ]
     },
     {
       "id": 102,
@@ -427,7 +474,11 @@
       "defaults": {
         "sx": 128,
         "ix": 128
-      }
+      },
+      "tags": [
+        "simulation_natural",
+        "static_glow"
+      ]
     },
     {
       "id": 28,
@@ -457,7 +508,11 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "motion_directional",
+        "baseline"
+      ]
     },
     {
       "id": 37,
@@ -486,7 +541,10 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "motion_directional"
+      ]
     },
     {
       "id": 54,
@@ -516,7 +574,10 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "motion_directional"
+      ]
     },
     {
       "id": 31,
@@ -539,7 +600,10 @@
       "palette": true,
       "defaults": {
         "sx": 128
-      }
+      },
+      "tags": [
+        "motion_directional"
+      ]
     },
     {
       "id": 32,
@@ -562,7 +626,10 @@
       "palette": true,
       "defaults": {
         "sx": 128
-      }
+      },
+      "tags": [
+        "motion_directional"
+      ]
     },
     {
       "id": 30,
@@ -591,7 +658,12 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "motion_directional",
+        "simulation_natural",
+        "sparkle_random"
+      ]
     },
     {
       "id": 29,
@@ -620,7 +692,10 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "motion_directional"
+      ]
     },
     {
       "id": 111,
@@ -649,7 +724,10 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "pattern_geometric"
+      ]
     },
     {
       "id": 167,
@@ -693,7 +771,10 @@
         "c2": 128,
         "c3": 128,
         "o1": 128
-      }
+      },
+      "tags": [
+        "game_2d"
+      ]
     },
     {
       "id": 34,
@@ -723,7 +804,10 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "motion_directional"
+      ]
     },
     {
       "id": 8,
@@ -749,7 +833,12 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "motion_organic",
+        "simulation_natural",
+        "baseline"
+      ]
     },
     {
       "id": 74,
@@ -775,7 +864,12 @@
       "defaults": {
         "c1": 128,
         "c2": 128
-      }
+      },
+      "tags": [
+        "motion_organic",
+        "sparkle_random",
+        "baseline"
+      ]
     },
     {
       "id": 67,
@@ -803,7 +897,10 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "motion_organic"
+      ]
     },
     {
       "id": 119,
@@ -829,7 +926,10 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "pattern_geometric"
+      ]
     },
     {
       "id": 159,
@@ -850,7 +950,11 @@
       "palette": false,
       "defaults": {
         "sx": 128
-      }
+      },
+      "tags": [
+        "game_2d",
+        "reactive_audio"
+      ]
     },
     {
       "id": 152,
@@ -876,7 +980,10 @@
       "defaults": {
         "c1": 128,
         "c2": 128
-      }
+      },
+      "tags": [
+        "pattern_geometric"
+      ]
     },
     {
       "id": 182,
@@ -902,7 +1009,10 @@
       "defaults": {
         "c1": 128,
         "c2": 128
-      }
+      },
+      "tags": [
+        "game_2d"
+      ]
     },
     {
       "id": 112,
@@ -930,7 +1040,10 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "pattern_geometric"
+      ]
     },
     {
       "id": 18,
@@ -965,7 +1078,10 @@
         "c1": 128,
         "c2": 128,
         "c3": 128
-      }
+      },
+      "tags": [
+        "sparkle_random"
+      ]
     },
     {
       "id": 19,
@@ -993,7 +1109,10 @@
       "defaults": {
         "c1": 128,
         "c2": 128
-      }
+      },
+      "tags": [
+        "sparkle_random"
+      ]
     },
     {
       "id": 124,
@@ -1019,7 +1138,11 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "game_2d",
+        "motion_organic"
+      ]
     },
     {
       "id": 164,
@@ -1045,7 +1168,10 @@
       "defaults": {
         "c1": 128,
         "c2": 128
-      }
+      },
+      "tags": [
+        "game_2d"
+      ]
     },
     {
       "id": 123,
@@ -1071,7 +1197,10 @@
       "defaults": {
         "c1": 128,
         "c2": 128
-      }
+      },
+      "tags": [
+        "game_2d"
+      ]
     },
     {
       "id": 96,
@@ -1106,7 +1235,10 @@
         "c1": 128,
         "c2": 128,
         "c3": 128
-      }
+      },
+      "tags": [
+        "simulation_natural"
+      ]
     },
     {
       "id": 7,
@@ -1138,7 +1270,10 @@
         "sx": 128,
         "ix": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "motion_organic"
+      ]
     },
     {
       "id": 117,
@@ -1164,7 +1299,10 @@
       "defaults": {
         "sx": 128,
         "ix": 128
-      }
+      },
+      "tags": [
+        "motion_organic"
+      ]
     },
     {
       "id": 12,
@@ -1187,7 +1325,11 @@
       "palette": true,
       "defaults": {
         "sx": 128
-      }
+      },
+      "tags": [
+        "static_glow",
+        "baseline"
+      ]
     },
     {
       "id": 49,
@@ -1216,7 +1358,10 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "sparkle_random"
+      ]
     },
     {
       "id": 51,
@@ -1245,7 +1390,10 @@
       "defaults": {
         "sx": 128,
         "ix": 128
-      }
+      },
+      "tags": [
+        "sparkle_random"
+      ]
     },
     {
       "id": 69,
@@ -1267,7 +1415,10 @@
       "palette": true,
       "defaults": {
         "sx": 128
-      }
+      },
+      "tags": [
+        "motion_organic"
+      ]
     },
     {
       "id": 66,
@@ -1299,7 +1450,11 @@
         "c1": 128,
         "c2": 128,
         "c3": 128
-      }
+      },
+      "tags": [
+        "simulation_natural",
+        "baseline"
+      ]
     },
     {
       "id": 45,
@@ -1327,7 +1482,10 @@
       "defaults": {
         "sx": 128,
         "ix": 128
-      }
+      },
+      "tags": [
+        "simulation_natural"
+      ]
     },
     {
       "id": 149,
@@ -1353,7 +1511,10 @@
       "defaults": {
         "c1": 128,
         "c2": 128
-      }
+      },
+      "tags": [
+        "simulation_natural"
+      ]
     },
     {
       "id": 42,
@@ -1377,7 +1538,11 @@
       "palette": true,
       "defaults": {
         "c1": 128
-      }
+      },
+      "tags": [
+        "simulation_natural",
+        "sparkle_random"
+      ]
     },
     {
       "id": 90,
@@ -1407,7 +1572,11 @@
       "defaults": {
         "c1": 128,
         "c2": 128
-      }
+      },
+      "tags": [
+        "simulation_natural",
+        "sparkle_random"
+      ]
     },
     {
       "id": 89,
@@ -1441,7 +1610,11 @@
         "c1": 128,
         "c2": 128,
         "c3": 128
-      }
+      },
+      "tags": [
+        "simulation_natural",
+        "sparkle_random"
+      ]
     },
     {
       "id": 110,
@@ -1467,7 +1640,10 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "motion_organic"
+      ]
     },
     {
       "id": 179,
@@ -1493,7 +1669,11 @@
       "defaults": {
         "c1": 128,
         "c2": 128
-      }
+      },
+      "tags": [
+        "game_2d",
+        "motion_organic"
+      ]
     },
     {
       "id": 155,
@@ -1523,7 +1703,10 @@
       "defaults": {
         "c1": 128,
         "c2": 128
-      }
+      },
+      "tags": [
+        "reactive_audio"
+      ]
     },
     {
       "id": 138,
@@ -1568,7 +1751,11 @@
         "c2": 128,
         "c3": 128,
         "o1": 128
-      }
+      },
+      "tags": [
+        "game_2d",
+        "reactive_audio"
+      ]
     },
     {
       "id": 141,
@@ -1595,7 +1782,11 @@
       "defaults": {
         "c1": 128,
         "c2": 128
-      }
+      },
+      "tags": [
+        "reactive_audio",
+        "text_image"
+      ]
     },
     {
       "id": 137,
@@ -1640,7 +1831,11 @@
         "c2": 128,
         "c3": 128,
         "o1": 128
-      }
+      },
+      "tags": [
+        "motion_organic",
+        "reactive_audio"
+      ]
     },
     {
       "id": 177,
@@ -1672,7 +1867,10 @@
         "c1": 128,
         "c2": 128,
         "c3": 128
-      }
+      },
+      "tags": [
+        "game_2d"
+      ]
     },
     {
       "id": 160,
@@ -1699,7 +1897,10 @@
       "defaults": {
         "c1": 128,
         "c2": 128
-      }
+      },
+      "tags": [
+        "motion_directional"
+      ]
     },
     {
       "id": 139,
@@ -1741,7 +1942,10 @@
         "c2": 128,
         "c3": 128,
         "o1": 128
-      }
+      },
+      "tags": [
+        "reactive_audio"
+      ]
     },
     {
       "id": 172,
@@ -1764,7 +1968,10 @@
       "palette": true,
       "defaults": {
         "sx": 128
-      }
+      },
+      "tags": [
+        "game_2d"
+      ]
     },
     {
       "id": 120,
@@ -1790,7 +1997,10 @@
       "defaults": {
         "c1": 128,
         "c2": 128
-      }
+      },
+      "tags": [
+        "pattern_geometric"
+      ]
     },
     {
       "id": 87,
@@ -1826,7 +2036,11 @@
         "sx": 128,
         "ix": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "simulation_natural",
+        "sparkle_random"
+      ]
     },
     {
       "id": 46,
@@ -1855,7 +2069,11 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "motion_directional",
+        "static_glow"
+      ]
     },
     {
       "id": 156,
@@ -1884,7 +2102,10 @@
       "defaults": {
         "c1": 128,
         "c2": 128
-      }
+      },
+      "tags": [
+        "reactive_audio"
+      ]
     },
     {
       "id": 157,
@@ -1913,7 +2134,10 @@
       "defaults": {
         "c1": 128,
         "c2": 128
-      }
+      },
+      "tags": [
+        "reactive_audio"
+      ]
     },
     {
       "id": 158,
@@ -1943,7 +2167,10 @@
       "defaults": {
         "c1": 128,
         "c2": 128
-      }
+      },
+      "tags": [
+        "reactive_audio"
+      ]
     },
     {
       "id": 132,
@@ -1972,7 +2199,10 @@
       "defaults": {
         "c1": 128,
         "c2": 128
-      }
+      },
+      "tags": [
+        "reactive_audio"
+      ]
     },
     {
       "id": 82,
@@ -2008,7 +2238,11 @@
         "c1": 128,
         "c2": 128,
         "c3": 128
-      }
+      },
+      "tags": [
+        "pattern_geometric",
+        "sparkle_random"
+      ]
     },
     {
       "id": 100,
@@ -2037,7 +2271,10 @@
       "defaults": {
         "sx": 128,
         "ix": 128
-      }
+      },
+      "tags": [
+        "pattern_geometric"
+      ]
     },
     {
       "id": 180,
@@ -2071,7 +2308,10 @@
         "c1": 128,
         "c2": 128,
         "sx": 128
-      }
+      },
+      "tags": [
+        "motion_directional"
+      ]
     },
     {
       "id": 58,
@@ -2106,7 +2346,10 @@
         "sx": 128,
         "ix": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "pattern_geometric"
+      ]
     },
     {
       "id": 64,
@@ -2132,7 +2375,10 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "motion_directional"
+      ]
     },
     {
       "id": 130,
@@ -2161,7 +2407,10 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "pattern_geometric"
+      ]
     },
     {
       "id": 168,
@@ -2201,7 +2450,10 @@
         "c2": 128,
         "c3": 128,
         "o1": 128
-      }
+      },
+      "tags": [
+        "game_2d"
+      ]
     },
     {
       "id": 75,
@@ -2223,7 +2475,11 @@
       "palette": true,
       "defaults": {
         "sx": 128
-      }
+      },
+      "tags": [
+        "motion_organic",
+        "simulation_natural"
+      ]
     },
     {
       "id": 41,
@@ -2252,7 +2508,10 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "pattern_geometric"
+      ]
     },
     {
       "id": 57,
@@ -2287,7 +2546,10 @@
         "sx": 128,
         "ix": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "simulation_natural"
+      ]
     },
     {
       "id": 176,
@@ -2321,7 +2583,10 @@
         "c1": 128,
         "c2": 128,
         "sx": 128
-      }
+      },
+      "tags": [
+        "game_2d"
+      ]
     },
     {
       "id": 47,
@@ -2350,7 +2615,11 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "motion_directional",
+        "static_glow"
+      ]
     },
     {
       "id": 131,
@@ -2379,7 +2648,10 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "text_image"
+      ]
     },
     {
       "id": 153,
@@ -2420,7 +2692,10 @@
         "c1": 128,
         "c2": 128,
         "c3": 128
-      }
+      },
+      "tags": [
+        "game_2d"
+      ]
     },
     {
       "id": 154,
@@ -2440,7 +2715,10 @@
       "palette": true,
       "defaults": {
         "sx": 128
-      }
+      },
+      "tags": [
+        "game_2d"
+      ]
     },
     {
       "id": 76,
@@ -2468,7 +2746,12 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "simulation_natural",
+        "sparkle_random",
+        "baseline"
+      ]
     },
     {
       "id": 77,
@@ -2496,7 +2779,11 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "simulation_natural",
+        "sparkle_random"
+      ]
     },
     {
       "id": 135,
@@ -2525,7 +2812,10 @@
       "defaults": {
         "c1": 128,
         "c2": 128
-      }
+      },
+      "tags": [
+        "reactive_audio"
+      ]
     },
     {
       "id": 59,
@@ -2536,7 +2826,10 @@
       ],
       "colors": [],
       "parameters": [],
-      "palette": false
+      "palette": false,
+      "tags": [
+        "pattern_geometric"
+      ]
     },
     {
       "id": 70,
@@ -2558,7 +2851,10 @@
       "palette": true,
       "defaults": {
         "sx": 128
-      }
+      },
+      "tags": [
+        "motion_organic"
+      ]
     },
     {
       "id": 71,
@@ -2580,7 +2876,10 @@
       "palette": true,
       "defaults": {
         "sx": 128
-      }
+      },
+      "tags": [
+        "motion_organic"
+      ]
     },
     {
       "id": 72,
@@ -2602,7 +2901,10 @@
       "palette": true,
       "defaults": {
         "sx": 128
-      }
+      },
+      "tags": [
+        "motion_organic"
+      ]
     },
     {
       "id": 73,
@@ -2624,7 +2926,10 @@
       "palette": true,
       "defaults": {
         "sx": 128
-      }
+      },
+      "tags": [
+        "sparkle_random"
+      ]
     },
     {
       "id": 107,
@@ -2650,7 +2955,10 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "motion_organic"
+      ]
     },
     {
       "id": 146,
@@ -2676,7 +2984,11 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "game_2d",
+        "motion_organic"
+      ]
     },
     {
       "id": 143,
@@ -2702,7 +3014,10 @@
       "defaults": {
         "sx": 128,
         "ix": 128
-      }
+      },
+      "tags": [
+        "simulation_natural"
+      ]
     },
     {
       "id": 136,
@@ -2731,7 +3046,10 @@
       "defaults": {
         "c1": 128,
         "c2": 128
-      }
+      },
+      "tags": [
+        "reactive_audio"
+      ]
     },
     {
       "id": 145,
@@ -2761,7 +3079,10 @@
       "defaults": {
         "c1": 128,
         "c2": 128
-      }
+      },
+      "tags": [
+        "motion_organic"
+      ]
     },
     {
       "id": 126,
@@ -2799,7 +3120,10 @@
         "c1": 128,
         "c2": 128,
         "c3": 128
-      }
+      },
+      "tags": [
+        "game_2d"
+      ]
     },
     {
       "id": 62,
@@ -2810,7 +3134,10 @@
       ],
       "colors": [],
       "parameters": [],
-      "palette": false
+      "palette": false,
+      "tags": [
+        "pattern_geometric"
+      ]
     },
     {
       "id": 101,
@@ -2836,7 +3163,12 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "motion_organic",
+        "simulation_natural",
+        "baseline"
+      ]
     },
     {
       "id": 65,
@@ -2856,7 +3188,11 @@
       "palette": true,
       "defaults": {
         "c1": 128
-      }
+      },
+      "tags": [
+        "motion_organic",
+        "baseline"
+      ]
     },
     {
       "id": 98,
@@ -2885,7 +3221,10 @@
       "defaults": {
         "c1": 128,
         "c2": 128
-      }
+      },
+      "tags": [
+        "static_glow"
+      ]
     },
     {
       "id": 147,
@@ -2920,7 +3259,10 @@
         "sx": 128,
         "c1": 128,
         "c2": 128
-      }
+      },
+      "tags": [
+        "motion_organic"
+      ]
     },
     {
       "id": 105,
@@ -2949,7 +3291,10 @@
       "defaults": {
         "sx": 128,
         "ix": 128
-      }
+      },
+      "tags": [
+        "pattern_geometric"
+      ]
     },
     {
       "id": 109,
@@ -2978,7 +3323,10 @@
       "defaults": {
         "sx": 128,
         "ix": 128
-      }
+      },
+      "tags": [
+        "pattern_geometric"
+      ]
     },
     {
       "id": 128,
@@ -3007,7 +3355,10 @@
       "defaults": {
         "c1": 128,
         "c2": 128
-      }
+      },
+      "tags": [
+        "text_image"
+      ]
     },
     {
       "id": 129,
@@ -3036,7 +3387,11 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "motion_organic",
+        "text_image"
+      ]
     },
     {
       "id": 97,
@@ -3064,7 +3419,10 @@
       "defaults": {
         "c1": 128,
         "ix": 128
-      }
+      },
+      "tags": [
+        "motion_organic"
+      ]
     },
     {
       "id": 178,
@@ -3096,7 +3454,11 @@
         "sx": 128,
         "c1": 128,
         "c2": 128
-      }
+      },
+      "tags": [
+        "game_2d",
+        "motion_organic"
+      ]
     },
     {
       "id": 133,
@@ -3125,7 +3487,10 @@
       "defaults": {
         "c1": 128,
         "c2": 128
-      }
+      },
+      "tags": [
+        "game_2d"
+      ]
     },
     {
       "id": 174,
@@ -3151,7 +3516,10 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "game_2d"
+      ]
     },
     {
       "id": 95,
@@ -3187,7 +3555,10 @@
         "sx": 128,
         "ix": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "sparkle_random"
+      ]
     },
     {
       "id": 63,
@@ -3207,7 +3578,11 @@
       "palette": false,
       "defaults": {
         "sx": 128
-      }
+      },
+      "tags": [
+        "motion_organic",
+        "simulation_natural"
+      ]
     },
     {
       "id": 144,
@@ -3248,7 +3623,10 @@
         "c2": 128,
         "c3": 128,
         "o1": 128
-      }
+      },
+      "tags": [
+        "reactive_audio"
+      ]
     },
     {
       "id": 134,
@@ -3277,7 +3655,10 @@
       "defaults": {
         "c1": 128,
         "c2": 128
-      }
+      },
+      "tags": [
+        "reactive_audio"
+      ]
     },
     {
       "id": 162,
@@ -3303,7 +3684,10 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "motion_organic"
+      ]
     },
     {
       "id": 78,
@@ -3332,7 +3716,10 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "motion_directional"
+      ]
     },
     {
       "id": 43,
@@ -3362,7 +3749,11 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "simulation_natural",
+        "sparkle_random"
+      ]
     },
     {
       "id": 9,
@@ -3388,7 +3779,12 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "simulation_natural",
+        "sparkle_random",
+        "baseline"
+      ]
     },
     {
       "id": 33,
@@ -3416,7 +3812,12 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "motion_directional",
+        "simulation_natural",
+        "sparkle_random"
+      ]
     },
     {
       "id": 5,
@@ -3442,7 +3843,10 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "sparkle_random"
+      ]
     },
     {
       "id": 79,
@@ -3477,7 +3881,11 @@
         "sx": 128,
         "c1": 128,
         "c2": 128
-      }
+      },
+      "tags": [
+        "motion_organic",
+        "simulation_natural"
+      ]
     },
     {
       "id": 148,
@@ -3518,7 +3926,10 @@
         "c2": 128,
         "c3": 128,
         "o1": 128
-      }
+      },
+      "tags": [
+        "motion_organic"
+      ]
     },
     {
       "id": 99,
@@ -3545,7 +3956,12 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "motion_organic",
+        "simulation_natural",
+        "sparkle_random"
+      ]
     },
     {
       "id": 185,
@@ -3560,7 +3976,10 @@
         "Bg"
       ],
       "parameters": [],
-      "palette": true
+      "palette": true,
+      "tags": [
+        "game_2d"
+      ]
     },
     {
       "id": 15,
@@ -3589,7 +4008,11 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "motion_directional",
+        "baseline"
+      ]
     },
     {
       "id": 52,
@@ -3619,7 +4042,10 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "motion_directional"
+      ]
     },
     {
       "id": 16,
@@ -3648,7 +4074,10 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "motion_directional"
+      ]
     },
     {
       "id": 10,
@@ -3684,7 +4113,11 @@
         "sx": 128,
         "c1": 128,
         "c2": 128
-      }
+      },
+      "tags": [
+        "motion_directional",
+        "pattern_geometric"
+      ]
     },
     {
       "id": 11,
@@ -3720,7 +4153,11 @@
         "sx": 128,
         "c1": 128,
         "c2": 128
-      }
+      },
+      "tags": [
+        "motion_directional",
+        "pattern_geometric"
+      ]
     },
     {
       "id": 40,
@@ -3749,7 +4186,12 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "motion_directional",
+        "pattern_geometric",
+        "baseline"
+      ]
     },
     {
       "id": 60,
@@ -3779,7 +4221,11 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "motion_directional",
+        "pattern_geometric"
+      ]
     },
     {
       "id": 122,
@@ -3839,7 +4285,10 @@
         "o1": 128,
         "o2": 128,
         "o3": 128
-      }
+      },
+      "tags": [
+        "text_image"
+      ]
     },
     {
       "id": 181,
@@ -3877,7 +4326,10 @@
         "c1": 128,
         "c2": 128,
         "c3": 128
-      }
+      },
+      "tags": [
+        "game_2d"
+      ]
     },
     {
       "id": 108,
@@ -3888,7 +4340,10 @@
       ],
       "colors": [],
       "parameters": [],
-      "palette": false
+      "palette": false,
+      "tags": [
+        "pattern_geometric"
+      ]
     },
     {
       "id": 92,
@@ -3918,7 +4373,10 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "pattern_geometric"
+      ]
     },
     {
       "id": 93,
@@ -3948,7 +4406,10 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "pattern_geometric"
+      ]
     },
     {
       "id": 94,
@@ -3976,7 +4437,12 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "pattern_geometric",
+        "simulation_natural",
+        "sparkle_random"
+      ]
     },
     {
       "id": 125,
@@ -4002,7 +4468,10 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "game_2d"
+      ]
     },
     {
       "id": 0,
@@ -4013,7 +4482,11 @@
       ],
       "colors": [],
       "parameters": [],
-      "palette": false
+      "palette": false,
+      "tags": [
+        "static_glow",
+        "baseline"
+      ]
     },
     {
       "id": 103,
@@ -4036,7 +4509,11 @@
       "palette": false,
       "defaults": {
         "ix": 128
-      }
+      },
+      "tags": [
+        "sparkle_random",
+        "static_glow"
+      ]
     },
     {
       "id": 83,
@@ -4065,7 +4542,10 @@
       "defaults": {
         "c1": 128,
         "c2": 128
-      }
+      },
+      "tags": [
+        "pattern_geometric"
+      ]
     },
     {
       "id": 84,
@@ -4089,7 +4569,10 @@
       "palette": false,
       "defaults": {
         "c1": 128
-      }
+      },
+      "tags": [
+        "pattern_geometric"
+      ]
     },
     {
       "id": 118,
@@ -4115,7 +4598,10 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "pattern_geometric"
+      ]
     },
     {
       "id": 20,
@@ -4144,7 +4630,11 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "sparkle_random",
+        "baseline"
+      ]
     },
     {
       "id": 21,
@@ -4179,7 +4669,10 @@
         "sx": 128,
         "ix": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "sparkle_random"
+      ]
     },
     {
       "id": 22,
@@ -4214,7 +4707,10 @@
         "sx": 128,
         "ix": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "sparkle_random"
+      ]
     },
     {
       "id": 85,
@@ -4249,7 +4745,10 @@
         "c1": 128,
         "c2": 128,
         "c3": 128
-      }
+      },
+      "tags": [
+        "pattern_geometric"
+      ]
     },
     {
       "id": 86,
@@ -4284,7 +4783,10 @@
         "c1": 128,
         "c2": 128,
         "c3": 128
-      }
+      },
+      "tags": [
+        "pattern_geometric"
+      ]
     },
     {
       "id": 150,
@@ -4304,7 +4806,10 @@
       "palette": true,
       "defaults": {
         "c1": 128
-      }
+      },
+      "tags": [
+        "game_2d"
+      ]
     },
     {
       "id": 39,
@@ -4330,7 +4835,10 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "motion_directional"
+      ]
     },
     {
       "id": 61,
@@ -4350,7 +4858,10 @@
       "palette": false,
       "defaults": {
         "sx": 128
-      }
+      },
+      "tags": [
+        "motion_directional"
+      ]
     },
     {
       "id": 23,
@@ -4373,7 +4884,10 @@
       "palette": true,
       "defaults": {
         "sx": 128
-      }
+      },
+      "tags": [
+        "sparkle_random"
+      ]
     },
     {
       "id": 25,
@@ -4402,7 +4916,10 @@
       "defaults": {
         "sx": 128,
         "ix": 128
-      }
+      },
+      "tags": [
+        "sparkle_random"
+      ]
     },
     {
       "id": 24,
@@ -4424,7 +4941,11 @@
       "palette": true,
       "defaults": {
         "sx": 128
-      }
+      },
+      "tags": [
+        "simulation_natural",
+        "sparkle_random"
+      ]
     },
     {
       "id": 166,
@@ -4450,7 +4971,10 @@
       "defaults": {
         "c1": 128,
         "c2": 128
-      }
+      },
+      "tags": [
+        "game_2d"
+      ]
     },
     {
       "id": 104,
@@ -4476,7 +5000,11 @@
       "defaults": {
         "c1": 128,
         "c2": 128
-      }
+      },
+      "tags": [
+        "simulation_natural",
+        "static_glow"
+      ]
     },
     {
       "id": 6,
@@ -4505,7 +5033,10 @@
       "defaults": {
         "sx": 128,
         "ix": 128
-      }
+      },
+      "tags": [
+        "motion_directional"
+      ]
     },
     {
       "id": 36,
@@ -4525,7 +5056,10 @@
       "palette": true,
       "defaults": {
         "sx": 128
-      }
+      },
+      "tags": [
+        "motion_directional"
+      ]
     },
     {
       "id": 175,
@@ -4559,7 +5093,10 @@
         "sx": 128,
         "c1": 128,
         "c2": 128
-      }
+      },
+      "tags": [
+        "game_2d"
+      ]
     },
     {
       "id": 116,
@@ -4585,7 +5122,11 @@
       "defaults": {
         "sx": 128,
         "ix": 128
-      }
+      },
+      "tags": [
+        "simulation_natural",
+        "static_glow"
+      ]
     },
     {
       "id": 173,
@@ -4617,7 +5158,10 @@
         "c1": 128,
         "c2": 128,
         "c3": 128
-      }
+      },
+      "tags": [
+        "game_2d"
+      ]
     },
     {
       "id": 44,
@@ -4652,7 +5196,10 @@
         "sx": 128,
         "c1": 128,
         "c2": 128
-      }
+      },
+      "tags": [
+        "game_2d"
+      ]
     },
     {
       "id": 13,
@@ -4681,7 +5228,11 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "motion_directional",
+        "pattern_geometric"
+      ]
     },
     {
       "id": 14,
@@ -4709,7 +5260,13 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "motion_directional",
+        "pattern_geometric",
+        "simulation_natural",
+        "sparkle_random"
+      ]
     },
     {
       "id": 35,
@@ -4737,7 +5294,11 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "pattern_geometric",
+        "static_glow"
+      ]
     },
     {
       "id": 56,
@@ -4761,7 +5322,10 @@
       "palette": true,
       "defaults": {
         "sx": 128
-      }
+      },
+      "tags": [
+        "static_glow"
+      ]
     },
     {
       "id": 55,
@@ -4785,7 +5349,10 @@
       "palette": true,
       "defaults": {
         "sx": 128
-      }
+      },
+      "tags": [
+        "motion_directional"
+      ]
     },
     {
       "id": 17,
@@ -4814,7 +5381,11 @@
       "defaults": {
         "sx": 128,
         "ix": 128
-      }
+      },
+      "tags": [
+        "sparkle_random",
+        "baseline"
+      ]
     },
     {
       "id": 81,
@@ -4840,7 +5411,10 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "sparkle_random"
+      ]
     },
     {
       "id": 80,
@@ -4866,7 +5440,10 @@
       "defaults": {
         "sx": 128,
         "c1": 128
-      }
+      },
+      "tags": [
+        "sparkle_random"
+      ]
     },
     {
       "id": 106,
@@ -4895,7 +5472,10 @@
       "defaults": {
         "sx": 128,
         "ix": 128
-      }
+      },
+      "tags": [
+        "sparkle_random"
+      ]
     },
     {
       "id": 50,
@@ -4931,7 +5511,10 @@
         "sx": 128,
         "c1": 128,
         "c2": 128
-      }
+      },
+      "tags": [
+        "pattern_geometric"
+      ]
     },
     {
       "id": 113,
@@ -4957,7 +5540,10 @@
       "defaults": {
         "sx": 128,
         "ix": 128
-      }
+      },
+      "tags": [
+        "pattern_geometric"
+      ]
     },
     {
       "id": 140,
@@ -4999,7 +5585,11 @@
         "c1": 128,
         "c2": 128,
         "c3": 128
-      }
+      },
+      "tags": [
+        "reactive_audio",
+        "simulation_natural"
+      ]
     },
     {
       "id": 165,
@@ -5025,7 +5615,12 @@
       "defaults": {
         "c1": 128,
         "c2": 128
-      }
+      },
+      "tags": [
+        "game_2d",
+        "motion_organic",
+        "reactive_audio"
+      ]
     },
     {
       "id": 184,
@@ -5071,7 +5666,12 @@
         "c2": 128,
         "c3": 128,
         "o1": 128
-      }
+      },
+      "tags": [
+        "game_2d",
+        "motion_organic",
+        "reactive_audio"
+      ]
     },
     {
       "id": 127,
@@ -5109,7 +5709,10 @@
         "c1": 128,
         "c2": 128,
         "c3": 128
-      }
+      },
+      "tags": [
+        "game_2d"
+      ]
     },
     {
       "id": 3,
@@ -5138,7 +5741,11 @@
       "defaults": {
         "sx": 128,
         "ix": 128
-      }
+      },
+      "tags": [
+        "motion_directional",
+        "baseline"
+      ]
     },
     {
       "id": 4,
@@ -5158,7 +5765,10 @@
       "palette": true,
       "defaults": {
         "sx": 128
-      }
+      },
+      "tags": [
+        "motion_directional"
+      ]
     },
     {
       "id": 187,
@@ -5220,7 +5830,10 @@
         "o3": 128,
         "p1": 128,
         "p2": 128
-      }
+      },
+      "tags": [
+        "simulation_natural"
+      ]
     },
     {
       "id": 188,
@@ -5282,7 +5895,10 @@
         "o3": 128,
         "p1": 128,
         "p2": 128
-      }
+      },
+      "tags": [
+        "simulation_natural"
+      ]
     },
     {
       "id": 189,
@@ -5344,7 +5960,11 @@
         "o3": 128,
         "p1": 128,
         "p2": 128
-      }
+      },
+      "tags": [
+        "simulation_natural",
+        "sparkle_random"
+      ]
     },
     {
       "id": 190,
@@ -5406,7 +6026,10 @@
         "o3": 128,
         "p1": 128,
         "p2": 128
-      }
+      },
+      "tags": [
+        "game_2d"
+      ]
     },
     {
       "id": 191,
@@ -5468,7 +6091,10 @@
         "o3": 128,
         "p1": 128,
         "p2": 128
-      }
+      },
+      "tags": [
+        "motion_organic"
+      ]
     },
     {
       "id": 192,
@@ -5530,7 +6156,10 @@
         "o3": 128,
         "p1": 128,
         "p2": 128
-      }
+      },
+      "tags": [
+        "game_2d"
+      ]
     },
     {
       "id": 193,
@@ -5592,7 +6221,10 @@
         "o3": 128,
         "p1": 128,
         "p2": 128
-      }
+      },
+      "tags": [
+        "game_2d"
+      ]
     },
     {
       "id": 194,
@@ -5655,7 +6287,10 @@
         "o3": 128,
         "p1": 128,
         "p2": 128
-      }
+      },
+      "tags": [
+        "game_2d"
+      ]
     },
     {
       "id": 195,
@@ -5717,7 +6352,11 @@
         "o3": 128,
         "p1": 128,
         "p2": 128
-      }
+      },
+      "tags": [
+        "reactive_audio",
+        "sparkle_random"
+      ]
     },
     {
       "id": 196,
@@ -5779,7 +6418,12 @@
         "o3": 128,
         "p1": 128,
         "p2": 128
-      }
+      },
+      "tags": [
+        "reactive_audio",
+        "simulation_natural",
+        "sparkle_random"
+      ]
     },
     {
       "id": 197,
@@ -5842,7 +6486,11 @@
         "o3": 128,
         "p1": 128,
         "p2": 128
-      }
+      },
+      "tags": [
+        "reactive_audio",
+        "sparkle_random"
+      ]
     },
     {
       "id": 198,
@@ -5905,7 +6553,10 @@
         "o3": 128,
         "p1": 128,
         "p2": 128
-      }
+      },
+      "tags": [
+        "reactive_audio"
+      ]
     },
     {
       "id": 199,
@@ -5956,7 +6607,10 @@
         "o1": 128,
         "o2": 128,
         "o3": 128
-      }
+      },
+      "tags": [
+        "reactive_audio"
+      ]
     },
     {
       "id": 200,
@@ -6012,7 +6666,10 @@
         "o2": 128,
         "o3": 128,
         "p1": 128
-      }
+      },
+      "tags": [
+        "pattern_geometric"
+      ]
     },
     {
       "id": 201,
@@ -6075,7 +6732,10 @@
         "o3": 128,
         "p1": 128,
         "p2": 128
-      }
+      },
+      "tags": [
+        "motion_directional"
+      ]
     },
     {
       "id": 217,
@@ -6125,7 +6785,10 @@
         "o1": 128,
         "o2": 128,
         "o3": 128
-      }
+      },
+      "tags": [
+        "sparkle_random"
+      ]
     },
     {
       "id": 202,
@@ -6187,7 +6850,11 @@
         "o3": 128,
         "p1": 128,
         "p2": 128
-      }
+      },
+      "tags": [
+        "game_2d",
+        "simulation_natural"
+      ]
     },
     {
       "id": 203,
@@ -6249,7 +6916,10 @@
         "o3": 128,
         "p1": 128,
         "p2": 128
-      }
+      },
+      "tags": [
+        "game_2d"
+      ]
     },
     {
       "id": 204,
@@ -6305,7 +6975,11 @@
         "o2": 128,
         "o3": 128,
         "p1": 128
-      }
+      },
+      "tags": [
+        "pattern_geometric",
+        "sparkle_random"
+      ]
     },
     {
       "id": 205,
@@ -6367,7 +7041,11 @@
         "o3": 128,
         "p1": 128,
         "p2": 128
-      }
+      },
+      "tags": [
+        "simulation_natural",
+        "sparkle_random"
+      ]
     },
     {
       "id": 206,
@@ -6429,7 +7107,10 @@
         "o3": 128,
         "p1": 128,
         "p2": 128
-      }
+      },
+      "tags": [
+        "sparkle_random"
+      ]
     },
     {
       "id": 207,
@@ -6539,7 +7220,10 @@
         "p8": 128,
         "p9": 128,
         "p10": 128
-      }
+      },
+      "tags": [
+        "game_2d"
+      ]
     },
     {
       "id": 208,
@@ -6601,7 +7285,11 @@
         "o3": 128,
         "p1": 128,
         "p2": 128
-      }
+      },
+      "tags": [
+        "reactive_audio",
+        "sparkle_random"
+      ]
     },
     {
       "id": 209,
@@ -6663,7 +7351,10 @@
         "o3": 128,
         "p1": 128,
         "p2": 128
-      }
+      },
+      "tags": [
+        "motion_organic"
+      ]
     },
     {
       "id": 210,
@@ -6719,7 +7410,11 @@
         "o2": 128,
         "o3": 128,
         "p1": 128
-      }
+      },
+      "tags": [
+        "motion_directional",
+        "sparkle_random"
+      ]
     },
     {
       "id": 211,
@@ -6781,7 +7476,10 @@
         "o3": 128,
         "p1": 128,
         "p2": 128
-      }
+      },
+      "tags": [
+        "sparkle_random"
+      ]
     },
     {
       "id": 212,
@@ -6820,7 +7518,10 @@
         "c2": 128,
         "c3": 128,
         "o1": 128
-      }
+      },
+      "tags": [
+        "reactive_audio"
+      ]
     },
     {
       "id": 213,
@@ -6858,7 +7559,11 @@
         "c2": 128,
         "c3": 128,
         "o1": 128
-      }
+      },
+      "tags": [
+        "reactive_audio",
+        "simulation_natural"
+      ]
     },
     {
       "id": 214,
@@ -6921,7 +7626,11 @@
         "o3": 128,
         "p1": 128,
         "p2": 128
-      }
+      },
+      "tags": [
+        "motion_directional",
+        "reactive_audio"
+      ]
     },
     {
       "id": 215,
@@ -6984,7 +7693,10 @@
         "o3": 128,
         "p1": 128,
         "p2": 128
-      }
+      },
+      "tags": [
+        "reactive_audio"
+      ]
     },
     {
       "id": 216,
@@ -7064,7 +7776,10 @@
         "p3": 128,
         "p4": 128,
         "p5": 128
-      }
+      },
+      "tags": [
+        "sparkle_random"
+      ]
     },
     {
       "id": 161,
@@ -7126,7 +7841,10 @@
         "o3": 128,
         "p1": 128,
         "p2": 128
-      }
+      },
+      "tags": [
+        "motion_directional"
+      ]
     },
     {
       "id": 218,
@@ -7176,7 +7894,11 @@
         "o1": 128,
         "o2": 128,
         "o3": 128
-      }
+      },
+      "tags": [
+        "motion_organic",
+        "simulation_natural"
+      ]
     },
     {
       "id": 219,
@@ -7208,7 +7930,11 @@
         "c1": 128,
         "c2": 128,
         "c3": 128
-      }
+      },
+      "tags": [
+        "motion_organic",
+        "static_glow"
+      ]
     },
     {
       "id": 151,
@@ -7270,7 +7996,10 @@
         "o3": 128,
         "p1": 128,
         "p2": 128
-      }
+      },
+      "tags": [
+        "game_2d"
+      ]
     }
   ],
   "palettes": [
