@@ -2,6 +2,70 @@ import SwiftUI
 import SwiftData
 import WLEDShared
 
+struct SceneSummaryView: View {
+    let title: String
+    let description: String
+    let presetId: Int
+    let segmentEffects: [SegmentEffectAssignment]
+    let effectNamesById: [Int: String]
+    let segmentNamesById: [Int: String]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(title)
+                .font(.headline)
+            Text(description)
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+
+            Divider()
+
+            Text("Preset #\(presetId)")
+                .font(.subheadline)
+
+            if segmentEffects.isEmpty {
+                Text("No per-segment overrides saved for this scene.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            } else {
+                ForEach(segmentEffects) { assignment in
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("\(segmentName(for: assignment.segmentId)): \(effectName(for: assignment.effectId))")
+                            .font(.subheadline)
+                        Text(effectOverview(for: assignment))
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+            }
+        }
+    }
+
+    private func effectName(for effectId: Int) -> String {
+        effectNamesById[effectId] ?? "Effect \(effectId)"
+    }
+
+    private func segmentName(for segmentId: Int) -> String {
+        segmentNamesById[segmentId] ?? "Segment \(segmentId)"
+    }
+
+    private func effectOverview(for assignment: SegmentEffectAssignment) -> String {
+        let speed = assignment.speed ?? 128
+        let intensity = assignment.intensity ?? 128
+        let brightness = assignment.brightness ?? 255
+        let colorDescription: String
+        if let color = assignment.color, !color.isEmpty {
+            colorDescription = color.map { rgb in
+                "[\(rgb.map(String.init).joined(separator: ","))]"
+            }.joined(separator: ", ")
+        } else {
+            colorDescription = "default"
+        }
+
+        return "speed \(speed), intensity \(intensity), brightness \(brightness), color \(colorDescription)"
+    }
+}
+
 struct PresetDetailView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
@@ -11,6 +75,8 @@ struct PresetDetailView: View {
     let scene: Scene
 
     @State private var context: String = ""
+    @State private var effectNamesById: [Int: String] = [:]
+    @State private var segmentNamesById: [Int: String] = [:]
 
     private var isPromptInspectorEnabled: Bool {
         settingsList.first?.debugPromptModeEnabled ?? false
@@ -47,25 +113,14 @@ struct PresetDetailView: View {
                     }
                 } else {
                     Section("Generated Overview") {
-                        if let summary = scene.layoutDescription, !summary.isEmpty {
-                            Text(summary)
-                                .foregroundStyle(.secondary)
-                        }
-
-                        if let segmentEffects = scene.segmentEffects, !segmentEffects.isEmpty {
-                            ForEach(segmentEffects) { assignment in
-                                VStack(alignment: .leading, spacing: 4) {
-                                    Text("Segment \(assignment.segmentId) -> Effect \(assignment.effectId)")
-                                        .font(.subheadline)
-                                    Text(effectOverview(for: assignment))
-                                        .font(.caption)
-                                        .foregroundStyle(.secondary)
-                                }
-                            }
-                        } else {
-                            Text("No per-segment overrides saved for this scene.")
-                                .foregroundStyle(.secondary)
-                        }
+                        SceneSummaryView(
+                            title: scene.title,
+                            description: scene.layoutDescription ?? "",
+                            presetId: scene.presetId ?? 0,
+                            segmentEffects: scene.segmentEffects ?? [],
+                            effectNamesById: effectNamesById,
+                            segmentNamesById: segmentNamesById
+                        )
                     }
                 }
 
@@ -113,23 +168,42 @@ struct PresetDetailView: View {
             .onAppear {
                 context = scene.layoutDescription ?? ""
             }
+            .task {
+                await loadPreviewData()
+            }
         }
     }
 
-    private func effectOverview(for assignment: SegmentEffectAssignment) -> String {
-        let speed = assignment.speed ?? 128
-        let intensity = assignment.intensity ?? 128
-        let brightness = assignment.brightness ?? 255
-        let colorDescription: String
-        if let color = assignment.color, !color.isEmpty {
-            colorDescription = color.map { rgb in
-                "[\(rgb.map(String.init).joined(separator: ","))]"
-            }.joined(separator: ", ")
-        } else {
-            colorDescription = "default"
-        }
+    private func loadPreviewData() async {
+        guard let address = scene.sourceDeviceAddress?.trimmingCharacters(in: .whitespacesAndNewlines),
+              !address.isEmpty,
+              let client = try? WLEDClient(address: address) else { return }
 
-        return "speed \(speed), intensity \(intensity), brightness \(brightness), color \(colorDescription)"
+        async let effectNamesTask = client.fetchEffectsList()
+        async let presetsTask = client.fetchPresets(diagnostics: PresetFetchDiagnostics())
+
+        do {
+            let effectNames = try await effectNamesTask
+            let presets = try await presetsTask
+
+            var effectLookup: [Int: String] = [:]
+            for (index, name) in effectNames.enumerated() {
+                effectLookup[index] = name
+            }
+
+            var segmentLookup: [Int: String] = [:]
+            if let presetId = scene.presetId,
+               let segments = presets[presetId]?.state?.seg {
+                for segment in segments {
+                    segmentLookup[segment.id] = segment.n ?? "Segment \(segment.id)"
+                }
+            }
+
+            effectNamesById = effectLookup
+            segmentNamesById = segmentLookup
+        } catch {
+            // Silent fallback to ID-based labels.
+        }
     }
 
     private func save() {

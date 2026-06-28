@@ -104,26 +104,23 @@ struct CreatePresetView: View {
                 
                 if let response = generatedResponse {
                     Section("Generated Scene") {
-                        VStack(alignment: .leading, spacing: 8) {
-                            Text(response.title)
-                                .font(.headline)
-                            Text(response.description)
-                                .font(.subheadline)
-                                .foregroundStyle(.secondary)
-                            
-                            Divider()
-                            
-                            Text("Preset #\(response.presetId)")
-                                .font(.subheadline)
-                            
-                            ForEach(response.segmentEffects, id: \.segmentId) { effect in
-                                let segment = segmentName(for: effect.segmentId)
-                                let name = effectName(for: effect.effectId)
-                                Text("\(segment): \(name) (speed \(effect.speed ?? 128), intensity \(effect.intensity ?? 128))")
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-                            }
-                        }
+                        SceneSummaryView(
+                            title: response.title,
+                            description: response.description,
+                            presetId: response.presetId,
+                            segmentEffects: response.segmentEffects.map { effect in
+                                SegmentEffectAssignment(
+                                    segmentId: effect.segmentId,
+                                    effectId: effect.effectId,
+                                    color: effect.color,
+                                    speed: effect.speed,
+                                    intensity: effect.intensity,
+                                    brightness: effect.brightness
+                                )
+                            },
+                            effectNamesById: effectNamesById,
+                            segmentNamesById: segmentNamesById
+                        )
                     }
                     
                     Section {
