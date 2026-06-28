@@ -70,11 +70,13 @@ public class WatchSessionManager: NSObject, ObservableObject, WCSessionDelegate 
         }
     }
 
+#if os(iOS)
     public func sessionDidBecomeInactive(_ session: WCSession) { }
 
     public func sessionDidDeactivate(_ session: WCSession) {
         session.activate()
     }
+#endif
     
     public func session(_ session: WCSession, didReceiveApplicationContext applicationContext: [String : Any]) {
         if let gestureDict = applicationContext["gestureEffect"] as? [String: Any],

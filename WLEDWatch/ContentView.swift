@@ -19,55 +19,12 @@ struct ContentView: View {
     
     var body: some View {
         NavigationStack {
-            List {
-                if let gestureEffect {
-                    Section {
-                        Button(action: { trigger(gestureEffect) }) {
-                            HStack {
-                                Image(systemName: "hand.tap.fill")
-                                    .foregroundStyle(.cyan)
-                                VStack(alignment: .leading) {
-                                    Text(gestureEffect.name)
-                                        .font(.headline)
-                                    Text("Gesture effect")
-                                        .font(.caption)
-                                        .foregroundStyle(.secondary)
-                                }
-                                Spacer()
-                                if isTriggering && selectedEffect?.id == gestureEffect.id {
-                                    ProgressView()
-                                }
-                            }
-                        }
+            List(effects) { effect in
+                if isGestureEffect(effect) {
+                    effectButton(for: effect)
                         .handGestureShortcut(.primaryAction)
-                        .disabled(isTriggering)
-                    } header: {
-                        Text("Watch Gesture")
-                    }
-                }
-                
-                Section {
-                    ForEach(effects) { effect in
-                        Button(action: { trigger(effect) }) {
-                            HStack {
-                                Image(systemName: "bolt.fill")
-                                    .foregroundStyle(.yellow)
-                                Text(effect.name)
-                                    .font(.headline)
-                                Spacer()
-                                if isGestureEffect(effect) {
-                                    Image(systemName: "hand.tap.fill")
-                                        .foregroundStyle(.cyan)
-                                }
-                                if isTriggering && selectedEffect?.id == effect.id {
-                                    ProgressView()
-                                }
-                            }
-                        }
-                        .disabled(isTriggering)
-                    }
-                } header: {
-                    Text("All Effects")
+                } else {
+                    effectButton(for: effect)
                 }
             }
             .navigationTitle("WLED Effects")
@@ -89,6 +46,26 @@ struct ContentView: View {
         .onAppear {
             WatchSessionManager.shared.activate()
         }
+    }
+
+    private func effectButton(for effect: WLEDOneOffEffect) -> some View {
+        Button(action: { trigger(effect) }) {
+            HStack {
+                Image(systemName: "bolt.fill")
+                    .foregroundStyle(.yellow)
+                Text(effect.name)
+                    .font(.headline)
+                Spacer()
+                if isGestureEffect(effect) {
+                    Image(systemName: "hand.tap.fill")
+                        .foregroundStyle(.cyan)
+                }
+                if isTriggering && selectedEffect?.id == effect.id {
+                    ProgressView()
+                }
+            }
+        }
+        .disabled(isTriggering)
     }
     
     private func isGestureEffect(_ effect: WLEDOneOffEffect) -> Bool {
