@@ -176,6 +176,9 @@ public actor WLEDClient {
         do {
             return try JSONDecoder().decode([String].self, from: data)
         } catch {
+            if let recovered = recoverEffectMetadata(from: data) {
+                return recovered
+            }
             let preview = String(data: data, encoding: .utf8)?.prefix(200) ?? "<not UTF-8>"
             throw WLEDError.decodingFailed("FX data decode failed. Raw response: \(preview)")
         }
@@ -346,6 +349,31 @@ public actor WLEDClient {
         }
         
         return data
+    }
+
+    /// Some WLED builds return `/json/fxdata` in a loosely encoded array form
+    /// that is close to JSON but not valid enough for `JSONDecoder`.
+    /// Recover by splitting the outer array on `","` and normalizing the item quoting.
+    private func recoverEffectMetadata(from data: Data) -> [String]? {
+        guard let raw = String(data: data, encoding: .utf8)?
+            .trimmingCharacters(in: .whitespacesAndNewlines),
+              raw.first == "[",
+              raw.last == "]" else {
+            return nil
+        }
+
+        let body = String(raw.dropFirst().dropLast())
+        guard !body.isEmpty else { return [] }
+
+        let parts = body.components(separatedBy: "\",\"")
+        let recovered = parts.map { part in
+            part
+                .trimmingCharacters(in: CharacterSet(charactersIn: "\""))
+                .replacingOccurrences(of: "\\\"", with: "\"")
+                .replacingOccurrences(of: "\"\"", with: "\"")
+        }
+
+        return recovered.isEmpty ? nil : recovered
     }
     
     private func isPerfectSquare(_ n: Int) -> Bool {
