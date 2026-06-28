@@ -183,33 +183,34 @@ struct ContentView: View {
                     } else {
                         ForEach(deviceScenes) { scene in
                             HStack {
-                                VStack(alignment: .leading) {
-                                    Text(scene.title)
-                                        .font(.headline)
-                                    if let desc = scene.layoutDescription, !desc.isEmpty {
-                                        Text(desc)
-                                            .font(.caption)
-                                            .foregroundStyle(.secondary)
-                                            .lineLimit(2)
-                                    } else {
-                                        Text("Preset #\(scene.presetId ?? 0)")
-                                            .font(.caption)
-                                            .foregroundStyle(.secondary)
+                                Button(action: {
+                                    Task { await activateScene(scene) }
+                                }) {
+                                    HStack {
+                                        VStack(alignment: .leading) {
+                                            Text(scene.title)
+                                                .font(.headline)
+                                            if let desc = scene.layoutDescription, !desc.isEmpty {
+                                                Text(desc)
+                                                    .font(.caption)
+                                                    .foregroundStyle(.secondary)
+                                                    .lineLimit(2)
+                                            } else {
+                                                Text("Preset #\(scene.presetId ?? 0)")
+                                                    .font(.caption)
+                                                    .foregroundStyle(.secondary)
+                                            }
+                                        }
+                                        Spacer()
                                     }
+                                    .contentShape(Rectangle())
                                 }
-                                Spacer()
+                                .buttonStyle(.plain)
                                 Button(action: {
                                     selectedSceneForDetail = scene
                                 }) {
                                     Image(systemName: "info.circle")
                                         .foregroundStyle(.secondary)
-                                }
-                                .buttonStyle(.plain)
-                                Button(action: {
-                                    Task { await activateScene(scene) }
-                                }) {
-                                    Image(systemName: "play.fill")
-                                        .foregroundStyle(Color.accentColor)
                                 }
                                 .buttonStyle(.plain)
                             }
@@ -225,15 +226,23 @@ struct ContentView: View {
                     } else {
                         ForEach(compositeScenes) { scene in
                             HStack {
-                                VStack(alignment: .leading) {
-                                    Text(scene.title)
-                                        .font(.headline)
-                                    Text(scene.userPrompt)
-                                        .font(.caption)
-                                        .foregroundStyle(.secondary)
-                                        .lineLimit(1)
+                                Button(action: {
+                                    Task { await activateScene(scene) }
+                                }) {
+                                    HStack {
+                                        VStack(alignment: .leading) {
+                                            Text(scene.title)
+                                                .font(.headline)
+                                            Text(scene.userPrompt)
+                                                .font(.caption)
+                                                .foregroundStyle(.secondary)
+                                                .lineLimit(1)
+                                        }
+                                        Spacer()
+                                    }
+                                    .contentShape(Rectangle())
                                 }
-                                Spacer()
+                                .buttonStyle(.plain)
                                 Button(action: {
                                     selectedSceneForDetail = scene
                                 }) {
@@ -241,12 +250,6 @@ struct ContentView: View {
                                         .foregroundStyle(.secondary)
                                 }
                                 .buttonStyle(.plain)
-                                Button(action: {
-                                    Task { await activateScene(scene) }
-                                }) {
-                                    Image(systemName: "play.fill")
-                                        .foregroundStyle(Color.accentColor)
-                                }
                             }
                         }
                         .onDelete(perform: deleteScenes)

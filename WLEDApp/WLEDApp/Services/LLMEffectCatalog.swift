@@ -268,7 +268,7 @@ struct LLMPromptBuilder {
                 prompt += "  Segments:\n"
                 for segment in preset.segments {
                     let direction = segment.isReversed ? " (reversed)" : ""
-                    prompt += "    - Segment \(segment.id) \"\(segment.name)\": LEDs \(segment.start)-\(segment.stop) (\(segment.length) LEDs)\(direction)\n"
+                    prompt += "    - Segment \(segment.id) \"\(segment.name)\": \(segment.length) LEDs\(direction)\n"
                 }
                 prompt += "  Layout notes:\n"
                 if preset.isAlternating {
