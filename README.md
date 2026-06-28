@@ -80,6 +80,22 @@ Select the **WLEDApp** scheme, pick your iPhone, and build. The app uses a free 
 
 For the watch app, switch to the **WLEDWatch** scheme and select your Apple Watch.
 
+### XcodeGen vs Xcode — how they relate
+
+`WLEDApp/project.yml` is the **source of truth** for project config. XcodeGen consumes it one-way to produce `WLEDApp.xcodeproj/project.pbxproj`, which Xcode (and `xcodebuild`) then build:
+
+```
+project.yml  --[xcodegen generate]-->  WLEDApp.xcodeproj  --[Xcode / xcodebuild]-->  .app
+```
+
+The flow is **one-directional**: XcodeGen *writes* the `.xcodeproj` but never reads it back; Xcode only *consumes* it to build. This means a `xcodegen generate` will silently overwrite any project-config tweak you made in the Xcode GUI. Treat `project.yml` as canonical:
+
+- **Don't** change build settings, target config, or schemes in the Xcode GUI — those edits live only in `project.pbxproj` and get clobbered on regeneration.
+- **Do** edit `project.yml` when you need a new setting, source file, or dependency, then re-run `xcodegen generate`.
+- Editing Swift source files in Xcode (or any editor) is always safe — those aren't part of the project-config contract.
+
+Once `WLEDApp.xcodeproj` exists you don't need to run `xcodegen generate` again for normal development — just open the project in Xcode (or use `xcodebuild`) and build/run. Only re-generate after changing `project.yml`.
+
 **Dependencies:** Zero third-party packages. Built entirely on SwiftUI, SwiftData, AVFoundation, WatchConnectivity, and Foundation.
 
 ## WLED API Support
