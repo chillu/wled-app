@@ -295,37 +295,22 @@ public actor WLEDClient {
     
     // MARK: - Topology Detection
     
-    /// Detects LED topology from WLED device info.
+    /// Detects LED topology from the current WLED segment geometry.
     /// Returns the detected topology and total LED count.
     public func detectTopology() async throws -> (topology: LEDTopology, ledCount: Int) {
         let info = try await fetchInfo()
-        
-        // Strategy 1: Check if device reports 2D segment fields or has matrix-like capabilities
-        // WLED 0.14+ supports 2D; earlier versions are strip-only
-        let firmwareVersion = info.ver
-        let isModernFirmware = firmwareVersion.compare("0.14.0", options: .numeric) != .orderedAscending
-        
-        // Strategy 2: Check effect metadata for 2D effects
-        let fxData = try? await fetchEffectMetadata()
-        let has2DEffects = fxData?.contains { metadata in
-            // Flag '2' indicates 2D matrix effect
-            let flags = metadata.components(separatedBy: ";")[safe: 3] ?? ""
-            return flags.contains("2")
-        } ?? false
-        
-        // Strategy 3: Check if LED count suggests a matrix (e.g., 16x16 = 256, 8x32 = 256)
-        // This is a heuristic — matrices often have counts that are perfect squares or common matrix sizes
         let ledCount = info.ledCount
-        let isLikelyMatrix = isPerfectSquare(ledCount) || isCommonMatrixSize(ledCount)
-        
-        // Decision: if modern firmware AND (has 2D effects OR likely matrix size), assume matrix
-        let topology: LEDTopology
-        if isModernFirmware && (has2DEffects || isLikelyMatrix) {
-            topology = .matrix2D
-        } else {
-            topology = .strip1D
-        }
-        
+
+        let state = try? await fetchState()
+        let has2DGeometry = state?.seg?.contains { segment in
+            guard let startY = segment.startY,
+                  let stopY = segment.stopY else {
+                return false
+            }
+            return stopY - startY > 1
+        } ?? false
+
+        let topology: LEDTopology = has2DGeometry ? .matrix2D : .strip1D
         return (topology, ledCount)
     }
     
@@ -376,16 +361,6 @@ public actor WLEDClient {
         return recovered.isEmpty ? nil : recovered
     }
     
-    private func isPerfectSquare(_ n: Int) -> Bool {
-        let root = Int(Double(n).squareRoot())
-        return root * root == n
-    }
-    
-    private func isCommonMatrixSize(_ n: Int) -> Bool {
-        // Common matrix dimensions: 8x8=64, 8x32=256, 16x16=256, 16x32=512, 32x32=1024
-        let commonSizes = [64, 128, 256, 512, 1024]
-        return commonSizes.contains(n)
-    }
 }
 
 // MARK: - Array Extensions
