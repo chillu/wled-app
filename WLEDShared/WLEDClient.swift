@@ -7,7 +7,7 @@ public enum WLEDError: Error, LocalizedError {
     case decodingFailed(String)
     case httpError(Int)
     case networkError(String)
-    
+
     public var errorDescription: String? {
         switch self {
         case .invalidURL:
@@ -24,6 +24,15 @@ public enum WLEDError: Error, LocalizedError {
             return "Network error: \(message)"
         }
     }
+}
+
+/// Pass-by-reference diagnostics for `WLEDClient.fetchPresets()`.
+/// Populated with skipped/playlist preset keys for debugging import issues.
+public final class PresetFetchDiagnostics {
+    public var totalKeysParsed: Int = 0
+    public var skippedKeys: [String] = []
+    public var playlistKeys: [String] = []
+    public init() {}
 }
 
 // MARK: - Effect Catalog Types
@@ -88,6 +97,33 @@ public actor WLEDClient {
         _ = try JSONSerialization.jsonObject(with: data)
     }
     
+    /// Activates a WLED preset by slot ID.
+    /// Sends `{"ps": <id>}` to /json/state, which restores the full preset
+    /// (segment layout, effects, colors, brightness) saved on the device.
+    public func activatePreset(_ presetId: Int) async throws {
+        let state = WLEDState(ps: presetId)
+        try await updateState(state)
+    }
+    
+    /// Applies per-segment effect assignments on top of the current device state.
+    /// Only the specified fields (`fx`, `col`, `sx`, `ix`, `bri`) are sent per segment;
+    /// segment boundaries (`start`/`stop`/`rev`) are left untouched on the device.
+    public func applySegmentEffects(_ assignments: [SegmentEffectAssignment]) async throws {
+        let segments = assignments.map { assignment in
+            WLEDSegment(
+                id: assignment.segmentId,
+                fx: assignment.effectId,
+                sx: assignment.speed ?? 128,
+                ix: assignment.intensity ?? 128,
+                pal: 0,
+                col: assignment.color,
+                bri: assignment.brightness
+            )
+        }
+        let state = WLEDState(seg: segments)
+        try await updateState(state)
+    }
+    
     // MARK: - Info & Topology
     
     public func fetchInfo() async throws -> WLEDInfo {
@@ -146,24 +182,69 @@ public actor WLEDClient {
     }
     
     // MARK: - Presets
-    
-    /// Fetches saved presets from /json/presets.
+
+    /// Fetches saved presets from `/presets.json` (device root).
+    /// This is the file the WLED web UI reads; it is not part of the documented `/json` API.
     /// Returns a dictionary keyed by the WLED preset slot ID.
-    public func fetchPresets() async throws -> [Int: WLEDPreset] {
-        let url = baseURL.appendingPathComponent("presets")
+    ///
+    /// WLED preset files commonly mix entry shapes: regular state presets, empty slot
+    /// placeholders, and playlist entries that reference other slots. We decode each
+    /// entry individually so a single malformed/unsupported entry doesn't fail the whole
+    /// call; skip-on-error keeps the import resilient across firmware versions.
+    ///
+    /// `diagnostics` (if non-nil) receives a summary of skipped entries for debugging.
+    public func fetchPresets(diagnostics: PresetFetchDiagnostics? = nil) async throws -> [Int: WLEDPreset] {
+        let url = baseURL.deletingLastPathComponent().appendingPathComponent("presets.json")
         let data = try await performRequest(to: url)
-        
-        do {
-            let decoded = try JSONDecoder().decode([String: WLEDPreset].self, from: data)
-            return decoded.reduce(into: [Int: WLEDPreset]()) { result, pair in
-                if let id = Int(pair.key) {
-                    result[id] = pair.value
+
+        guard let object = try JSONSerialization.jsonObject(with: data) as? [String: Any] else {
+            let preview = String(data: data, encoding: .utf8)?.prefix(200) ?? "<not UTF-8>"
+            throw WLEDError.decodingFailed("Presets root is not a JSON object. Raw response: \(preview)")
+        }
+
+        let decoder = JSONDecoder()
+        var result: [Int: WLEDPreset] = [:]
+        var skippedKeys: [String] = []
+        var playlistKeys: [String] = []
+
+        for (key, value) in object {
+            guard let slotId = Int(key) else {
+                skippedKeys.append("'\(key)' (non-numeric)")
+                continue
+            }
+            guard JSONSerialization.isValidJSONObject(value) else {
+                skippedKeys.append("'\(key)' (invalid JSON)")
+                continue
+            }
+            guard let entryData = try? JSONSerialization.data(withJSONObject: value) else {
+                skippedKeys.append("'\(key)' (serialize failed)")
+                continue
+            }
+            do {
+                var preset = try decoder.decode(WLEDPreset.self, from: entryData)
+                preset.slotId = slotId
+                result[slotId] = preset
+            } catch {
+                // If the entry has no state fields (likely a playlist), record it separately
+                let isPlaylist = (value as? [String: Any])?["ps"] is Any
+                if isPlaylist {
+                    playlistKeys.append("\(slotId)")
+                } else {
+                    skippedKeys.append("\(slotId): \(error.localizedDescription)")
                 }
             }
-        } catch {
-            let preview = String(data: data, encoding: .utf8)?.prefix(200) ?? "<not UTF-8>"
-            throw WLEDError.decodingFailed("Presets decode failed. Raw response: \(preview)")
         }
+
+        diagnostics?.skippedKeys = skippedKeys
+        diagnostics?.playlistKeys = playlistKeys
+        diagnostics?.totalKeysParsed = object.count
+
+        if result.isEmpty {
+            let preview = String(data: data, encoding: .utf8)?.prefix(200) ?? "<not UTF-8>"
+            throw WLEDError.decodingFailed("No presets decoded (skipped \(skippedKeys.count), playlists \(playlistKeys.count)). Raw response: \(preview)")
+        }
+
+        return result
     }
     
     // MARK: - Convenience

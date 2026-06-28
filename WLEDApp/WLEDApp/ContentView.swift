@@ -7,7 +7,14 @@ struct ContentView: View {
     
     // SwiftData queries
     @Query private var appStates: [AppState]
-    @Query(sort: \UserPreset.createdAt, order: .reverse) private var presets: [UserPreset]
+    @Query(sort: \Scene.createdAt, order: .reverse) private var scenes: [Scene]
+    
+    private var deviceScenes: [Scene] {
+        scenes.filter { $0.kind == .devicePreset }
+    }
+    private var compositeScenes: [Scene] {
+        scenes.filter { $0.kind == .composite }
+    }
     
     // App state (singleton pattern - first or create)
     private var appState: AppState {
@@ -159,35 +166,70 @@ struct ContentView: View {
                     .disabled(!isConnected || isLoading || isPlayingOneOff)
                 }
                 
-                // New: Presets Section
-                Section("My Presets") {
-                    if presets.isEmpty {
-                        Text("No presets yet. Create your first mood!")
+                // New: Device Presets Section (imported from WLED)
+                Section("Device Presets") {
+                    if deviceScenes.isEmpty {
+                        Text("No device presets found. Connect to a WLED device to import.")
+                            .font(.caption)
                             .foregroundStyle(.secondary)
                     } else {
-                        ForEach(presets) { preset in
+                        ForEach(deviceScenes) { scene in
                             HStack {
                                 VStack(alignment: .leading) {
-                                    Text(preset.title)
+                                    Text(scene.title)
                                         .font(.headline)
-                                    Text(preset.userPrompt)
-                                        .font(.caption)
-                                        .foregroundStyle(.secondary)
-                                        .lineLimit(1)
+                                    if let desc = scene.layoutDescription, !desc.isEmpty {
+                                        Text(desc)
+                                            .font(.caption)
+                                            .foregroundStyle(.secondary)
+                                            .lineLimit(2)
+                                    } else {
+                                        Text("Preset #\(scene.presetId ?? 0)")
+                                            .font(.caption)
+                                            .foregroundStyle(.secondary)
+                                    }
                                 }
                                 Spacer()
                                 Button(action: {
-                                    Task { await activatePreset(preset) }
+                                    Task { await activateScene(scene) }
                                 }) {
                                     Image(systemName: "play.fill")
                                         .foregroundStyle(Color.accentColor)
                                 }
                             }
                         }
-                        .onDelete(perform: deletePresets)
+                    }
+                }
+                
+                // New: My Scenes Section (app-created composites)
+                Section("My Scenes") {
+                    if compositeScenes.isEmpty {
+                        Text("No scenes yet. Create your first mood!")
+                            .foregroundStyle(.secondary)
+                    } else {
+                        ForEach(compositeScenes) { scene in
+                            HStack {
+                                VStack(alignment: .leading) {
+                                    Text(scene.title)
+                                        .font(.headline)
+                                    Text(scene.userPrompt)
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                        .lineLimit(1)
+                                }
+                                Spacer()
+                                Button(action: {
+                                    Task { await activateScene(scene) }
+                                }) {
+                                    Image(systemName: "play.fill")
+                                        .foregroundStyle(Color.accentColor)
+                                }
+                            }
+                        }
+                        .onDelete(perform: deleteScenes)
                     }
                     
-                    Button("Create New Preset...") {
+                    Button("Create New Scene...") {
                         showCreateSheet = true
                     }
                 }
@@ -270,97 +312,117 @@ struct ContentView: View {
         }
     }
     
-    // MARK: - Preset Management
+    // MARK: - Scene Management
     
-    private func deletePresets(at offsets: IndexSet) {
+    private func deleteScenes(at offsets: IndexSet) {
         for index in offsets {
-            modelContext.delete(presets[index])
+            modelContext.delete(scenes[index])
         }
         try? modelContext.save()
     }
     
-    private func activatePreset(_ preset: UserPreset) async {
+    private func activateScene(_ scene: Scene) async {
         guard let client = client, isConnected else { return }
         
-        switch preset.configuration {
-        case .simple(let state):
-            do {
-                try await client.updateState(state)
-                await MainActor.run {
-                    statusMessage = "Activated: \(preset.title)"
-                }
-            } catch {
-                await MainActor.run {
-                    statusMessage = "Failed to activate: \(error.localizedDescription)"
-                }
+        do {
+            // Step 1: Activate the WLED preset to load the segment layout
+            if let presetId = scene.presetId {
+                try await client.activatePreset(presetId)
             }
-        case .sequence(let steps):
-            // TODO: Implement sequence player
+            
+            // Step 2: If the scene has per-segment effect overlays, apply them on top
+            if let segmentEffects = scene.segmentEffects, !segmentEffects.isEmpty {
+                try await client.applySegmentEffects(segmentEffects)
+            }
+            
             await MainActor.run {
-                statusMessage = "Sequence playback not yet implemented"
+                statusMessage = "Activated: \(scene.title)"
+            }
+        } catch {
+            await MainActor.run {
+                statusMessage = "Failed to activate: \(error.localizedDescription)"
             }
         }
     }
     
     private func loadPresetsFromDevice() async {
-        guard let client = client, isConnected else { return }
-        
-        do {
-            let devicePresets = try await client.fetchPresets()
-            let address = appState.wledDeviceAddress
-            
-            // Build a lookup of existing imported presets by slot ID
-            let existingBySlot = presets.reduce(into: [Int: UserPreset]()) { result, preset in
-                if let slotId = preset.sourcePresetId,
-                   preset.sourceDeviceAddress == address {
-                    result[slotId] = preset
-                }
-            }
-            
-            var importedCount = 0
-            var updatedCount = 0
-            
-            for (slotId, preset) in devicePresets {
-                guard let state = preset.state else {
-                    // Skip playlist or empty presets for now
-                    continue
-                }
-                
-                let title = preset.name?.trimmingCharacters(in: .whitespaces) ?? "Preset \(slotId)"
-                let configuration = PresetConfiguration.simple(state)
-                
-                if let existing = existingBySlot[slotId] {
-                    existing.title = title
-                    existing.configuration = configuration
-                    existing.updatedAt = Date()
-                    updatedCount += 1
-                } else {
-                    let imported = UserPreset(
-                        title: title,
-                        userPrompt: "Imported from WLED device",
-                        type: .pattern,
-                        configuration: configuration,
-                        sourcePresetId: slotId,
-                        sourceDeviceAddress: address
-                    )
-                    modelContext.insert(imported)
-                    importedCount += 1
-                }
-            }
-            
-            try? modelContext.save()
-            
-            await MainActor.run {
-                if importedCount > 0 || updatedCount > 0 {
-                    statusMessage = "Loaded \(importedCount) new preset(s), updated \(updatedCount) from device"
-                }
-            }
-        } catch {
-            await MainActor.run {
-                statusMessage = "Presets load failed: \(error.localizedDescription)"
+    guard let client = client, isConnected else { return }
+
+    let diagnostics = PresetFetchDiagnostics()
+
+    do {
+        let devicePresets = try await client.fetchPresets(diagnostics: diagnostics)
+        let address = appState.wledDeviceAddress
+
+        // Build a lookup of existing imported scenes by preset slot ID
+        let existingBySlot = scenes.reduce(into: [Int: Scene]()) { result, scene in
+            if let slotId = scene.presetId,
+               scene.sourceDeviceAddress == address {
+                result[slotId] = scene
             }
         }
+
+        var importedCount = 0
+        var updatedCount = 0
+        var skippedPlaylistCount = 0
+
+        for (slotId, preset) in devicePresets {
+            // Skip presets that have no decodable state (likely playlists)
+            guard preset.state != nil else {
+                skippedPlaylistCount += 1
+                continue
+            }
+
+            let title = preset.name?.trimmingCharacters(in: .whitespaces) ?? "Preset \(slotId)"
+
+            if let existing = existingBySlot[slotId] {
+                existing.title = title
+                existing.updatedAt = Date()
+                updatedCount += 1
+            } else {
+                let imported = Scene(
+                    title: title,
+                    userPrompt: "Imported from WLED device",
+                    kind: .devicePreset,
+                    presetId: slotId,
+                    segmentEffects: nil,
+                    sourceDeviceAddress: address
+                )
+                modelContext.insert(imported)
+                importedCount += 1
+            }
+        }
+
+        do {
+            try modelContext.save()
+        } catch {
+            await MainActor.run {
+                statusMessage = "Scene save failed: \(error.localizedDescription)"
+            }
+            return
+        }
+
+        await MainActor.run {
+            if importedCount > 0 || updatedCount > 0 {
+                var msg = "Loaded \(importedCount) new scene(s), updated \(updatedCount) from device"
+                if !diagnostics.skippedKeys.isEmpty {
+                    msg += " (skipped: \(diagnostics.skippedKeys.joined(separator: ", ")))"
+                }
+                statusMessage = msg
+            } else if !diagnostics.skippedKeys.isEmpty {
+                statusMessage = "Fetched \(devicePresets.count) device presets (skipped \(diagnostics.skippedKeys.count): \(diagnostics.skippedKeys.joined(separator: ", ")))"
+            } else if !diagnostics.playlistKeys.isEmpty {
+                statusMessage = "All \(devicePresets.count) presets are playlists (no state presets) — keys: \(diagnostics.playlistKeys.joined(separator: ", "))"
+            } else {
+                statusMessage = "Fetched \(devicePresets.count) presets, all already imported"
+            }
+        }
+    } catch {
+        await MainActor.run {
+            statusMessage = "Scenes load failed: \(error.localizedDescription)"
+        }
     }
+}
     
     // MARK: - Connection
     

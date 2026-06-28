@@ -98,7 +98,7 @@ struct CreatePresetView: View {
                     }
                 }
             }
-            .navigationTitle("New Preset")
+            .navigationTitle("New Scene")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -117,15 +117,16 @@ struct CreatePresetView: View {
         isGenerating = true
         statusMessage = "This is a placeholder. LLM integration coming in next phase."
         
-        // Placeholder: Create a simple preset for testing
+        // Placeholder: Create a simple scene for testing
         DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
-            let preset = UserPreset(
+            let scene = Scene(
                 title: "Test: \(userPrompt)",
                 userPrompt: userPrompt,
-                type: .pattern,
-                configuration: .simple(WLEDState.default)
+                kind: .composite,
+                presetId: nil,
+                segmentEffects: nil
             )
-            modelContext.insert(preset)
+            modelContext.insert(scene)
             try? modelContext.save()
             
             isGenerating = false
