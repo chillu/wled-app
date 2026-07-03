@@ -1,8 +1,5 @@
 import SwiftUI
 import WatchConnectivity
-#if canImport(WatchKit)
-import WatchKit
-#endif
 
 struct ContentView: View {
     @StateObject private var session = WatchSessionManager.shared
@@ -84,10 +81,8 @@ struct ContentView: View {
             switch result {
             case .success(let message):
                 statusMessage = message
-                playSuccessHaptic()
             case .failure(let error):
                 statusMessage = error.localizedDescription
-                playFailureHaptic()
             }
             
             showStatus = true
@@ -98,17 +93,5 @@ struct ContentView: View {
                 showStatus = false
             }
         }
-    }
-
-    private func playSuccessHaptic() {
-        #if canImport(WatchKit)
-        WKInterfaceDevice.current().play(.success)
-        #endif
-    }
-
-    private func playFailureHaptic() {
-        #if canImport(WatchKit)
-        WKInterfaceDevice.current().play(.failure)
-        #endif
     }
 }
