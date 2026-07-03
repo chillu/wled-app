@@ -261,35 +261,29 @@ public actor WLEDClient {
         tt: Int? = nil,
         on: Bool? = true
     ) async throws {
-        let segment = WLEDSegment(
-            id: 0,
-            start: nil,
-            stop: nil,
-            startY: nil,
-            stopY: nil,
-            fx: effectId,
-            sx: speed ?? 128,
-            ix: intensity ?? 128,
-            c1: nil,
-            c2: nil,
-            c3: nil,
-            o1: nil,
-            o2: nil,
-            o3: nil,
-            pal: 0,
-            col: nil,
-            bri: nil,
-            on: nil
-        )
-        
+        // Discover the current segments so the effect is applied to every segment,
+        // not just segment 0. Fall back to segment 0 if state cannot be read.
+        let currentState = try? await fetchState()
+        let segmentIDs = currentState?.seg?.map(\.id) ?? [0]
+
+        let segments = segmentIDs.map { id in
+            WLEDSegment(
+                id: id,
+                fx: effectId,
+                sx: speed ?? 128,
+                ix: intensity ?? 128,
+                pal: 0
+            )
+        }
+
         let state = WLEDState(
             on: on,
             bri: brightness ?? 128,
             transition: transition,
             tt: tt,
-            seg: [segment]
+            seg: segments
         )
-        
+
         try await updateState(state)
     }
     
